@@ -14,11 +14,8 @@ export default function Home() {
     <div className="min-h-screen bg-slate-50">
       <Navigation />
       <HeroSection />
-      <ServicesSection />
-      <AboutSection />
-      <PortfolioSection />
-      <BookSection />
       <CourseSection />
+      <AboutSection />
       <ContactSection />
       <Footer />
     </div>

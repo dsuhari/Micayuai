@@ -21,8 +21,8 @@ export default function HeroSection() {
                 transition={{ duration: 0.8 }}
                 className="text-4xl tracking-tight font-bold text-slate-900 sm:text-5xl md:text-6xl"
               >
-                <span className="block xl:inline">Build Expertise in</span>
-                <span className="block text-primary xl:inline"> Enterprise Architecture, Data & AI</span>
+                <span className="block xl:inline">Master</span>
+                <span className="block text-primary xl:inline"> Enterprise Architecture</span>
               </motion.h1>
               <motion.p 
                 initial={{ opacity: 0, y: 20 }}
@@ -30,7 +30,7 @@ export default function HeroSection() {
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="mt-3 text-base text-slate-600 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0"
               >
-                Learn from a seasoned IT architect with 17 years of enterprise experience and 6+ years of university teaching. Dennis Suhari combines real-world expertise from major financial institutions with proven educational methodologies to accelerate your team's capabilities in enterprise architecture and data analytics.
+                Learn the fundamentals of Enterprise Architecture with our comprehensive online course. 8+ hours of expert content, practical exercises, and lifetime access - all for just 89 EUR.
               </motion.p>
               <motion.div 
                 initial={{ opacity: 0, y: 20 }}
@@ -40,19 +40,19 @@ export default function HeroSection() {
               >
                 <div className="rounded-md shadow">
                   <Button
-                    onClick={() => scrollToSection('contact')}
+                    onClick={() => scrollToSection('course')}
                     className="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-primary hover:bg-secondary md:py-4 md:text-lg md:px-10 transition-colors"
                   >
-                    Start Your Training
+                    Enroll Now - 89 EUR
                   </Button>
                 </div>
                 <div className="mt-3 sm:mt-0 sm:ml-3">
                   <Button
                     variant="outline"
-                    onClick={() => scrollToSection('services')}
+                    onClick={() => scrollToSection('about')}
                     className="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-primary bg-slate-100 hover:bg-slate-200 md:py-4 md:text-lg md:px-10 transition-colors"
                   >
-                    Our Services
+                    Learn More
                   </Button>
                 </div>
               </motion.div>

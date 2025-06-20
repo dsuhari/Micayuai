@@ -45,34 +45,16 @@ export default function Navigation() {
                 Home
               </button>
               <button 
-                onClick={() => scrollToSection('services')}
+                onClick={() => scrollToSection('course')}
                 className="text-slate-600 hover:text-primary px-3 py-2 text-sm font-medium transition-colors"
               >
-                Services
+                Course
               </button>
               <button 
                 onClick={() => scrollToSection('about')}
                 className="text-slate-600 hover:text-primary px-3 py-2 text-sm font-medium transition-colors"
               >
                 About
-              </button>
-              <button 
-                onClick={() => scrollToSection('portfolio')}
-                className="text-slate-600 hover:text-primary px-3 py-2 text-sm font-medium transition-colors"
-              >
-                Portfolio
-              </button>
-              <button 
-                onClick={() => scrollToSection('book')}
-                className="text-slate-600 hover:text-primary px-3 py-2 text-sm font-medium transition-colors"
-              >
-                Book
-              </button>
-              <button 
-                onClick={() => scrollToSection('course')}
-                className="text-slate-600 hover:text-primary px-3 py-2 text-sm font-medium transition-colors"
-              >
-                Course
               </button>
               <Button 
                 onClick={() => scrollToSection('contact')}
@@ -108,34 +90,16 @@ export default function Navigation() {
               Home
             </button>
             <button 
-              onClick={() => scrollToSection('services')}
+              onClick={() => scrollToSection('course')}
               className="text-slate-600 hover:text-primary block px-3 py-2 text-base font-medium w-full text-left"
             >
-              Services
+              Course
             </button>
             <button 
               onClick={() => scrollToSection('about')}
               className="text-slate-600 hover:text-primary block px-3 py-2 text-base font-medium w-full text-left"
             >
               About
-            </button>
-            <button 
-              onClick={() => scrollToSection('portfolio')}
-              className="text-slate-600 hover:text-primary block px-3 py-2 text-base font-medium w-full text-left"
-            >
-              Portfolio
-            </button>
-            <button 
-              onClick={() => scrollToSection('book')}
-              className="text-slate-600 hover:text-primary block px-3 py-2 text-base font-medium w-full text-left"
-            >
-              Book
-            </button>
-            <button 
-              onClick={() => scrollToSection('course')}
-              className="text-slate-600 hover:text-primary block px-3 py-2 text-base font-medium w-full text-left"
-            >
-              Course
             </button>
             <Button 
               onClick={() => scrollToSection('contact')}
