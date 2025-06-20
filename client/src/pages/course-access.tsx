@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
-import { LogIn, BookOpen, Play, Clock, CheckCircle, FileVideo } from "lucide-react";
+import { LogIn, BookOpen, Play, Clock, CheckCircle, FileVideo, X } from "lucide-react";
 import { motion } from "framer-motion";
 import { type Video } from "@shared/schema";
 
@@ -17,6 +17,7 @@ export default function CourseAccess() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [user, setUser] = useState<any>(null);
+  const [selectedVideo, setSelectedVideo] = useState<Video | null>(null);
   const { toast } = useToast();
 
   // Load videos from admin uploads
@@ -280,18 +281,7 @@ export default function CourseAccess() {
                         <div className="flex items-center gap-3">
                           <Button 
                             size="sm"
-                            onClick={() => {
-                              if (video.filename) {
-                                const videoUrl = `/uploads/videos/${video.filename}`;
-                                window.open(videoUrl, '_blank');
-                              } else {
-                                toast({
-                                  title: "Video nicht verfügbar",
-                                  description: "Die Videodatei konnte nicht gefunden werden.",
-                                  variant: "destructive",
-                                });
-                              }
-                            }}
+                            onClick={() => setSelectedVideo(video)}
                           >
                             <Play className="w-4 h-4 mr-2" />
                             Abspielen
@@ -352,6 +342,48 @@ export default function CourseAccess() {
           </div>
         </motion.div>
       </div>
+
+      {/* Video Player Modal */}
+      {selectedVideo && (
+        <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-4 border-b">
+              <div>
+                <h3 className="text-lg font-semibold text-gray-900">{selectedVideo.title}</h3>
+                {selectedVideo.description && (
+                  <p className="text-sm text-gray-600 mt-1">{selectedVideo.description}</p>
+                )}
+              </div>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setSelectedVideo(null)}
+                className="text-gray-500 hover:text-gray-700"
+              >
+                <X className="w-5 h-5" />
+              </Button>
+            </div>
+            <div className="p-4">
+              <video
+                controls
+                className="w-full h-auto max-h-[60vh] bg-black rounded"
+                autoPlay
+              >
+                <source src={`/uploads/videos/${selectedVideo.filename}`} type="video/mp4" />
+                <source src={`/uploads/videos/${selectedVideo.filename}`} type="video/webm" />
+                <source src={`/uploads/videos/${selectedVideo.filename}`} type="video/ogg" />
+                Ihr Browser unterstützt das Video-Element nicht.
+              </video>
+              {selectedVideo.duration && (
+                <div className="mt-3 flex items-center gap-2 text-sm text-gray-600">
+                  <Clock className="w-4 h-4" />
+                  <span>Dauer: {selectedVideo.duration}</span>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
