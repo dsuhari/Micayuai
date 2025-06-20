@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -74,6 +75,11 @@ export default function Navigation() {
               >
                 Contact Us
               </Button>
+              <Link href="/login">
+                <Button variant="outline" size="sm" className="ml-4">
+                  Admin Login
+                </Button>
+              </Link>
             </div>
           </div>
           
@@ -131,6 +137,11 @@ export default function Navigation() {
             >
               Contact Us
             </Button>
+            <Link href="/login">
+              <Button variant="outline" className="mt-2 w-full">
+                Admin Login
+              </Button>
+            </Link>
           </div>
         </div>
       )}

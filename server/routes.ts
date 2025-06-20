@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertContactSubmissionSchema } from "@shared/schema";
+import { insertContactSubmissionSchema, adminLoginSchema } from "@shared/schema";
 import { z } from "zod";
 import { sendContactEmail } from "./email";
 
@@ -30,6 +30,32 @@ export async function registerRoutes(app: Express): Promise<Server> {
         res.status(400).json({ success: false, message: "Invalid form data", errors: error.errors });
       } else {
         console.error("Contact form error:", error);
+        res.status(500).json({ success: false, message: "Internal server error" });
+      }
+    }
+  });
+
+  // Admin login endpoint
+  app.post("/api/admin/login", async (req, res) => {
+    try {
+      const credentials = adminLoginSchema.parse(req.body);
+      const user = await storage.authenticateAdmin(credentials);
+      
+      if (user) {
+        // In a real app, you'd use proper session management or JWT
+        // For this demo, we'll just return success with user info
+        res.json({ 
+          success: true, 
+          message: "Login successful",
+          user: { id: user.id, username: user.username }
+        });
+      } else {
+        res.status(401).json({ success: false, message: "Invalid username or password" });
+      }
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ success: false, message: "Invalid login data", errors: error.errors });
+      } else {
         res.status(500).json({ success: false, message: "Internal server error" });
       }
     }

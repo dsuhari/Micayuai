@@ -46,6 +46,9 @@ export default function AboutSection() {
               <p>
                 <strong>Published Author:</strong> "Enterprise Architektur entschlüsselt" (Springer Vieweg, 2024) - a comprehensive practical guide to enterprise architecture fundamentals and applications.
               </p>
+              <p>
+                <strong>Professional Network:</strong> Connect with Dennis on <a href="https://www.linkedin.com/in/dennis-suhari/" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/80 font-medium">LinkedIn</a> for insights on enterprise architecture and data analytics.
+              </p>
             </div>
 
             <div className="mt-8 space-y-4">
