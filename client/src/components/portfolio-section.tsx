@@ -27,13 +27,7 @@ export default function PortfolioSection() {
       image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
       tags: ["Executive Coaching", "AI Strategy", "Leadership Development"]
     },
-    {
-      category: "Hybrid Training Program",
-      title: "Healthcare Digital Transformation",
-      description: "Combined training and coaching program for healthcare IT teams, accelerating cloud migration and AI adoption by 6 months.",
-      image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
-      tags: ["Healthcare IT", "Digital Transformation", "Team Development"]
-    }
+
   ];
 
   return (
@@ -60,7 +54,7 @@ export default function PortfolioSection() {
           </motion.p>
         </div>
 
-        <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-2 max-w-4xl mx-auto">
           {caseStudies.map((study, index) => (
             <motion.div
               key={study.title}
