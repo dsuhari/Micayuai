@@ -117,7 +117,7 @@ export default function Footer() {
           className="mt-12 border-t border-slate-700 pt-8"
         >
           <p className="text-base text-slate-400 xl:text-center">
-            © 2024 DatarcAde.ai. All rights reserved.
+            © 2025 DatarcAde.ai. All rights reserved.
           </p>
         </motion.div>
       </div>
