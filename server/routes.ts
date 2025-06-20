@@ -50,6 +50,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const validatedData = insertContactSubmissionSchema.parse(req.body);
       const submission = await storage.createContactSubmission(validatedData);
       
+      // If this is a course registration or coaching inquiry, also create a registered user
+      if (validatedData.service === "course-enrollment" || 
+          validatedData.service === "data-ai-coaching" ||
+          validatedData.service === "Enterprise Architecture Course Registration" ||
+          (validatedData.message && validatedData.message.includes("Course Registration"))) {
+        
+        try {
+          // Check if user already exists
+          const existingUser = await storage.getRegisteredUserByEmail(validatedData.email);
+          
+          if (!existingUser) {
+            // Extract first and last name from full name if possible
+            const nameParts = validatedData.name.trim().split(" ");
+            const firstName = nameParts[0] || "";
+            const lastName = nameParts.slice(1).join(" ") || "";
+            
+            const userSource = validatedData.service === "data-ai-coaching" ? "data-ai-coaching" : "course-enrollment";
+            
+            await storage.createRegisteredUser({
+              email: validatedData.email,
+              firstName: firstName || null,
+              lastName: lastName || null,
+              company: validatedData.company || null,
+              source: userSource
+            });
+          }
+        } catch (userError) {
+          console.error("Failed to create registered user:", userError);
+          // Continue with contact submission even if user creation fails
+        }
+      }
+      
       // Send email notification
       const emailSent = await sendContactEmail({
         name: validatedData.name,
