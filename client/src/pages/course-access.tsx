@@ -4,18 +4,13 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
-import { LogIn, BookOpen, Play, Clock, CheckCircle } from "lucide-react";
+import { LogIn, BookOpen, Play, Clock, CheckCircle, FileVideo } from "lucide-react";
 import { motion } from "framer-motion";
+import { type Video } from "@shared/schema";
 
-interface CourseModule {
-  id: number;
-  title: string;
-  description: string;
-  duration: string;
-  completed: boolean;
-}
+
 
 export default function CourseAccess() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -24,79 +19,11 @@ export default function CourseAccess() {
   const [user, setUser] = useState<any>(null);
   const { toast } = useToast();
 
-  // Course modules data
-  const courseModules: CourseModule[] = [
-    {
-      id: 1,
-      title: "Einführung in Enterprise Architecture",
-      description: "Grundlagen und Konzepte der Unternehmensarchitektur",
-      duration: "45 min",
-      completed: false
-    },
-    {
-      id: 2,
-      title: "TOGAF Framework Überblick",
-      description: "The Open Group Architecture Framework verstehen",
-      duration: "60 min",
-      completed: false
-    },
-    {
-      id: 3,
-      title: "Business Architecture",
-      description: "Geschäftsarchitektur und Prozessmodellierung",
-      duration: "50 min",
-      completed: false
-    },
-    {
-      id: 4,
-      title: "Data Architecture",
-      description: "Datenarchitektur und Informationsmanagement",
-      duration: "55 min",
-      completed: false
-    },
-    {
-      id: 5,
-      title: "Application Architecture",
-      description: "Anwendungsarchitektur und Systemintegration",
-      duration: "65 min",
-      completed: false
-    },
-    {
-      id: 6,
-      title: "Cloud-Native Architectures",
-      description: "Moderne Cloud-basierte Architekturmuster",
-      duration: "70 min",
-      completed: false
-    },
-    {
-      id: 7,
-      title: "Event-Driven Architecture",
-      description: "Ereignisgesteuerte Systeme und Apache Kafka",
-      duration: "60 min",
-      completed: false
-    },
-    {
-      id: 8,
-      title: "Data Mesh und Analytics",
-      description: "Moderne Datenarchitekturen und Analytics-Plattformen",
-      duration: "75 min",
-      completed: false
-    },
-    {
-      id: 9,
-      title: "AI Integration",
-      description: "KI und Machine Learning in der Enterprise Architecture",
-      duration: "65 min",
-      completed: false
-    },
-    {
-      id: 10,
-      title: "Praxisprojekt",
-      description: "Banking-Fallstudie und Implementierungsstrategien",
-      duration: "90 min",
-      completed: false
-    }
-  ];
+  // Load videos from admin uploads
+  const { data: videos = [], isLoading: videosLoading } = useQuery<Video[]>({
+    queryKey: ["/api/videos"],
+    enabled: isLoggedIn,
+  });
 
   useEffect(() => {
     // Check if user is already logged in
@@ -258,11 +185,19 @@ export default function CourseAccess() {
             <div className="bg-blue-50 p-6 rounded-lg">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
                 <div>
-                  <div className="text-2xl font-bold text-blue-600">10</div>
-                  <div className="text-sm text-gray-600">Module</div>
+                  <div className="text-2xl font-bold text-blue-600">{videos.length}</div>
+                  <div className="text-sm text-gray-600">Videos verfügbar</div>
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-blue-600">~10h</div>
+                  <div className="text-2xl font-bold text-blue-600">
+                    {videos.reduce((total, video) => {
+                      if (video.duration) {
+                        const match = video.duration.match(/(\d+)/);
+                        return total + (match ? parseInt(match[1]) : 0);
+                      }
+                      return total;
+                    }, 0)} min
+                  </div>
                   <div className="text-sm text-gray-600">Gesamtdauer</div>
                 </div>
                 <div>
@@ -273,49 +208,80 @@ export default function CourseAccess() {
             </div>
           </div>
 
-          {/* Course Modules */}
+          {/* Course Videos */}
           <div className="grid gap-4">
-            {courseModules.map((module, index) => (
-              <motion.div
-                key={module.id}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-              >
-                <Card className="hover:shadow-md transition-shadow">
-                  <CardContent className="p-6">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-4">
-                        <div className="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-                          <span className="text-blue-600 font-semibold">{module.id}</span>
-                        </div>
-                        <div className="flex-1">
-                          <h3 className="text-lg font-semibold text-gray-900 mb-1">
-                            {module.title}
-                          </h3>
-                          <p className="text-gray-600 text-sm mb-2">
-                            {module.description}
-                          </p>
-                          <div className="flex items-center gap-2 text-sm text-gray-500">
-                            <Clock className="w-4 h-4" />
-                            <span>{module.duration}</span>
+            {videosLoading ? (
+              <div className="text-center py-8">
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
+                <p className="mt-2 text-gray-600">Videos werden geladen...</p>
+              </div>
+            ) : videos.length === 0 ? (
+              <Card>
+                <CardContent className="p-12 text-center">
+                  <FileVideo className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+                  <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                    Noch keine Videos verfügbar
+                  </h3>
+                  <p className="text-gray-600">
+                    Der Administrator hat noch keine Kursvideos hochgeladen. 
+                    Bitte prüfen Sie später erneut.
+                  </p>
+                </CardContent>
+              </Card>
+            ) : (
+              videos.map((video, index) => (
+                <motion.div
+                  key={video.id}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                >
+                  <Card className="hover:shadow-md transition-shadow">
+                    <CardContent className="p-6">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-4">
+                          <div className="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                            {video.moduleNumber ? (
+                              <span className="text-blue-600 font-semibold">{video.moduleNumber}</span>
+                            ) : (
+                              <FileVideo className="w-6 h-6 text-blue-600" />
+                            )}
+                          </div>
+                          <div className="flex-1">
+                            <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                              {video.title}
+                            </h3>
+                            {video.description && (
+                              <p className="text-gray-600 text-sm mb-2">
+                                {video.description}
+                              </p>
+                            )}
+                            <div className="flex items-center gap-4 text-sm text-gray-500">
+                              {video.duration && (
+                                <div className="flex items-center gap-1">
+                                  <Clock className="w-4 h-4" />
+                                  <span>{video.duration}</span>
+                                </div>
+                              )}
+                              {video.fileSize && (
+                                <span>Größe: {video.fileSize}</span>
+                              )}
+                              <span>Hochgeladen: {new Date(video.uploadedAt).toLocaleDateString('de-DE')}</span>
+                            </div>
                           </div>
                         </div>
+                        <div className="flex items-center gap-3">
+                          <Button size="sm">
+                            <Play className="w-4 h-4 mr-2" />
+                            Abspielen
+                          </Button>
+                        </div>
                       </div>
-                      <div className="flex items-center gap-3">
-                        {module.completed && (
-                          <CheckCircle className="w-6 h-6 text-green-600" />
-                        )}
-                        <Button size="sm" disabled={index > 0}>
-                          <Play className="w-4 h-4 mr-2" />
-                          {index === 0 ? "Starten" : "Gesperrt"}
-                        </Button>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              ))
+            )}
           </div>
 
           {/* Course Info */}
@@ -348,14 +314,17 @@ export default function CourseAccess() {
                 <div className="mb-4">
                   <div className="flex justify-between text-sm text-gray-600 mb-2">
                     <span>Abgeschlossen</span>
-                    <span>0/10 Module</span>
+                    <span>0/{videos.length} Videos</span>
                   </div>
                   <div className="w-full bg-gray-200 rounded-full h-2">
                     <div className="bg-blue-600 h-2 rounded-full" style={{ width: "0%" }}></div>
                   </div>
                 </div>
                 <p className="text-sm text-gray-600">
-                  Beginnen Sie mit Modul 1, um Ihren Lernfortschritt zu starten.
+                  {videos.length > 0 
+                    ? "Beginnen Sie mit dem ersten Video, um Ihren Lernfortschritt zu starten."
+                    : "Videos werden vom Administrator hochgeladen und erscheinen hier automatisch."
+                  }
                 </p>
               </CardContent>
             </Card>
