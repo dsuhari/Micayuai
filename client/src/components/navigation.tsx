@@ -1,0 +1,127 @@
+import { useState, useEffect } from "react";
+import { Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+export default function Navigation() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const toggleMenu = () => setIsOpen(!isOpen);
+
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+      setIsOpen(false);
+    }
+  };
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 768) {
+        setIsOpen(false);
+      }
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  return (
+    <nav className="bg-white shadow-sm border-b border-slate-200 sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          {/* Logo */}
+          <div className="flex-shrink-0">
+            <div className="text-2xl font-bold text-primary">DatarcAde.ai</div>
+          </div>
+          
+          {/* Desktop Navigation */}
+          <div className="hidden md:block">
+            <div className="ml-10 flex items-baseline space-x-8">
+              <button 
+                onClick={() => scrollToSection('home')}
+                className="text-slate-900 hover:text-primary px-3 py-2 text-sm font-medium transition-colors"
+              >
+                Home
+              </button>
+              <button 
+                onClick={() => scrollToSection('services')}
+                className="text-slate-600 hover:text-primary px-3 py-2 text-sm font-medium transition-colors"
+              >
+                Services
+              </button>
+              <button 
+                onClick={() => scrollToSection('about')}
+                className="text-slate-600 hover:text-primary px-3 py-2 text-sm font-medium transition-colors"
+              >
+                About
+              </button>
+              <button 
+                onClick={() => scrollToSection('portfolio')}
+                className="text-slate-600 hover:text-primary px-3 py-2 text-sm font-medium transition-colors"
+              >
+                Portfolio
+              </button>
+              <Button 
+                onClick={() => scrollToSection('contact')}
+                className="bg-primary text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-secondary transition-colors"
+              >
+                Contact Us
+              </Button>
+            </div>
+          </div>
+          
+          {/* Mobile menu button */}
+          <div className="md:hidden">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={toggleMenu}
+              className="inline-flex items-center justify-center p-2 rounded-md text-slate-600 hover:text-primary hover:bg-slate-100"
+            >
+              {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </Button>
+          </div>
+        </div>
+      </div>
+      
+      {/* Mobile menu */}
+      {isOpen && (
+        <div className="md:hidden">
+          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t border-slate-200">
+            <button 
+              onClick={() => scrollToSection('home')}
+              className="text-slate-900 hover:text-primary block px-3 py-2 text-base font-medium w-full text-left"
+            >
+              Home
+            </button>
+            <button 
+              onClick={() => scrollToSection('services')}
+              className="text-slate-600 hover:text-primary block px-3 py-2 text-base font-medium w-full text-left"
+            >
+              Services
+            </button>
+            <button 
+              onClick={() => scrollToSection('about')}
+              className="text-slate-600 hover:text-primary block px-3 py-2 text-base font-medium w-full text-left"
+            >
+              About
+            </button>
+            <button 
+              onClick={() => scrollToSection('portfolio')}
+              className="text-slate-600 hover:text-primary block px-3 py-2 text-base font-medium w-full text-left"
+            >
+              Portfolio
+            </button>
+            <Button 
+              onClick={() => scrollToSection('contact')}
+              className="bg-primary text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-secondary w-full"
+            >
+              Contact Us
+            </Button>
+          </div>
+        </div>
+      )}
+    </nav>
+  );
+}
