@@ -192,7 +192,6 @@ export default function CourseSection() {
           className="mt-12 text-center"
         >
           <p className="text-sm text-slate-600 max-w-2xl mx-auto">
-            Join hundreds of professionals who have advanced their careers with our comprehensive Enterprise Architecture training. 
             Contact us below to secure your enrollment and start your modern EA journey today.
           </p>
         </motion.div>
