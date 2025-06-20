@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
+import AsianIllustration from "./asian-illustration";
 
 export default function HeroSection() {
   const scrollToSection = (sectionId: string) => {
@@ -60,12 +61,15 @@ export default function HeroSection() {
           </main>
         </div>
       </div>
-      <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2">
-        <img 
-          className="h-56 w-full object-cover sm:h-72 md:h-96 lg:w-full lg:h-full" 
-          src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&h=800" 
-          alt="Modern office environment for Enterprise Architecture training"
-        />
+      <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2 flex items-center justify-center bg-gradient-to-br from-slate-50 to-blue-50">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, delay: 0.5 }}
+          className="w-full max-w-md mx-auto"
+        >
+          <AsianIllustration />
+        </motion.div>
       </div>
     </section>
   );
