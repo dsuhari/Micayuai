@@ -59,6 +59,7 @@ export const videos = pgTable("videos", {
   duration: text("duration"),
   moduleNumber: text("module_number"),
   price: text("price"), // Preis für das Video
+  difficultyLevel: integer("difficulty_level").default(1), // Schwierigkeitsgrad 1-5
   uploadedAt: timestamp("uploaded_at").defaultNow().notNull(),
   isActive: boolean("is_active").default(true).notNull(),
 });
@@ -124,6 +125,7 @@ export const insertVideoSchema = createInsertSchema(videos).pick({
   duration: true,
   moduleNumber: true,
   price: true,
+  difficultyLevel: true,
 });
 
 export const insertPurchaseSchema = createInsertSchema(purchases).pick({

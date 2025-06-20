@@ -4,19 +4,20 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Badge } from "@/components/ui/badge";
 import { Clock, Users, Award, CheckCircle } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import DifficultyIndicator from "./difficulty-indicator";
 
 export default function CourseSection() {
   const { t } = useLanguage();
   
   const courseFeatures = [
-    "6 comprehensive modules using the Micayu GmbH case study",
-    "Practical EA implementation from foundations to transformation",
-    "AI integration strategies and cloud infrastructure design",
-    "Real-world enterprise transformation program development",
-    "Interactive workshops and Q&A sessions",
-    "Downloadable frameworks and implementation templates",
-    "Certificate of completion",
-    "Lifetime access to course materials"
+    t('course.features.comprehensive'),
+    t('course.features.practical'),
+    t('course.features.ai_cloud'),
+    t('course.features.transformation'),
+    t('course.features.workshops'),
+    t('course.features.templates'),
+    t('course.features.certificate'),
+    t('course.features.lifetime')
   ];
 
   return (
@@ -101,10 +102,10 @@ export default function CourseSection() {
 
                 <div className="bg-slate-50 p-4 rounded-lg">
                   <Badge variant="secondary" className="mb-2">
-                    German Language
+                    {t('course.german_language')}
                   </Badge>
                   <p className="text-sm text-slate-600">
-                    Course delivered in German with practical examples from the German enterprise landscape.
+                    {t('course.german_desc')}
                   </p>
                 </div>
               </CardContent>
@@ -118,7 +119,7 @@ export default function CourseSection() {
                     contactSection?.scrollIntoView({ behavior: 'smooth' });
                   }}
                 >
-                  Enroll Now - 89 EUR
+                  {t('course.enroll_now')}
                 </Button>
               </CardFooter>
             </Card>
@@ -149,15 +150,24 @@ export default function CourseSection() {
               </h4>
               <div className="space-y-4">
                 <div className="border-l-4 border-blue-200 pl-4">
-                  <h5 className="font-medium text-slate-900">{t('module.1.title')}</h5>
+                  <div className="flex items-center justify-between mb-2">
+                    <h5 className="font-medium text-slate-900">{t('module.1.title')}</h5>
+                    <DifficultyIndicator level={1} size="sm" />
+                  </div>
                   <p className="text-sm text-slate-600">{t('module.1.desc')}</p>
                 </div>
                 <div className="border-l-4 border-blue-200 pl-4">
-                  <h5 className="font-medium text-slate-900">{t('module.2.title')}</h5>
+                  <div className="flex items-center justify-between mb-2">
+                    <h5 className="font-medium text-slate-900">{t('module.2.title')}</h5>
+                    <DifficultyIndicator level={2} size="sm" />
+                  </div>
                   <p className="text-sm text-slate-600">{t('module.2.desc')}</p>
                 </div>
                 <div className="border-l-4 border-blue-200 pl-4">
-                  <h5 className="font-medium text-slate-900">{t('module.3.title')}</h5>
+                  <div className="flex items-center justify-between mb-2">
+                    <h5 className="font-medium text-slate-900">{t('module.3.title')}</h5>
+                    <DifficultyIndicator level={3} size="sm" />
+                  </div>
                   <p className="text-sm text-slate-600">{t('module.3.desc')}</p>
                 </div>
               </div>
@@ -171,15 +181,24 @@ export default function CourseSection() {
               </h4>
               <div className="space-y-4">
                 <div className="border-l-4 border-primary/30 pl-4">
-                  <h5 className="font-medium text-slate-900">{t('module.4.title')}</h5>
+                  <div className="flex items-center justify-between mb-2">
+                    <h5 className="font-medium text-slate-900">{t('module.4.title')}</h5>
+                    <DifficultyIndicator level={4} size="sm" />
+                  </div>
                   <p className="text-sm text-slate-600">{t('module.4.desc')}</p>
                 </div>
                 <div className="border-l-4 border-primary/30 pl-4">
-                  <h5 className="font-medium text-slate-900">{t('module.5.title')}</h5>
+                  <div className="flex items-center justify-between mb-2">
+                    <h5 className="font-medium text-slate-900">{t('module.5.title')}</h5>
+                    <DifficultyIndicator level={4} size="sm" />
+                  </div>
                   <p className="text-sm text-slate-600">{t('module.5.desc')}</p>
                 </div>
                 <div className="border-l-4 border-primary/30 pl-4">
-                  <h5 className="font-medium text-slate-900">{t('module.6.title')}</h5>
+                  <div className="flex items-center justify-between mb-2">
+                    <h5 className="font-medium text-slate-900">{t('module.6.title')}</h5>
+                    <DifficultyIndicator level={5} size="sm" />
+                  </div>
                   <p className="text-sm text-slate-600">{t('module.6.desc')}</p>
                 </div>
               </div>

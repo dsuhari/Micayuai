@@ -9,6 +9,8 @@ import { apiRequest } from "@/lib/queryClient";
 import { LogIn, BookOpen, Play, Clock, CheckCircle, FileVideo, X } from "lucide-react";
 import { motion } from "framer-motion";
 import { type Video } from "@shared/schema";
+import { useLanguage } from "@/contexts/LanguageContext";
+import DifficultyIndicator from "@/components/difficulty-indicator";
 
 
 
@@ -18,6 +20,7 @@ export default function CourseAccess() {
   const [user, setUser] = useState<any>(null);
   const [selectedVideo, setSelectedVideo] = useState<Video | null>(null);
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   // Load videos accessible to the logged-in customer
   const { data: videos = [], isLoading: videosLoading } = useQuery<Video[]>({
@@ -55,8 +58,8 @@ export default function CourseAccess() {
     },
     onSuccess: (data: any) => {
       toast({
-        title: "Login Erfolgreich",
-        description: `Willkommen ${data.user.name}! Sie haben Zugang zu ${data.purchaseCount} Video(s).`,
+        title: t('login.success'),
+        description: `${t('login.welcome')} ${data.user.name}! ${t('login.access_count')} ${data.purchaseCount} ${t('login.videos')}.`,
       });
       setUser(data.user);
       setIsLoggedIn(true);
@@ -65,8 +68,8 @@ export default function CourseAccess() {
     },
     onError: (error: Error) => {
       toast({
-        title: "Login Fehlgeschlagen",
-        description: error.message || "Email nicht gefunden oder kein Kurszugang vorhanden",
+        title: t('login.failed'),
+        description: error.message || t('login.error_desc'),
         variant: "destructive",
       });
     },
@@ -194,14 +197,14 @@ export default function CourseAccess() {
             <div className="flex items-center gap-3">
               <BookOpen className="w-8 h-8 text-blue-600" />
               <div>
-                <h1 className="text-xl font-bold text-gray-900">Enterprise Architecture Kurs</h1>
+                <h1 className="text-xl font-bold text-gray-900">{t('course.title')}</h1>
                 <p className="text-sm text-gray-600">Dennis Suhari - micayu.ai</p>
               </div>
             </div>
             <div className="flex items-center gap-4">
-              <span className="text-sm text-gray-600">Willkommen, {user?.name || user?.email}</span>
+              <span className="text-sm text-gray-600">{t('course.welcome')}, {user?.name || user?.email}</span>
               <Button variant="outline" size="sm" onClick={handleLogout}>
-                Abmelden
+                {t('course.logout')}
               </Button>
             </div>
           </div>
@@ -217,13 +220,13 @@ export default function CourseAccess() {
         >
           <div className="mb-8">
             <h2 className="text-3xl font-bold text-gray-900 mb-4">
-              Einführung in Enterprise Architektur
+              {t('course.intro_title')}
             </h2>
             <div className="bg-blue-50 p-6 rounded-lg">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
                 <div>
                   <div className="text-2xl font-bold text-blue-600">{videos.length}</div>
-                  <div className="text-sm text-gray-600">Videos verfügbar</div>
+                  <div className="text-sm text-gray-600">{t('course.videos_available')}</div>
                 </div>
                 <div>
                   <div className="text-2xl font-bold text-blue-600">
@@ -235,13 +238,13 @@ export default function CourseAccess() {
                       return total;
                     }, 0)} min
                   </div>
-                  <div className="text-sm text-gray-600">Gesamtdauer</div>
+                  <div className="text-sm text-gray-600">{t('course.total_duration')}</div>
                 </div>
                 <div>
                   <div className="text-2xl font-bold text-blue-600">
                     €{videos.reduce((total, video) => total + parseFloat(video.price || "0"), 0).toFixed(2)}
                   </div>
-                  <div className="text-sm text-gray-600">Gekaufte Inhalte</div>
+                  <div className="text-sm text-gray-600">{t('course.purchased_content')}</div>
                 </div>
               </div>
             </div>
@@ -252,20 +255,20 @@ export default function CourseAccess() {
             {videosLoading ? (
               <div className="text-center py-8">
                 <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
-                <p className="mt-2 text-gray-600">Videos werden geladen...</p>
+                <p className="mt-2 text-gray-600">{t('course.loading_videos')}</p>
               </div>
             ) : videos.length === 0 ? (
               <Card>
                 <CardContent className="p-12 text-center">
                   <FileVideo className="w-16 h-16 text-gray-400 mx-auto mb-4" />
                   <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                    Keine Videos verfügbar
+                    {t('course.no_videos')}
                   </h3>
                   <p className="text-gray-600 mb-4">
-                    Sie haben noch keine Videos gekauft oder Ihnen wurden keine Videos zugewiesen.
+                    {t('course.no_videos_desc')}
                   </p>
                   <p className="text-sm text-gray-500">
-                    Kontaktieren Sie uns, um Zugang zu weiteren Kursinhalten zu erhalten.
+                    {t('course.contact_us')}
                   </p>
                 </CardContent>
               </Card>
@@ -289,9 +292,14 @@ export default function CourseAccess() {
                             )}
                           </div>
                           <div className="flex-1">
-                            <h3 className="text-lg font-semibold text-gray-900 mb-1">
-                              {video.title}
-                            </h3>
+                            <div className="flex items-center justify-between mb-1">
+                              <h3 className="text-lg font-semibold text-gray-900">
+                                {video.title}
+                              </h3>
+                              {(video as any).difficultyLevel && (
+                                <DifficultyIndicator level={(video as any).difficultyLevel} size="sm" />
+                              )}
+                            </div>
                             {video.description && (
                               <p className="text-gray-600 text-sm mb-2">
                                 {video.description}
@@ -305,9 +313,9 @@ export default function CourseAccess() {
                                 </div>
                               )}
                               {video.fileSize && (
-                                <span>Größe: {video.fileSize}</span>
+                                <span>{t('course.file_size')}: {video.fileSize}</span>
                               )}
-                              <span>Hochgeladen: {new Date(video.uploadedAt).toLocaleDateString('de-DE')}</span>
+                              <span>{t('course.uploaded')}: {new Date(video.uploadedAt).toLocaleDateString(t('course.date_locale'))}</span>
                             </div>
                           </div>
                         </div>
@@ -317,7 +325,7 @@ export default function CourseAccess() {
                             onClick={() => setSelectedVideo(video)}
                           >
                             <Play className="w-4 h-4 mr-2" />
-                            Abspielen
+                            {t('course.play')}
                           </Button>
                         </div>
                       </div>
@@ -332,20 +340,19 @@ export default function CourseAccess() {
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
             <Card>
               <CardHeader>
-                <CardTitle>Über diesen Kurs</CardTitle>
+                <CardTitle>{t('course.about_title')}</CardTitle>
               </CardHeader>
               <CardContent>
                 <p className="text-gray-600 mb-4">
-                  Lernen Sie die Grundlagen und modernen Ansätze der Enterprise Architecture 
-                  von Dennis Suhari, einem erfahrenen IT-Architekten mit über 17 Jahren Erfahrung.
+                  {t('course.about_desc')}
                 </p>
                 <ul className="space-y-2 text-sm text-gray-600">
-                  <li>• EA-Grundlagen und Governance-Frameworks</li>
-                  <li>• Architekturentwicklung am Micayu GmbH Beispiel</li>
-                  <li>• Business Applications Landscape and Reporting & Analytics Strategy</li>
-                  <li>• AI-Integration in Unternehmensarchitekturen</li>
-                  <li>• Cloud Infrastructure Architecture</li>
-                  <li>• Transformation Programme Management</li>
+                  <li>• {t('course.about_item1')}</li>
+                  <li>• {t('course.about_item2')}</li>
+                  <li>• {t('course.about_item3')}</li>
+                  <li>• {t('course.about_item4')}</li>
+                  <li>• {t('course.about_item5')}</li>
+                  <li>• {t('course.about_item6')}</li>
                 </ul>
               </CardContent>
             </Card>

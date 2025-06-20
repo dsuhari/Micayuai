@@ -64,7 +64,7 @@ export default function Navigation() {
                 onClick={() => scrollToSection('course-payment')}
                 className="text-slate-600 hover:text-primary px-3 py-2 text-sm font-medium transition-colors"
               >
-                Anmeldung
+                {t('nav.registration')}
               </button>
               <button 
                 onClick={() => scrollToSection('about')}
