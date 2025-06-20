@@ -1,4 +1,4 @@
-import { users, contactSubmissions, customers, videos, type User, type InsertUser, type ContactSubmission, type InsertContactSubmission, type Customer, type InsertCustomer, type Video, type InsertVideo, type AdminLoginCredentials } from "@shared/schema";
+import { users, contactSubmissions, customers, videos, registeredUsers, type User, type InsertUser, type ContactSubmission, type InsertContactSubmission, type Customer, type InsertCustomer, type Video, type InsertVideo, type RegisteredUser, type InsertRegisteredUser, type AdminLoginCredentials } from "@shared/schema";
 
 export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
@@ -17,6 +17,13 @@ export interface IStorage {
   createVideo(video: InsertVideo): Promise<Video>;
   updateVideo(id: number, updates: Partial<InsertVideo>): Promise<Video>;
   deleteVideo(id: number): Promise<boolean>;
+  // Registered User methods
+  getAllRegisteredUsers(): Promise<RegisteredUser[]>;
+  getRegisteredUserById(id: number): Promise<RegisteredUser | undefined>;
+  getRegisteredUserByEmail(email: string): Promise<RegisteredUser | undefined>;
+  createRegisteredUser(user: InsertRegisteredUser): Promise<RegisteredUser>;
+  updateRegisteredUser(id: number, updates: Partial<InsertRegisteredUser>): Promise<RegisteredUser>;
+  deactivateRegisteredUser(id: number): Promise<boolean>;
 }
 
 export class MemStorage implements IStorage {
@@ -24,20 +31,24 @@ export class MemStorage implements IStorage {
   private contactSubmissions: Map<number, ContactSubmission>;
   private customers: Map<number, Customer>;
   private videos: Map<number, Video>;
+  private registeredUsers: Map<number, RegisteredUser>;
   private currentUserId: number;
   private currentContactId: number;
   private currentCustomerId: number;
   private currentVideoId: number;
+  private currentRegisteredUserId: number;
 
   constructor() {
     this.users = new Map();
     this.contactSubmissions = new Map();
     this.customers = new Map();
     this.videos = new Map();
+    this.registeredUsers = new Map();
     this.currentUserId = 1;
     this.currentCustomerId = 1;
     this.currentContactId = 1;
     this.currentVideoId = 1;
+    this.currentRegisteredUserId = 1;
     
     // Create default admin user
     this.users.set(1, {
@@ -46,6 +57,31 @@ export class MemStorage implements IStorage {
       password: "admin"
     });
     this.currentUserId = 2;
+
+    // Add some sample registered users
+    this.registeredUsers.set(1, {
+      id: 1,
+      email: "max.mustermann@example.com",
+      firstName: "Max",
+      lastName: "Mustermann",
+      company: "TechCorp GmbH",
+      registeredAt: new Date("2024-01-15"),
+      isActive: true,
+      source: "course-enrollment"
+    });
+    
+    this.registeredUsers.set(2, {
+      id: 2,
+      email: "anna.schmidt@consulting.de",
+      firstName: "Anna",
+      lastName: "Schmidt",
+      company: "Schmidt Consulting",
+      registeredAt: new Date("2024-02-20"),
+      isActive: true,
+      source: "contact-form"
+    });
+    
+    this.currentRegisteredUserId = 3;
   }
 
   async getUser(id: number): Promise<User | undefined> {
@@ -164,6 +200,55 @@ export class MemStorage implements IStorage {
     }
     const updatedVideo = { ...video, isActive: false };
     this.videos.set(id, updatedVideo);
+    return true;
+  }
+
+  // Registered User methods
+  async getAllRegisteredUsers(): Promise<RegisteredUser[]> {
+    return Array.from(this.registeredUsers.values()).filter(user => user.isActive);
+  }
+
+  async getRegisteredUserById(id: number): Promise<RegisteredUser | undefined> {
+    return this.registeredUsers.get(id);
+  }
+
+  async getRegisteredUserByEmail(email: string): Promise<RegisteredUser | undefined> {
+    return Array.from(this.registeredUsers.values()).find(user => user.email === email);
+  }
+
+  async createRegisteredUser(insertUser: InsertRegisteredUser): Promise<RegisteredUser> {
+    const id = this.currentRegisteredUserId++;
+    const user: RegisteredUser = {
+      id,
+      email: insertUser.email,
+      firstName: insertUser.firstName || null,
+      lastName: insertUser.lastName || null,
+      company: insertUser.company || null,
+      registeredAt: new Date(),
+      isActive: true,
+      source: insertUser.source || null,
+    };
+    this.registeredUsers.set(id, user);
+    return user;
+  }
+
+  async updateRegisteredUser(id: number, updates: Partial<InsertRegisteredUser>): Promise<RegisteredUser> {
+    const user = this.registeredUsers.get(id);
+    if (!user) {
+      throw new Error("User not found");
+    }
+    const updatedUser = { ...user, ...updates };
+    this.registeredUsers.set(id, updatedUser);
+    return updatedUser;
+  }
+
+  async deactivateRegisteredUser(id: number): Promise<boolean> {
+    const user = this.registeredUsers.get(id);
+    if (!user) {
+      return false;
+    }
+    const updatedUser = { ...user, isActive: false };
+    this.registeredUsers.set(id, updatedUser);
     return true;
   }
 }

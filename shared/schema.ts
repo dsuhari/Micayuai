@@ -8,6 +8,17 @@ export const users = pgTable("users", {
   password: text("password").notNull(),
 });
 
+export const registeredUsers = pgTable("registered_users", {
+  id: serial("id").primaryKey(),
+  email: text("email").notNull().unique(),
+  firstName: text("first_name"),
+  lastName: text("last_name"),
+  company: text("company"),
+  registeredAt: timestamp("registered_at").defaultNow().notNull(),
+  isActive: boolean("is_active").default(true).notNull(),
+  source: text("source"), // 'course-enrollment', 'contact-form', etc.
+});
+
 export const contactSubmissions = pgTable("contact_submissions", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
@@ -67,6 +78,14 @@ export const insertVideoSchema = createInsertSchema(videos).pick({
   moduleNumber: true,
 });
 
+export const insertRegisteredUserSchema = createInsertSchema(registeredUsers).pick({
+  email: true,
+  firstName: true,
+  lastName: true,
+  company: true,
+  source: true,
+});
+
 export const loginSchema = z.object({
   email: z.string().email(),
   password: z.string().min(1),
@@ -85,5 +104,7 @@ export type InsertCustomer = z.infer<typeof insertCustomerSchema>;
 export type Customer = typeof customers.$inferSelect;
 export type InsertVideo = z.infer<typeof insertVideoSchema>;
 export type Video = typeof videos.$inferSelect;
+export type InsertRegisteredUser = z.infer<typeof insertRegisteredUserSchema>;
+export type RegisteredUser = typeof registeredUsers.$inferSelect;
 export type LoginCredentials = z.infer<typeof loginSchema>;
 export type AdminLoginCredentials = z.infer<typeof adminLoginSchema>;

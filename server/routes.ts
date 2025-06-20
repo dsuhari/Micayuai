@@ -2,7 +2,7 @@ import type { Express } from "express";
 import express from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertContactSubmissionSchema, insertVideoSchema, adminLoginSchema, type Video } from "@shared/schema";
+import { insertContactSubmissionSchema, insertVideoSchema, insertRegisteredUserSchema, adminLoginSchema, type Video, type RegisteredUser } from "@shared/schema";
 import { z } from "zod";
 import { sendContactEmail } from "./email";
 import multer from "multer";
@@ -199,6 +199,59 @@ export async function registerRoutes(app: Express): Promise<Server> {
         res.json({ success: true, message: "Video deleted successfully" });
       } else {
         res.status(404).json({ success: false, message: "Video not found" });
+      }
+    } catch (error) {
+      res.status(500).json({ success: false, message: "Internal server error" });
+    }
+  });
+
+  // Registered Users management endpoints
+  app.get("/api/registered-users", async (req, res) => {
+    try {
+      const users = await storage.getAllRegisteredUsers();
+      res.json(users);
+    } catch (error) {
+      res.status(500).json({ success: false, message: "Internal server error" });
+    }
+  });
+
+  app.post("/api/registered-users", async (req, res) => {
+    try {
+      const validatedData = insertRegisteredUserSchema.parse(req.body);
+      const user = await storage.createRegisteredUser(validatedData);
+      res.json(user);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ success: false, message: "Invalid user data", errors: error.errors });
+      } else {
+        res.status(500).json({ success: false, message: "Internal server error" });
+      }
+    }
+  });
+
+  app.put("/api/registered-users/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const validatedData = insertRegisteredUserSchema.partial().parse(req.body);
+      const user = await storage.updateRegisteredUser(id, validatedData);
+      res.json(user);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ success: false, message: "Invalid user data", errors: error.errors });
+      } else {
+        res.status(500).json({ success: false, message: "Internal server error" });
+      }
+    }
+  });
+
+  app.delete("/api/registered-users/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const success = await storage.deactivateRegisteredUser(id);
+      if (success) {
+        res.json({ success: true, message: "User deactivated successfully" });
+      } else {
+        res.status(404).json({ success: false, message: "User not found" });
       }
     } catch (error) {
       res.status(500).json({ success: false, message: "Internal server error" });

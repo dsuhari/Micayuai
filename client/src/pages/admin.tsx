@@ -5,10 +5,11 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
-import { LogOut, Mail, User, Building, MessageSquare, Calendar, Video as VideoIcon } from "lucide-react";
+import { LogOut, Mail, User, Building, MessageSquare, Calendar, Video as VideoIcon, Users } from "lucide-react";
 import { motion } from "framer-motion";
 import { type ContactSubmission } from "@shared/schema";
 import VideoManagement from "@/components/video-management";
+import UserManagement from "@/components/user-management";
 
 interface AdminUser {
   id: number;
@@ -66,10 +67,14 @@ export default function Admin() {
           transition={{ duration: 0.8 }}
         >
           <Tabs defaultValue="submissions" className="w-full">
-            <TabsList className="grid w-full grid-cols-2">
+            <TabsList className="grid w-full grid-cols-3">
               <TabsTrigger value="submissions" className="flex items-center gap-2">
                 <Mail className="h-4 w-4" />
                 Kontaktanfragen
+              </TabsTrigger>
+              <TabsTrigger value="users" className="flex items-center gap-2">
+                <Users className="h-4 w-4" />
+                Benutzerverwaltung
               </TabsTrigger>
               <TabsTrigger value="videos" className="flex items-center gap-2">
                 <VideoIcon className="h-4 w-4" />
@@ -162,6 +167,10 @@ export default function Admin() {
                   )}
                 </CardContent>
               </Card>
+            </TabsContent>
+            
+            <TabsContent value="users" className="mt-6">
+              <UserManagement />
             </TabsContent>
             
             <TabsContent value="videos" className="mt-6">
