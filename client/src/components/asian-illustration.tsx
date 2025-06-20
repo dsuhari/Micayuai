@@ -1,65 +1,115 @@
 export default function AsianIllustration() {
   return (
     <svg
-      width="400"
-      height="300"
-      viewBox="0 0 400 300"
+      width="600"
+      height="400"
+      viewBox="0 0 600 400"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className="w-full h-auto"
     >
-      {/* Background gradient */}
+      {/* High-quality gradients and patterns */}
       <defs>
-        <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#E0F2FE" />
-          <stop offset="100%" stopColor="#BAE6FD" />
+        <linearGradient id="officeWallGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#F8FAFC" />
+          <stop offset="50%" stopColor="#F1F5F9" />
+          <stop offset="100%" stopColor="#E2E8F0" />
         </linearGradient>
-        <linearGradient id="mountainGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#6B7280" />
-          <stop offset="100%" stopColor="#374151" />
+        
+        <linearGradient id="floorGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#8B7355" />
+          <stop offset="100%" stopColor="#6B5B47" />
         </linearGradient>
-        <linearGradient id="buildingGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#DC2626" />
-          <stop offset="100%" stopColor="#991B1B" />
+        
+        <linearGradient id="woodGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#D2B48C" />
+          <stop offset="30%" stopColor="#C19A6B" />
+          <stop offset="70%" stopColor="#A0522D" />
+          <stop offset="100%" stopColor="#8B4513" />
         </linearGradient>
+        
+        <linearGradient id="screenGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#60A5FA" />
+          <stop offset="100%" stopColor="#3B82F6" />
+        </linearGradient>
+        
+        <linearGradient id="bambooGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#86EFAC" />
+          <stop offset="50%" stopColor="#4ADE80" />
+          <stop offset="100%" stopColor="#22C55E" />
+        </linearGradient>
+        
+        <pattern id="tatami" patternUnits="userSpaceOnUse" width="40" height="40">
+          <rect width="40" height="40" fill="#E6D3A3" />
+          <rect x="2" y="2" width="36" height="36" fill="#DCC48E" stroke="#C4A972" strokeWidth="0.5" />
+          <line x1="0" y1="20" x2="40" y2="20" stroke="#B8975A" strokeWidth="1" />
+          <line x1="20" y1="0" x2="20" y2="40" stroke="#B8975A" strokeWidth="1" />
+        </pattern>
+        
+        <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="2" dy="4" stdDeviation="3" floodOpacity="0.3" />
+        </filter>
       </defs>
       
-      {/* Sky background */}
-      <rect width="400" height="300" fill="url(#skyGradient)" />
+      {/* Office background */}
+      <rect width="600" height="400" fill="url(#officeWallGradient)" />
       
-      {/* Mountains in background */}
-      <path
-        d="M0 200 Q50 150 100 180 T200 160 T300 170 T400 150 V300 H0 Z"
-        fill="url(#mountainGradient)"
-        opacity="0.3"
-      />
+      {/* Floor with tatami pattern */}
+      <rect x="0" y="320" width="600" height="80" fill="url(#tatami)" />
       
-      {/* Traditional building/temple */}
-      <g transform="translate(150, 120)">
-        {/* Main building structure */}
-        <rect x="20" y="60" width="60" height="80" fill="#8B4513" />
+      {/* Main desk - traditional Japanese style */}
+      <g transform="translate(150, 200)" filter="url(#shadow)">
+        {/* Desk surface */}
+        <rect x="0" y="40" width="300" height="80" fill="url(#woodGradient)" rx="4" />
+        <rect x="4" y="44" width="292" height="72" fill="#DEB887" opacity="0.3" />
         
-        {/* Traditional curved roof */}
-        <path
-          d="M10 60 Q20 45 50 50 Q80 45 90 60 Q85 55 50 55 Q15 55 10 60 Z"
-          fill="url(#buildingGradient)"
-        />
+        {/* Desk legs */}
+        <rect x="10" y="100" width="12" height="40" fill="url(#woodGradient)" />
+        <rect x="278" y="100" width="12" height="40" fill="url(#woodGradient)" />
+        <rect x="10" y="60" width="12" height="40" fill="url(#woodGradient)" />
+        <rect x="278" y="60" width="12" height="40" fill="url(#woodGradient)" />
+      </g>
+      
+      {/* Computer setup */}
+      <g transform="translate(200, 120)">
+        {/* Monitor */}
+        <rect x="80" y="60" width="120" height="75" fill="#1F2937" rx="8" filter="url(#shadow)" />
+        <rect x="85" y="65" width="110" height="65" fill="url(#screenGlow)" rx="4" />
         
-        {/* Roof details */}
-        <path
-          d="M15 65 Q50 58 85 65"
-          stroke="#7C2D12"
-          strokeWidth="2"
-          fill="none"
-        />
+        {/* Screen content - code/diagrams */}
+        <rect x="90" y="70" width="100" height="55" fill="#0F172A" rx="2" />
+        <line x1="95" y1="75" x2="140" y2="75" stroke="#10B981" strokeWidth="1" />
+        <line x1="95" y1="80" x2="120" y2="80" stroke="#F59E0B" strokeWidth="1" />
+        <line x1="95" y1="85" x2="160" y2="85" stroke="#60A5FA" strokeWidth="1" />
+        <line x1="95" y1="90" x2="135" y2="90" stroke="#EF4444" strokeWidth="1" />
         
-        {/* Windows */}
-        <rect x="30" y="80" width="12" height="15" fill="#FCD34D" opacity="0.8" />
-        <rect x="58" y="80" width="12" height="15" fill="#FCD34D" opacity="0.8" />
+        {/* Monitor stand */}
+        <rect x="135" y="135" width="30" height="20" fill="#374151" rx="4" />
+        <rect x="120" y="150" width="60" height="8" fill="#6B7280" rx="4" />
         
-        {/* Door */}
-        <rect x="42" y="105" width="16" height="35" fill="#7C2D12" />
-        <circle cx="54" cy="122" r="1" fill="#FCD34D" />
+        {/* Keyboard */}
+        <rect x="60" y="170" width="160" height="40" fill="#F3F4F6" rx="6" filter="url(#shadow)" />
+        <rect x="65" y="175" width="150" height="30" fill="#E5E7EB" rx="4" />
+        
+        {/* Keyboard keys */}
+        <g fill="#9CA3AF">
+          <rect x="70" y="180" width="8" height="6" rx="1" />
+          <rect x="82" y="180" width="8" height="6" rx="1" />
+          <rect x="94" y="180" width="8" height="6" rx="1" />
+          <rect x="106" y="180" width="8" height="6" rx="1" />
+          <rect x="118" y="180" width="8" height="6" rx="1" />
+          <rect x="130" y="180" width="8" height="6" rx="1" />
+          <rect x="142" y="180" width="8" height="6" rx="1" />
+          <rect x="154" y="180" width="8" height="6" rx="1" />
+          <rect x="166" y="180" width="8" height="6" rx="1" />
+          <rect x="178" y="180" width="8" height="6" rx="1" />
+          <rect x="190" y="180" width="8" height="6" rx="1" />
+          <rect x="202" y="180" width="8" height="6" rx="1" />
+        </g>
+        
+        {/* Mouse */}
+        <ellipse cx="250" cy="185" rx="15" ry="20" fill="#F9FAFB" filter="url(#shadow)" />
+        <ellipse cx="250" cy="185" rx="12" ry="17" fill="#E5E7EB" />
       </g>
       
       {/* Cherry blossom tree */}
