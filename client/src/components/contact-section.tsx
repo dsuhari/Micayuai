@@ -87,7 +87,7 @@ export default function ContactSection() {
                   <Mail className="h-6 w-6 text-slate-400" />
                 </div>
                 <div className="ml-3 text-base text-slate-600">
-                  <p>dennis.suhari@datarcade.ai</p>
+                  <p>dennis.suhari@micayu.ai</p>
                 </div>
               </div>
               <div className="flex">

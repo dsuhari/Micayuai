@@ -44,7 +44,7 @@ export default function ChatWidget() {
 
     // Price-related questions
     if (message.includes("price") || message.includes("cost") || message.includes("preis") || message.includes("kosten")) {
-      return "The 'Einführung in Enterprise Architektur' course is priced at 89 EUR. For personalized Data & AI Coaching services, please contact Dennis directly at dennis.suhari@datarcade.ai or +49 157 82207391 for a custom quote.";
+      return "The 'Einführung in Enterprise Architektur' course is priced at 89 EUR. For personalized Data & AI Coaching services, please contact Dennis directly at dennis.suhari@micayu.ai or +49 157 82207391 for a custom quote.";
     }
 
     // About Dennis questions
@@ -89,11 +89,11 @@ export default function ChatWidget() {
 
     // Registration questions
     if (message.includes("register") || message.includes("enroll") || message.includes("anmeld") || message.includes("sign up")) {
-      return "To register for the 'Einführung in Enterprise Architektur' course or inquire about Data & AI Coaching services, please fill out the contact form on our website or reach out directly to Dennis at dennis.suhari@datarcade.ai. He will respond with enrollment details and payment information.";
+      return "To register for the 'Einführung in Enterprise Architektur' course or inquire about Data & AI Coaching services, please fill out the contact form on our website or reach out directly to Dennis at dennis.suhari@micayu.ai. He will respond with enrollment details and payment information.";
     }
 
     // Default response
-    return "I'd be happy to help you with information about Dennis Suhari's enterprise architecture services, the online course, or general questions about enterprise architecture. You can also contact Dennis directly at dennis.suhari@datarcade.ai for personalized assistance.";
+    return "I'd be happy to help you with information about Dennis Suhari's enterprise architecture services, the online course, or general questions about enterprise architecture. You can also contact Dennis directly at dennis.suhari@micayu.ai for personalized assistance.";
   };
 
   const handleSendMessage = async () => {
