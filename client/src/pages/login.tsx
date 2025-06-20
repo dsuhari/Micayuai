@@ -66,7 +66,7 @@ export default function Login() {
             Admin Login
           </h2>
           <p className="mt-2 text-sm text-slate-600">
-            Access the DatarcAde.ai admin area
+            Access the micayu.ai admin area
           </p>
         </div>
         

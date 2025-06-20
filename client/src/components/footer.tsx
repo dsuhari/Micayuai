@@ -19,7 +19,7 @@ export default function Footer() {
             viewport={{ once: true }}
             className="space-y-8 xl:col-span-1"
           >
-            <div className="text-2xl font-bold text-white">DatarcAde.ai</div>
+            <div className="text-2xl font-bold text-white">micayu.ai</div>
             <p className="text-slate-400 text-base max-w-xs">
               Professional Data & AI Coaching and Enterprise Architecture course training.
             </p>
@@ -117,7 +117,7 @@ export default function Footer() {
           className="mt-12 border-t border-slate-700 pt-8"
         >
           <p className="text-base text-slate-400 xl:text-center">
-            © 2025 DatarcAde.ai. All rights reserved.
+            © 2025 micayu.ai. All rights reserved.
           </p>
         </motion.div>
       </div>

@@ -17,7 +17,7 @@ export default function ChatWidget() {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "1",
-      content: "Hi! I'm your DatarcAde.ai assistant. I can help you with questions about Dennis Suhari's enterprise architecture services, the 'Einführung in Enterprise Architektur' course, and general enterprise architecture topics. How can I assist you today?",
+      content: "Hi! I'm your micayu.ai assistant. I can help you with questions about Dennis Suhari's enterprise architecture services, the 'Einführung in Enterprise Architektur' course, and general enterprise architecture topics. How can I assist you today?",
       isBot: true,
       timestamp: new Date(),
     },
@@ -54,7 +54,7 @@ export default function ChatWidget() {
 
     // Services questions
     if (message.includes("services") || message.includes("dienst") || message.includes("coaching")) {
-      return "DatarcAde.ai offers Data & AI Coaching - personalized guidance for implementing data analytics and AI solutions. We also provide the 'Einführung in Enterprise Architektur' online course for 89 EUR. Both services are tailored to your specific needs and based on Dennis's extensive experience in the field.";
+      return "micayu.ai offers Data & AI Coaching - personalized guidance for implementing data analytics and AI solutions. We also provide the 'Einführung in Enterprise Architektur' online course for 89 EUR. Both services are tailored to your specific needs and based on Dennis's extensive experience in the field.";
     }
 
     // Enterprise Architecture questions
@@ -69,12 +69,12 @@ export default function ChatWidget() {
 
     // Contact questions
     if (message.includes("contact") || message.includes("kontakt") || message.includes("reach") || message.includes("email")) {
-      return "You can contact Dennis Suhari at:\n📧 dennis.suhari@datarcade.ai\n📞 +49 157 82207391\n📍 Sarstedt, Germany\n💼 LinkedIn: https://www.linkedin.com/in/dennis-suhari/\n\nFor course enrollment or service inquiries, please use the contact form on our website.";
+      return "You can contact Dennis Suhari at:\n📧 dennis.suhari@micayu.ai\n📞 +49 157 82207391\n📍 Sarstedt, Germany\n💼 LinkedIn: https://www.linkedin.com/in/dennis-suhari/\n\nFor course enrollment or service inquiries, please use the contact form on our website.";
     }
 
     // Location questions
     if (message.includes("location") || message.includes("where") || message.includes("ort") || message.includes("germany")) {
-      return "DatarcAde.ai is based in Sarstedt, Germany. Dennis Suhari works locally in the Hannover region and also provides online training and coaching services internationally.";
+      return "micayu.ai is based in Sarstedt, Germany. Dennis Suhari works locally in the Hannover region and also provides online training and coaching services internationally.";
     }
 
     // Book questions
@@ -161,7 +161,7 @@ export default function ChatWidget() {
               <CardHeader className="bg-primary text-white rounded-t-lg">
                 <CardTitle className="flex items-center text-lg">
                   <Bot className="h-5 w-5 mr-2" />
-                  DatarcAde.ai Assistant
+                  micayu.ai Assistant
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-0">
