@@ -109,7 +109,7 @@ export default function OfficeIllustration() {
         
         {/* Text Elements */}
         <text x="400" y="550" fontFamily="Arial, sans-serif" fontSize="24" fill="#1e293b" textAnchor="middle">
-          Enterprise Architecture Expert
+          Data & AI Architecture Expert
         </text>
         <text x="400" y="580" fontFamily="Arial, sans-serif" fontSize="16" fill="#64748b" textAnchor="middle">
           Dennis Suhari - DatarcAde.ai

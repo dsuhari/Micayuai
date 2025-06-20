@@ -86,12 +86,12 @@ export default function AboutSection() {
             <div className="relative">
               <img 
                 src={dennisProfile}
-                alt="Dennis Suhari - Enterprise Architecture Expert"
+                alt="Dennis Suhari - Data & AI Architecture Expert"
                 className="w-80 h-80 object-cover rounded-full shadow-2xl border-4 border-white"
               />
               <div className="absolute -bottom-4 left-1/2 transform -translate-x-1/2 bg-white px-6 py-2 rounded-full shadow-lg border">
                 <p className="text-sm font-semibold text-slate-700">Dennis Suhari</p>
-                <p className="text-xs text-slate-500">Enterprise Architecture Expert</p>
+                <p className="text-xs text-slate-500">Data & AI Architecture Expert</p>
               </div>
             </div>
           </motion.div>
