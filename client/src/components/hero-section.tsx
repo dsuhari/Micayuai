@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import dennisPhoto from "@assets/8aITOSNA_1750424576153.png";
+import OfficeIllustration from "./office-illustration";
 
 export default function HeroSection() {
   const scrollToSection = (sectionId: string) => {
@@ -62,18 +62,9 @@ export default function HeroSection() {
         </div>
       </div>
       <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="h-56 w-full sm:h-72 md:h-96 lg:w-full lg:h-full flex items-center justify-center bg-gradient-to-br from-primary/5 to-secondary/5"
-        >
-          <img 
-            className="h-48 w-48 sm:h-64 sm:w-64 md:h-80 md:w-80 lg:h-96 lg:w-96 rounded-full object-cover shadow-2xl border-4 border-white" 
-            src={dennisPhoto}
-            alt="Dennis Suhari - Enterprise Architecture Expert"
-          />
-        </motion.div>
+        <div className="h-56 w-full sm:h-72 md:h-96 lg:w-full lg:h-full flex items-center justify-center bg-gradient-to-br from-primary/5 to-secondary/5">
+          <OfficeIllustration />
+        </div>
       </div>
     </section>
   );
