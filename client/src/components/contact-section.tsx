@@ -65,11 +65,11 @@ export default function ContactSection() {
             viewport={{ once: true }}
           >
             <h2 className="text-3xl font-bold text-slate-900 sm:text-4xl">
-              Ready to Enroll in the Course?
+              Ready to Get Started?
             </h2>
             <div className="mt-3">
               <p className="text-lg text-slate-600">
-                Get started with "Einführung in Enterprise Architektur" - our comprehensive online course for just 89 EUR. Contact us to secure your enrollment.
+                Enroll in "Einführung in Enterprise Architektur" course (89 EUR) or inquire about Data & AI Coaching services. Contact us to discuss your needs.
               </p>
             </div>
             <div className="mt-9 space-y-6">
@@ -109,7 +109,7 @@ export default function ContactSection() {
           >
             <Card>
               <CardContent className="p-6">
-                <h3 className="text-lg font-medium text-slate-900 mb-6">Request Training Information</h3>
+                <h3 className="text-lg font-medium text-slate-900 mb-6">Contact Information</h3>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                   <div>
                     <Label htmlFor="name">Full Name</Label>
@@ -159,15 +159,15 @@ export default function ContactSection() {
                         <SelectValue placeholder="Select a service" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="enterprise-architecture-training">Enterprise Architecture Training</SelectItem>
                         <SelectItem value="data-ai-coaching">Data & AI Coaching</SelectItem>
-                        <SelectItem value="both-services">Both Training & Coaching</SelectItem>
+                        <SelectItem value="course-enrollment">Course Enrollment</SelectItem>
+                        <SelectItem value="general-inquiry">General Inquiry</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
                   
                   <div>
-                    <Label htmlFor="message">Training Objectives</Label>
+                    <Label htmlFor="message">Message</Label>
                     <Textarea
                       id="message"
                       {...form.register("message")}

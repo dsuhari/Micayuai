@@ -23,18 +23,6 @@ export default function ServicesOverview() {
         "Technology roadmapping"
       ],
       color: "bg-blue-500"
-    },
-    {
-      icon: Building2,
-      title: "Enterprise Architecture Training",
-      description: "Comprehensive training programs covering enterprise architecture fundamentals, best practices, and implementation strategies.",
-      highlights: [
-        "EA fundamentals and frameworks",
-        "Architecture governance",
-        "Digital transformation strategies",
-        "Practical implementation guidance"
-      ],
-      color: "bg-purple-500"
     }
   ];
 

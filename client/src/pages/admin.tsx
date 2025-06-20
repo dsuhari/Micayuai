@@ -108,11 +108,11 @@ export default function Admin() {
                           {submission.service && (
                             <div className="mb-3">
                               <Badge variant="secondary">
-                                {submission.service === "enterprise-architecture-training" 
-                                  ? "Enterprise Architecture Training"
-                                  : submission.service === "data-ai-coaching"
+                                {submission.service === "data-ai-coaching" 
                                   ? "Data & AI Coaching"
-                                  : "Both Training & Coaching"
+                                  : submission.service === "course-enrollment"
+                                  ? "Course Enrollment"
+                                  : "General Inquiry"
                                 }
                               </Badge>
                             </div>

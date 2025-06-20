@@ -44,7 +44,7 @@ export default function ChatWidget() {
 
     // Price-related questions
     if (message.includes("price") || message.includes("cost") || message.includes("preis") || message.includes("kosten")) {
-      return "The 'Einführung in Enterprise Architektur' course is priced at 89 EUR. For personalized Data & AI Coaching and Enterprise Architecture Training services, please contact Dennis directly at dennis.suhari@datarcade.ai or +49 157 82207391 for a custom quote.";
+      return "The 'Einführung in Enterprise Architektur' course is priced at 89 EUR. For personalized Data & AI Coaching services, please contact Dennis directly at dennis.suhari@datarcade.ai or +49 157 82207391 for a custom quote.";
     }
 
     // About Dennis questions
@@ -53,8 +53,8 @@ export default function ChatWidget() {
     }
 
     // Services questions
-    if (message.includes("services") || message.includes("dienst") || message.includes("training") || message.includes("coaching")) {
-      return "DatarcAde.ai offers two main services: 1) Data & AI Coaching - personalized guidance for implementing data analytics and AI solutions, and 2) Enterprise Architecture Training - comprehensive training programs for organizations. Both services are tailored to your specific needs and based on Dennis's extensive experience in the field.";
+    if (message.includes("services") || message.includes("dienst") || message.includes("coaching")) {
+      return "DatarcAde.ai offers Data & AI Coaching - personalized guidance for implementing data analytics and AI solutions. We also provide the 'Einführung in Enterprise Architektur' online course for 89 EUR. Both services are tailored to your specific needs and based on Dennis's extensive experience in the field.";
     }
 
     // Enterprise Architecture questions
@@ -84,7 +84,7 @@ export default function ChatWidget() {
 
     // Registration questions
     if (message.includes("register") || message.includes("enroll") || message.includes("anmeld") || message.includes("sign up")) {
-      return "To register for the 'Einführung in Enterprise Architektur' course or inquire about training services, please fill out the contact form on our website or reach out directly to Dennis at dennis.suhari@datarcade.ai. He will respond with enrollment details and payment information.";
+      return "To register for the 'Einführung in Enterprise Architektur' course or inquire about Data & AI Coaching services, please fill out the contact form on our website or reach out directly to Dennis at dennis.suhari@datarcade.ai. He will respond with enrollment details and payment information.";
     }
 
     // Default response
