@@ -22,7 +22,7 @@ export default function HeroSection() {
                 className="text-4xl tracking-tight font-bold text-slate-900 sm:text-5xl md:text-6xl"
               >
                 <span className="block xl:inline">Build Expertise in</span>
-                <span className="block text-primary xl:inline"> Enterprise Architecture & AI</span>
+                <span className="block text-primary xl:inline"> Enterprise Architecture, Data & AI</span>
               </motion.h1>
               <motion.p 
                 initial={{ opacity: 0, y: 20 }}
