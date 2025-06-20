@@ -155,7 +155,7 @@ export default function CourseSection() {
                 </div>
                 <div className="border-l-4 border-blue-200 pl-4">
                   <h5 className="font-medium text-slate-900">Modul 3: Architecture Development II</h5>
-                  <p className="text-sm text-slate-600">Building the Business Applications landscape at Micayu GmbH</p>
+                  <p className="text-sm text-slate-600">Building the Business Applications landscape at Micayu GmbH by Data Fabrics Architectures</p>
                 </div>
               </div>
             </div>
