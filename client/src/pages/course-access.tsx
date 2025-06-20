@@ -342,7 +342,7 @@ export default function CourseAccess() {
                 <ul className="space-y-2 text-sm text-gray-600">
                   <li>• EA-Grundlagen und Governance-Frameworks</li>
                   <li>• Architekturentwicklung am Micayu GmbH Beispiel</li>
-                  <li>• Business Applications Landscape Design by Data Fabrics Architectures</li>
+                  <li>• Business Applications Landscape and Reporting & Analytics Strategy</li>
                   <li>• AI-Integration in Unternehmensarchitekturen</li>
                   <li>• Cloud Infrastructure Architecture</li>
                   <li>• Transformation Programme Management</li>
