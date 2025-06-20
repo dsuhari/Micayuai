@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import dennisProfile from "@assets/dennis-profile.png";
 
 export default function AboutSection() {
   const stats = [
@@ -80,13 +81,19 @@ export default function AboutSection() {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="mt-8 lg:mt-0"
+            className="mt-8 lg:mt-0 flex justify-center"
           >
-            <img 
-              className="rounded-lg shadow-lg" 
-              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
-              alt="Professional consulting team collaborating in modern office"
-            />
+            <div className="relative">
+              <img 
+                src={dennisProfile}
+                alt="Dennis Suhari - Enterprise Architecture Expert"
+                className="w-80 h-80 object-cover rounded-full shadow-2xl border-4 border-white"
+              />
+              <div className="absolute -bottom-4 left-1/2 transform -translate-x-1/2 bg-white px-6 py-2 rounded-full shadow-lg border">
+                <p className="text-sm font-semibold text-slate-700">Dennis Suhari</p>
+                <p className="text-xs text-slate-500">Enterprise Architecture Expert</p>
+              </div>
+            </div>
           </motion.div>
         </div>
       </div>
