@@ -28,8 +28,7 @@ export default function Login() {
 
   const loginMutation = useMutation({
     mutationFn: async (data: AdminLoginCredentials) => {
-      const response = await apiRequest("POST", "/api/admin/login", data);
-      return response.json();
+      return await apiRequest("/api/admin/login", "POST", data);
     },
     onSuccess: (data) => {
       toast({
