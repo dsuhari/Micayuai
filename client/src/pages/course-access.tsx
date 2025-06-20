@@ -30,9 +30,16 @@ export default function CourseAccess() {
     const savedUser = localStorage.getItem("testUser");
     const hasAccess = localStorage.getItem("hasTestAccess");
     
-    if (savedUser && hasAccess) {
-      setUser(JSON.parse(savedUser));
-      setIsLoggedIn(true);
+    if (savedUser && hasAccess && savedUser !== "undefined") {
+      try {
+        setUser(JSON.parse(savedUser));
+        setIsLoggedIn(true);
+      } catch (error) {
+        console.error("Error parsing saved user data:", error);
+        // Clear invalid data
+        localStorage.removeItem("testUser");
+        localStorage.removeItem("hasTestAccess");
+      }
     }
   }, []);
 
