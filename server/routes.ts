@@ -1,9 +1,47 @@
 import type { Express } from "express";
+import express from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertContactSubmissionSchema, insertVideoSchema, adminLoginSchema, type Video } from "@shared/schema";
 import { z } from "zod";
 import { sendContactEmail } from "./email";
+import multer from "multer";
+import path from "path";
+import fs from "fs";
+
+// Configure multer for file uploads
+const uploadDir = path.join(process.cwd(), 'uploads', 'videos');
+
+// Ensure upload directory exists
+if (!fs.existsSync(uploadDir)) {
+  fs.mkdirSync(uploadDir, { recursive: true });
+}
+
+const storage_multer = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, uploadDir);
+  },
+  filename: (req, file, cb) => {
+    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
+    const ext = path.extname(file.originalname);
+    cb(null, file.fieldname + '-' + uniqueSuffix + ext);
+  }
+});
+
+const upload = multer({
+  storage: storage_multer,
+  limits: {
+    fileSize: 500 * 1024 * 1024, // 500MB limit
+  },
+  fileFilter: (req, file, cb) => {
+    // Accept video files
+    if (file.mimetype.startsWith('video/')) {
+      cb(null, true);
+    } else {
+      cb(new Error('Nur Video-Dateien sind erlaubt!'));
+    }
+  }
+});
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Contact form submission endpoint
@@ -81,6 +119,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Video upload endpoint with file handling
+  app.post("/api/videos/upload", upload.single('video'), async (req, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({ success: false, message: "Keine Video-Datei hochgeladen" });
+      }
+
+      const { title, description, moduleNumber } = req.body;
+      
+      if (!title) {
+        return res.status(400).json({ success: false, message: "Titel ist erforderlich" });
+      }
+
+      const fileSize = Math.round(req.file.size / (1024 * 1024)) + " MB";
+      
+      const videoData = {
+        title,
+        description: description || "",
+        filename: req.file.filename,
+        fileSize,
+        duration: "", // Will be filled later
+        moduleNumber: moduleNumber || "",
+      };
+
+      const video = await storage.createVideo(videoData);
+      res.json(video);
+    } catch (error) {
+      console.error("Video upload error:", error);
+      res.status(500).json({ success: false, message: "Fehler beim Hochladen des Videos" });
+    }
+  });
+
+  // Regular video endpoint for metadata only
   app.post("/api/videos", async (req, res) => {
     try {
       const validatedData = insertVideoSchema.parse(req.body);
@@ -113,6 +184,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.delete("/api/videos/:id", async (req, res) => {
     try {
       const id = parseInt(req.params.id);
+      const video = await storage.getVideoById(id);
+      
+      if (video) {
+        // Delete physical file
+        const filePath = path.join(uploadDir, video.filename);
+        if (fs.existsSync(filePath)) {
+          fs.unlinkSync(filePath);
+        }
+      }
+      
       const success = await storage.deleteVideo(id);
       if (success) {
         res.json({ success: true, message: "Video deleted successfully" });
@@ -123,6 +204,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ success: false, message: "Internal server error" });
     }
   });
+
+  // Serve uploaded videos
+  app.use('/uploads', (req, res, next) => {
+    res.header('Access-Control-Allow-Origin', '*');
+    next();
+  }, express.static(path.join(process.cwd(), 'uploads')));
 
   const httpServer = createServer(app);
   return httpServer;

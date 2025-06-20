@@ -1,235 +1,13 @@
-import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient } from "@/lib/queryClient";
-import { Plus, Play, Edit, Trash2, Video as VideoIcon, Upload } from "lucide-react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { insertVideoSchema, type Video, type InsertVideo } from "@shared/schema";
+import { Play, Edit, Trash2, Video as VideoIcon } from "lucide-react";
+import { type Video } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-
-// Video Upload Dialog Component
-function VideoUploadDialog() {
-  const { toast } = useToast();
-  const [open, setOpen] = useState(false);
-  
-  const form = useForm<InsertVideo>({
-    resolver: zodResolver(insertVideoSchema),
-    defaultValues: {
-      title: "",
-      description: "",
-      filename: "",
-      fileSize: "",
-      duration: "",
-      moduleNumber: "",
-    },
-  });
-
-  const uploadMutation = useMutation({
-    mutationFn: async (data: InsertVideo) => {
-      return await apiRequest("/api/videos", "POST", data);
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/videos"] });
-      toast({
-        title: "Video erfolgreich hinzugefügt",
-        description: "Das Video wurde zur Kursbibliothek hinzugefügt.",
-      });
-      form.reset();
-      setOpen(false);
-    },
-    onError: () => {
-      toast({
-        title: "Fehler beim Hochladen",
-        description: "Das Video konnte nicht hinzugefügt werden.",
-        variant: "destructive",
-      });
-    },
-  });
-
-  const onSubmit = (data: InsertVideo) => {
-    uploadMutation.mutate(data);
-  };
-
-  return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button className="mb-6">
-          <Plus className="w-4 h-4 mr-2" />
-          Neues Video hinzufügen
-        </Button>
-      </DialogTrigger>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <Upload className="w-5 h-5" />
-            Video zur Kursbibliothek hinzufügen
-          </DialogTitle>
-        </DialogHeader>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-            <FormField
-              control={form.control}
-              name="title"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Video Titel *</FormLabel>
-                  <FormControl>
-                    <Input 
-                      placeholder="z.B. Einführung in TOGAF Framework" 
-                      {...field} 
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            
-            <FormField
-              control={form.control}
-              name="description"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Beschreibung</FormLabel>
-                  <FormControl>
-                    <Textarea 
-                      placeholder="Kurze Beschreibung des Video-Inhalts..."
-                      rows={3}
-                      value={field.value || ""}
-                      onChange={field.onChange}
-                      onBlur={field.onBlur}
-                      name={field.name}
-                      ref={field.ref}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            
-            <div className="grid grid-cols-2 gap-4">
-              <FormField
-                control={form.control}
-                name="filename"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Dateiname *</FormLabel>
-                    <FormControl>
-                      <Input 
-                        placeholder="modul1-togaf-intro.mp4" 
-                        {...field} 
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              
-              <FormField
-                control={form.control}
-                name="moduleNumber"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Kursmodul</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value || ""}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Modul auswählen" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        <SelectItem value="1">Modul 1: Grundlagen der Enterprise Architecture</SelectItem>
-                        <SelectItem value="2">Modul 2: TOGAF Framework</SelectItem>
-                        <SelectItem value="3">Modul 3: Business Architecture</SelectItem>
-                        <SelectItem value="4">Modul 4: Informations- und Datenarchitektur</SelectItem>
-                        <SelectItem value="5">Modul 5: Anwendungsarchitektur</SelectItem>
-                        <SelectItem value="6">Modul 6: Technologiearchitektur</SelectItem>
-                        <SelectItem value="7">Modul 7: Cloud-Native Architekturen</SelectItem>
-                        <SelectItem value="8">Modul 8: Data Mesh und Event-Driven Architecture</SelectItem>
-                        <SelectItem value="9">Modul 9: KI/ML Integration</SelectItem>
-                        <SelectItem value="10">Modul 10: Governance und Compliance</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
-            
-            <div className="grid grid-cols-2 gap-4">
-              <FormField
-                control={form.control}
-                name="duration"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Videolänge</FormLabel>
-                    <FormControl>
-                      <Input 
-                        placeholder="25:30 (mm:ss)" 
-                        value={field.value || ""}
-                        onChange={field.onChange}
-                        onBlur={field.onBlur}
-                        name={field.name}
-                        ref={field.ref}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              
-              <FormField
-                control={form.control}
-                name="fileSize"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Dateigröße</FormLabel>
-                    <FormControl>
-                      <Input 
-                        placeholder="150 MB" 
-                        value={field.value || ""}
-                        onChange={field.onChange}
-                        onBlur={field.onBlur}
-                        name={field.name}
-                        ref={field.ref}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
-            
-            <div className="flex gap-3 pt-4">
-              <Button 
-                type="submit" 
-                className="flex-1" 
-                disabled={uploadMutation.isPending}
-              >
-                {uploadMutation.isPending ? "Video wird hinzugefügt..." : "Video hinzufügen"}
-              </Button>
-              <Button 
-                type="button" 
-                variant="outline" 
-                onClick={() => setOpen(false)}
-              >
-                Abbrechen
-              </Button>
-            </div>
-          </form>
-        </Form>
-      </DialogContent>
-    </Dialog>
-  );
-}
+import VideoUpload from "./video-upload";
 
 // Main Video Management Component
 export default function VideoManagement() {
@@ -291,7 +69,7 @@ export default function VideoManagement() {
             Verwalten Sie die Videos für den Enterprise Architecture Kurs
           </p>
         </div>
-        <VideoUploadDialog />
+        <VideoUpload />
       </div>
       
       <div className="grid gap-1 text-sm text-gray-500 bg-blue-50 p-4 rounded-lg">
@@ -309,7 +87,7 @@ export default function VideoManagement() {
             <p className="text-gray-600 mb-6">
               Fügen Sie Videos für Ihren Enterprise Architecture Kurs hinzu
             </p>
-            <VideoUploadDialog />
+            <VideoUpload />
           </CardContent>
         </Card>
       ) : (
@@ -377,7 +155,12 @@ export default function VideoManagement() {
                         </div>
                         
                         <div className="flex gap-2 ml-4">
-                          <Button variant="outline" size="sm" className="text-green-600 hover:bg-green-50">
+                          <Button 
+                            variant="outline" 
+                            size="sm" 
+                            className="text-green-600 hover:bg-green-50"
+                            onClick={() => window.open(`/uploads/videos/${video.filename}`, '_blank')}
+                          >
                             <Play className="w-4 h-4 mr-1" />
                             Abspielen
                           </Button>
