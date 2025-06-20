@@ -56,7 +56,14 @@ export class MemStorage implements IStorage {
       username: "admin",
       password: "admin"
     });
-    this.currentUserId = 2;
+    
+    // Create test user with course access
+    this.users.set(2, {
+      id: 2,
+      username: "test",
+      password: "test"
+    });
+    this.currentUserId = 3;
 
     // Add some sample registered users
     this.registeredUsers.set(1, {
@@ -80,6 +87,18 @@ export class MemStorage implements IStorage {
       isActive: true,
       source: "contact-form"
     });
+    
+    // Create test customer with course access (bypassing PayPal)
+    this.customers.set(1, {
+      id: 1,
+      email: "test@test.com",
+      name: "Test User",
+      company: "Test Company",
+      paymentId: null,
+      enrolledAt: new Date(),
+      hasAccess: true
+    });
+    this.currentCustomerId = 2;
     
     this.currentRegisteredUserId = 3;
   }
@@ -138,8 +157,11 @@ export class MemStorage implements IStorage {
   async createCustomer(insertCustomer: InsertCustomer): Promise<Customer> {
     const id = this.currentCustomerId++;
     const customer: Customer = {
-      ...insertCustomer,
       id,
+      name: insertCustomer.name,
+      email: insertCustomer.email,
+      company: insertCustomer.company || null,
+      paymentId: insertCustomer.paymentId || null,
       enrolledAt: new Date(),
       hasAccess: false,
     };

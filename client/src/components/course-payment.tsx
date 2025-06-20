@@ -11,7 +11,8 @@ import { useToast } from "@/hooks/use-toast";
 import { insertContactSubmissionSchema, type InsertContactSubmission } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
 import PayPalButton from "./PayPalButton";
-import { CheckCircle, Euro, Users, Calendar, BookOpen } from "lucide-react";
+import TestLogin from "./test-login";
+import { CheckCircle, Euro, Users, Calendar, BookOpen, TestTube } from "lucide-react";
 
 export default function CoursePayment() {
   const { toast } = useToast();
@@ -147,33 +148,48 @@ Anmeldung über Website-Formular mit PayPal-Zahlung eingereicht.`
                 )}
               </div>
               
-              <div className="text-center">
-                <p className="text-lg font-semibold mb-4">Kurspreis: 89,00 EUR</p>
-                <div className="paypal-button-container">
-                  <PayPalButton
-                    amount="89.00"
-                    currency="EUR"
-                    intent="CAPTURE"
-                    onSuccess={(orderID: string) => handlePaymentSuccess(orderID)}
-                    onError={(error) => {
-                      toast({
-                        title: "Zahlungsfehler",
-                        description: "Die Zahlung konnte nicht verarbeitet werden. Bitte versuchen Sie es erneut.",
-                        variant: "destructive",
-                      });
-                    }}
-                    onCancel={() => {
-                      toast({
-                        title: "Zahlung abgebrochen",
-                        description: "Die Zahlung wurde abgebrochen.",
-                        variant: "destructive",
-                      });
-                    }}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="bg-white p-6 rounded-lg shadow-sm">
+                  <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+                    <Euro className="w-5 h-5" />
+                    PayPal Zahlung (89,00 EUR)
+                  </h3>
+                  <div className="paypal-button-container">
+                    <PayPalButton
+                      amount="89.00"
+                      currency="EUR"
+                      intent="CAPTURE"
+                      onSuccess={(orderID: string) => handlePaymentSuccess(orderID)}
+                      onError={(error) => {
+                        toast({
+                          title: "Zahlungsfehler",
+                          description: "Die Zahlung konnte nicht verarbeitet werden. Bitte versuchen Sie es erneut.",
+                          variant: "destructive",
+                        });
+                      }}
+                      onCancel={() => {
+                        toast({
+                          title: "Zahlung abgebrochen",
+                          description: "Die Zahlung wurde abgebrochen.",
+                          variant: "destructive",
+                        });
+                      }}
+                    />
+                  </div>
+                  <p className="text-sm text-gray-600 mt-4">
+                    Sichere Zahlung über PayPal
+                  </p>
+                </div>
+                
+                <div className="bg-amber-50 p-6 rounded-lg border border-amber-200">
+                  <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-amber-800">
+                    <TestTube className="w-5 h-5" />
+                    Test-Zugang (kostenlos)
+                  </h3>
+                  <TestLogin 
+                    onSuccess={() => setStep("success")}
                   />
                 </div>
-                <p className="text-sm text-gray-600 mt-4">
-                  Sichere Zahlung über PayPal
-                </p>
               </div>
 
               <div className="pt-4 text-center">

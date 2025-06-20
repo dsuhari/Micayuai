@@ -106,6 +106,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Test user login endpoint (bypasses PayPal for test access)
+  app.post("/api/test/login", async (req, res) => {
+    try {
+      const credentials = adminLoginSchema.parse(req.body);
+      
+      if (credentials.username === "test" && credentials.password === "test") {
+        // Grant immediate course access for test user
+        res.json({ 
+          success: true, 
+          message: "Test login successful - course access granted",
+          user: { id: 2, username: "test" },
+          hasAccess: true
+        });
+      } else {
+        res.status(401).json({ success: false, message: "Invalid test credentials" });
+      }
+    } catch (error) {
+      res.status(500).json({ success: false, message: "Internal server error" });
+    }
+  });
+
   // Admin login endpoint
   app.post("/api/admin/login", async (req, res) => {
     try {
