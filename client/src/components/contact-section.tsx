@@ -23,7 +23,7 @@ export default function ContactSection() {
     defaultValues: {
       name: "",
       email: "",
-      company: "",
+      company: null,
       service: "",
       message: "",
     },
@@ -31,7 +31,7 @@ export default function ContactSection() {
 
   const contactMutation = useMutation({
     mutationFn: async (data: InsertContactSubmission) => {
-      const response = await apiRequest("POST", "/api/contact", data);
+      const response = await apiRequest("/api/contact", "POST", data);
       return response.json();
     },
     onSuccess: (data) => {
@@ -42,9 +42,10 @@ export default function ContactSection() {
       form.reset();
     },
     onError: (error: any) => {
+      console.error("Contact form error:", error);
       toast({
-        title: "Error",
-        description: error.message || "Failed to send message. Please try again.",
+        title: "Fehler beim Senden",
+        description: error.message || "Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
         variant: "destructive",
       });
     },
@@ -149,6 +150,8 @@ export default function ContactSection() {
                       {...form.register("company")}
                       placeholder="Your company name"
                       className="mt-1"
+                      value={form.watch("company") || ""}
+                      onChange={(e) => form.setValue("company", e.target.value || null)}
                     />
                   </div>
                   
