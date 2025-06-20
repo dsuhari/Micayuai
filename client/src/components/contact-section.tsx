@@ -78,7 +78,7 @@ export default function ContactSection() {
                   <Phone className="h-6 w-6 text-slate-400" />
                 </div>
                 <div className="ml-3 text-base text-slate-600">
-                  <p>+1 (555) 123-4567</p>
+                  <p>+49 157 82207391</p>
                 </div>
               </div>
               <div className="flex">
