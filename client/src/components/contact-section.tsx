@@ -94,7 +94,7 @@ export default function ContactSection() {
                   <MapPin className="h-6 w-6 text-slate-400" />
                 </div>
                 <div className="ml-3 text-base text-slate-600">
-                  <p>San Francisco, CA</p>
+                  <p>Sarstedt, Germany</p>
                 </div>
               </div>
             </div>
