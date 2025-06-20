@@ -75,8 +75,13 @@ export default function Navigation() {
               >
                 Contact Us
               </Button>
+              <Link href="/course">
+                <Button variant="outline" size="sm" className="ml-2">
+                  Kurs-Zugang
+                </Button>
+              </Link>
               <Link href="/login">
-                <Button variant="outline" size="sm" className="ml-4">
+                <Button variant="outline" size="sm" className="ml-2">
                   Admin Login
                 </Button>
               </Link>
@@ -137,6 +142,11 @@ export default function Navigation() {
             >
               Contact Us
             </Button>
+            <Link href="/course">
+              <Button variant="outline" className="mt-2 w-full">
+                Kurs-Zugang
+              </Button>
+            </Link>
             <Link href="/login">
               <Button variant="outline" className="mt-2 w-full">
                 Admin Login

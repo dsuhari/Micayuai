@@ -1,0 +1,367 @@
+import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { LogIn, BookOpen, Play, Clock, CheckCircle } from "lucide-react";
+import { motion } from "framer-motion";
+
+interface CourseModule {
+  id: number;
+  title: string;
+  description: string;
+  duration: string;
+  completed: boolean;
+}
+
+export default function CourseAccess() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [user, setUser] = useState<any>(null);
+  const { toast } = useToast();
+
+  // Course modules data
+  const courseModules: CourseModule[] = [
+    {
+      id: 1,
+      title: "Einführung in Enterprise Architecture",
+      description: "Grundlagen und Konzepte der Unternehmensarchitektur",
+      duration: "45 min",
+      completed: false
+    },
+    {
+      id: 2,
+      title: "TOGAF Framework Überblick",
+      description: "The Open Group Architecture Framework verstehen",
+      duration: "60 min",
+      completed: false
+    },
+    {
+      id: 3,
+      title: "Business Architecture",
+      description: "Geschäftsarchitektur und Prozessmodellierung",
+      duration: "50 min",
+      completed: false
+    },
+    {
+      id: 4,
+      title: "Data Architecture",
+      description: "Datenarchitektur und Informationsmanagement",
+      duration: "55 min",
+      completed: false
+    },
+    {
+      id: 5,
+      title: "Application Architecture",
+      description: "Anwendungsarchitektur und Systemintegration",
+      duration: "65 min",
+      completed: false
+    },
+    {
+      id: 6,
+      title: "Cloud-Native Architectures",
+      description: "Moderne Cloud-basierte Architekturmuster",
+      duration: "70 min",
+      completed: false
+    },
+    {
+      id: 7,
+      title: "Event-Driven Architecture",
+      description: "Ereignisgesteuerte Systeme und Apache Kafka",
+      duration: "60 min",
+      completed: false
+    },
+    {
+      id: 8,
+      title: "Data Mesh und Analytics",
+      description: "Moderne Datenarchitekturen und Analytics-Plattformen",
+      duration: "75 min",
+      completed: false
+    },
+    {
+      id: 9,
+      title: "AI Integration",
+      description: "KI und Machine Learning in der Enterprise Architecture",
+      duration: "65 min",
+      completed: false
+    },
+    {
+      id: 10,
+      title: "Praxisprojekt",
+      description: "Banking-Fallstudie und Implementierungsstrategien",
+      duration: "90 min",
+      completed: false
+    }
+  ];
+
+  useEffect(() => {
+    // Check if user is already logged in
+    const savedUser = localStorage.getItem("testUser");
+    const hasAccess = localStorage.getItem("hasTestAccess");
+    
+    if (savedUser && hasAccess) {
+      setUser(JSON.parse(savedUser));
+      setIsLoggedIn(true);
+    }
+  }, []);
+
+  const loginMutation = useMutation({
+    mutationFn: async (credentials: { username: string; password: string }) => {
+      return await apiRequest("/api/test/login", "POST", credentials);
+    },
+    onSuccess: (data: any) => {
+      toast({
+        title: "Login Erfolgreich",
+        description: "Willkommen zum Enterprise Architecture Kurs!",
+      });
+      setUser(data.user);
+      setIsLoggedIn(true);
+      localStorage.setItem("testUser", JSON.stringify(data.user));
+      localStorage.setItem("hasTestAccess", "true");
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Login Fehlgeschlagen",
+        description: error.message || "Ungültige Anmeldedaten",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!username || !password) {
+      toast({
+        title: "Fehlende Daten",
+        description: "Bitte geben Sie Benutzername und Passwort ein",
+        variant: "destructive",
+      });
+      return;
+    }
+    loginMutation.mutate({ username, password });
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem("testUser");
+    localStorage.removeItem("hasTestAccess");
+    setUser(null);
+    setIsLoggedIn(false);
+    setUsername("");
+    setPassword("");
+    toast({
+      title: "Abgemeldet",
+      description: "Sie wurden erfolgreich abgemeldet",
+    });
+  };
+
+  if (!isLoggedIn) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          <Card className="w-full max-w-md">
+            <CardHeader className="text-center">
+              <CardTitle className="flex items-center justify-center gap-2 text-2xl">
+                <BookOpen className="w-8 h-8 text-blue-600" />
+                Kurs-Zugang
+              </CardTitle>
+              <CardDescription>
+                Melden Sie sich an, um auf den Enterprise Architecture Kurs zuzugreifen
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleLogin} className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="username">Benutzername</Label>
+                  <Input
+                    id="username"
+                    type="text"
+                    placeholder="Benutzername eingeben"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    disabled={loginMutation.isPending}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="password">Passwort</Label>
+                  <Input
+                    id="password"
+                    type="password"
+                    placeholder="Passwort eingeben"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    disabled={loginMutation.isPending}
+                  />
+                </div>
+                <Button
+                  type="submit"
+                  className="w-full"
+                  disabled={loginMutation.isPending}
+                >
+                  {loginMutation.isPending ? "Anmelden..." : "Anmelden"}
+                </Button>
+              </form>
+              
+              <div className="mt-6 p-4 bg-blue-50 rounded-lg text-sm text-blue-700">
+                <h4 className="font-semibold mb-2">Test-Anmeldedaten:</h4>
+                <p><strong>Benutzername:</strong> test</p>
+                <p><strong>Passwort:</strong> test</p>
+              </div>
+            </CardContent>
+          </Card>
+        </motion.div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <div className="bg-white shadow-sm border-b">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex items-center gap-3">
+              <BookOpen className="w-8 h-8 text-blue-600" />
+              <div>
+                <h1 className="text-xl font-bold text-gray-900">Enterprise Architecture Kurs</h1>
+                <p className="text-sm text-gray-600">Dennis Suhari - micayu.ai</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-4">
+              <span className="text-sm text-gray-600">Willkommen, {user?.username}</span>
+              <Button variant="outline" size="sm" onClick={handleLogout}>
+                Abmelden
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Course Content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          <div className="mb-8">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">
+              Einführung in Enterprise Architektur
+            </h2>
+            <div className="bg-blue-50 p-6 rounded-lg">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                <div>
+                  <div className="text-2xl font-bold text-blue-600">10</div>
+                  <div className="text-sm text-gray-600">Module</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold text-blue-600">~10h</div>
+                  <div className="text-sm text-gray-600">Gesamtdauer</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold text-blue-600">89€</div>
+                  <div className="text-sm text-gray-600">Kurswert</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Course Modules */}
+          <div className="grid gap-4">
+            {courseModules.map((module, index) => (
+              <motion.div
+                key={module.id}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+              >
+                <Card className="hover:shadow-md transition-shadow">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-4">
+                        <div className="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                          <span className="text-blue-600 font-semibold">{module.id}</span>
+                        </div>
+                        <div className="flex-1">
+                          <h3 className="text-lg font-semibold text-gray-900 mb-1">
+                            {module.title}
+                          </h3>
+                          <p className="text-gray-600 text-sm mb-2">
+                            {module.description}
+                          </p>
+                          <div className="flex items-center gap-2 text-sm text-gray-500">
+                            <Clock className="w-4 h-4" />
+                            <span>{module.duration}</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        {module.completed && (
+                          <CheckCircle className="w-6 h-6 text-green-600" />
+                        )}
+                        <Button size="sm" disabled={index > 0}>
+                          <Play className="w-4 h-4 mr-2" />
+                          {index === 0 ? "Starten" : "Gesperrt"}
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Course Info */}
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <Card>
+              <CardHeader>
+                <CardTitle>Über diesen Kurs</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600 mb-4">
+                  Lernen Sie die Grundlagen und modernen Ansätze der Enterprise Architecture 
+                  von Dennis Suhari, einem erfahrenen IT-Architekten mit über 17 Jahren Erfahrung.
+                </p>
+                <ul className="space-y-2 text-sm text-gray-600">
+                  <li>• Traditionelle EA-Frameworks (TOGAF, Zachman)</li>
+                  <li>• Moderne Cloud-native Architekturen</li>
+                  <li>• Event-driven Systems und Kafka</li>
+                  <li>• Data Mesh und Analytics-Plattformen</li>
+                  <li>• AI-Integration in Enterprise Architecture</li>
+                  <li>• Praxisnahe Banking-Fallstudien</li>
+                </ul>
+              </CardContent>
+            </Card>
+            
+            <Card>
+              <CardHeader>
+                <CardTitle>Ihr Fortschritt</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="mb-4">
+                  <div className="flex justify-between text-sm text-gray-600 mb-2">
+                    <span>Abgeschlossen</span>
+                    <span>0/10 Module</span>
+                  </div>
+                  <div className="w-full bg-gray-200 rounded-full h-2">
+                    <div className="bg-blue-600 h-2 rounded-full" style={{ width: "0%" }}></div>
+                  </div>
+                </div>
+                <p className="text-sm text-gray-600">
+                  Beginnen Sie mit Modul 1, um Ihren Lernfortschritt zu starten.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </motion.div>
+      </div>
+    </div>
+  );
+}

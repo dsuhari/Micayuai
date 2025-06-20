@@ -7,6 +7,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { LogIn } from "lucide-react";
+import { useLocation } from "wouter";
 
 interface TestLoginProps {
   onSuccess?: () => void;
@@ -16,6 +17,7 @@ export default function TestLogin({ onSuccess }: TestLoginProps) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const { toast } = useToast();
+  const [, setLocation] = useLocation();
 
   const loginMutation = useMutation({
     mutationFn: async (credentials: { username: string; password: string }) => {
@@ -24,11 +26,19 @@ export default function TestLogin({ onSuccess }: TestLoginProps) {
     onSuccess: (data: any) => {
       toast({
         title: "Login Erfolgreich",
-        description: "Test-Zugang gewährt. Sie können jetzt auf den Kurs zugreifen.",
+        description: "Test-Zugang gewährt. Weiterleitung zum Kurs...",
       });
       localStorage.setItem("testUser", JSON.stringify(data.user));
       localStorage.setItem("hasTestAccess", "true");
-      if (onSuccess) onSuccess();
+      
+      // Redirect to course page or call onSuccess
+      if (onSuccess) {
+        onSuccess();
+      } else {
+        setTimeout(() => {
+          setLocation("/course");
+        }, 1000);
+      }
     },
     onError: (error: Error) => {
       toast({
