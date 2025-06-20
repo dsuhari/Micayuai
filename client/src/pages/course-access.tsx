@@ -340,12 +340,12 @@ export default function CourseAccess() {
                   von Dennis Suhari, einem erfahrenen IT-Architekten mit über 17 Jahren Erfahrung.
                 </p>
                 <ul className="space-y-2 text-sm text-gray-600">
-                  <li>• Traditionelle EA-Frameworks (TOGAF, Zachman)</li>
-                  <li>• Moderne Cloud-native Architekturen</li>
-                  <li>• Event-driven Systems und Kafka</li>
-                  <li>• Data Mesh und Analytics-Plattformen</li>
-                  <li>• AI-Integration in Enterprise Architecture</li>
-                  <li>• Praxisnahe Banking-Fallstudien</li>
+                  <li>• EA-Grundlagen und Governance-Frameworks</li>
+                  <li>• Architekturentwicklung am Micayu GmbH Beispiel</li>
+                  <li>• Business Applications Landscape Design</li>
+                  <li>• AI-Integration in Unternehmensarchitekturen</li>
+                  <li>• Cloud Infrastructure Architecture</li>
+                  <li>• Transformation Programme Management</li>
                 </ul>
               </CardContent>
             </Card>
