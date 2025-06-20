@@ -45,6 +45,9 @@ const upload = multer({
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Serve uploaded videos as static files
+  app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));
+  
   // Contact form submission endpoint
   app.post("/api/contact", async (req, res) => {
     try {

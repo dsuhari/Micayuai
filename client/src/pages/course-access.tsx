@@ -278,7 +278,21 @@ export default function CourseAccess() {
                           </div>
                         </div>
                         <div className="flex items-center gap-3">
-                          <Button size="sm">
+                          <Button 
+                            size="sm"
+                            onClick={() => {
+                              if (video.filename) {
+                                const videoUrl = `/uploads/videos/${video.filename}`;
+                                window.open(videoUrl, '_blank');
+                              } else {
+                                toast({
+                                  title: "Video nicht verfügbar",
+                                  description: "Die Videodatei konnte nicht gefunden werden.",
+                                  variant: "destructive",
+                                });
+                              }
+                            }}
+                          >
                             <Play className="w-4 h-4 mr-2" />
                             Abspielen
                           </Button>
