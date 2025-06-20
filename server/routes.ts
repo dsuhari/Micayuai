@@ -109,19 +109,69 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Customer login endpoint (for course access)
+  app.post("/api/customer/login", async (req, res) => {
+    try {
+      const { email } = req.body;
+      
+      if (!email) {
+        return res.status(400).json({ success: false, message: "Email ist erforderlich" });
+      }
+
+      // Check if customer exists and has purchases
+      const customer = await storage.getCustomerByEmail(email);
+      
+      if (!customer) {
+        return res.status(404).json({ success: false, message: "Kunde nicht gefunden oder keine Käufe vorhanden" });
+      }
+
+      if (!customer.hasAccess) {
+        return res.status(403).json({ success: false, message: "Kein Kurszugang vorhanden" });
+      }
+
+      // Check if customer has any purchases
+      const purchases = await storage.getPurchasesByCustomerId(customer.id);
+      
+      res.json({ 
+        success: true, 
+        message: "Login erfolgreich",
+        user: { 
+          id: customer.id, 
+          email: customer.email, 
+          name: customer.name,
+          company: customer.company 
+        },
+        hasAccess: true,
+        purchaseCount: purchases.length
+      });
+    } catch (error) {
+      res.status(500).json({ success: false, message: "Internal server error" });
+    }
+  });
+
   // Test user login endpoint (bypasses PayPal for test access)
   app.post("/api/test/login", async (req, res) => {
     try {
-      const credentials = adminLoginSchema.parse(req.body);
+      const { email } = req.body;
       
-      if (credentials.username === "test" && credentials.password === "test") {
-        // Grant immediate course access for test user
-        res.json({ 
-          success: true, 
-          message: "Test login successful - course access granted",
-          user: { id: 2, username: "test" },
-          hasAccess: true
-        });
+      // For test purposes, allow access with test@test.com
+      if (email === "test@test.com") {
+        const customer = await storage.getCustomerByEmail(email);
+        if (customer) {
+          res.json({ 
+            success: true, 
+            message: "Test login successful - course access granted",
+            user: { 
+              id: customer.id, 
+              email: customer.email, 
+              name: customer.name,
+              company: customer.company 
+            },
+            hasAccess: true
+          });
+        } else {
+          res.status(404).json({ success: false, message: "Test customer not found" });
+        }
       } else {
         res.status(401).json({ success: false, message: "Invalid test credentials" });
       }
@@ -171,6 +221,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const videos = await storage.getAllVideos();
       res.json(videos);
+    } catch (error) {
+      res.status(500).json({ success: false, message: "Internal server error" });
+    }
+  });
+
+  // Get videos accessible to a specific customer by email
+  app.get("/api/videos/customer/:email", async (req, res) => {
+    try {
+      const email = req.params.email;
+      const customer = await storage.getCustomerByEmail(email);
+      
+      if (!customer) {
+        return res.json([]); // No customer found, no access
+      }
+
+      const purchases = await storage.getPurchasesByCustomerId(customer.id);
+      const purchasedVideoIds = purchases.map(p => p.videoId);
+      
+      const allVideos = await storage.getAllVideos();
+      const accessibleVideos = allVideos.filter(video => purchasedVideoIds.includes(video.id));
+      
+      res.json(accessibleVideos);
     } catch (error) {
       res.status(500).json({ success: false, message: "Internal server error" });
     }

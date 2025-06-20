@@ -14,22 +14,27 @@ import { type Video } from "@shared/schema";
 
 export default function CourseAccess() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("");
   const [user, setUser] = useState<any>(null);
   const [selectedVideo, setSelectedVideo] = useState<Video | null>(null);
   const { toast } = useToast();
 
-  // Load videos from admin uploads
+  // Load videos accessible to the logged-in customer
   const { data: videos = [], isLoading: videosLoading } = useQuery<Video[]>({
-    queryKey: ["/api/videos"],
-    enabled: isLoggedIn,
+    queryKey: ["/api/videos/customer", user?.email],
+    queryFn: async () => {
+      if (!user?.email) return [];
+      const response = await fetch(`/api/videos/customer/${encodeURIComponent(user.email)}`);
+      if (!response.ok) throw new Error('Failed to fetch accessible videos');
+      return response.json();
+    },
+    enabled: isLoggedIn && !!user?.email,
   });
 
   useEffect(() => {
     // Check if user is already logged in
-    const savedUser = localStorage.getItem("testUser");
-    const hasAccess = localStorage.getItem("hasTestAccess");
+    const savedUser = localStorage.getItem("customerUser");
+    const hasAccess = localStorage.getItem("hasCustomerAccess");
     
     if (savedUser && hasAccess && savedUser !== "undefined") {
       try {
@@ -38,30 +43,53 @@ export default function CourseAccess() {
       } catch (error) {
         console.error("Error parsing saved user data:", error);
         // Clear invalid data
-        localStorage.removeItem("testUser");
-        localStorage.removeItem("hasTestAccess");
+        localStorage.removeItem("customerUser");
+        localStorage.removeItem("hasCustomerAccess");
       }
     }
   }, []);
 
   const loginMutation = useMutation({
-    mutationFn: async (credentials: { username: string; password: string }) => {
-      return await apiRequest("/api/test/login", "POST", credentials);
+    mutationFn: async (email: string) => {
+      return await apiRequest("/api/customer/login", "POST", { email });
     },
     onSuccess: (data: any) => {
       toast({
         title: "Login Erfolgreich",
-        description: "Willkommen zum Enterprise Architecture Kurs!",
+        description: `Willkommen ${data.user.name}! Sie haben Zugang zu ${data.purchaseCount} Video(s).`,
       });
       setUser(data.user);
       setIsLoggedIn(true);
-      localStorage.setItem("testUser", JSON.stringify(data.user));
-      localStorage.setItem("hasTestAccess", "true");
+      localStorage.setItem("customerUser", JSON.stringify(data.user));
+      localStorage.setItem("hasCustomerAccess", "true");
     },
     onError: (error: Error) => {
       toast({
         title: "Login Fehlgeschlagen",
-        description: error.message || "Ungültige Anmeldedaten",
+        description: error.message || "Email nicht gefunden oder kein Kurszugang vorhanden",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const testLoginMutation = useMutation({
+    mutationFn: async (email: string) => {
+      return await apiRequest("/api/test/login", "POST", { email });
+    },
+    onSuccess: (data: any) => {
+      toast({
+        title: "Test Login Erfolgreich",
+        description: "Willkommen zum Enterprise Architecture Kurs!",
+      });
+      setUser(data.user);
+      setIsLoggedIn(true);
+      localStorage.setItem("customerUser", JSON.stringify(data.user));
+      localStorage.setItem("hasCustomerAccess", "true");
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Test Login Fehlgeschlagen",
+        description: error.message || "Test-Login nicht verfügbar",
         variant: "destructive",
       });
     },
@@ -69,24 +97,27 @@ export default function CourseAccess() {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!username || !password) {
+    if (!email) {
       toast({
         title: "Fehlende Daten",
-        description: "Bitte geben Sie Benutzername und Passwort ein",
+        description: "Bitte geben Sie Ihre E-Mail-Adresse ein",
         variant: "destructive",
       });
       return;
     }
-    loginMutation.mutate({ username, password });
+    loginMutation.mutate(email);
+  };
+
+  const handleTestLogin = () => {
+    testLoginMutation.mutate("test@test.com");
   };
 
   const handleLogout = () => {
-    localStorage.removeItem("testUser");
-    localStorage.removeItem("hasTestAccess");
+    localStorage.removeItem("customerUser");
+    localStorage.removeItem("hasCustomerAccess");
     setUser(null);
     setIsLoggedIn(false);
-    setUsername("");
-    setPassword("");
+    setEmail("");
     toast({
       title: "Abgemeldet",
       description: "Sie wurden erfolgreich abgemeldet",
@@ -114,24 +145,13 @@ export default function CourseAccess() {
             <CardContent>
               <form onSubmit={handleLogin} className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="username">Benutzername</Label>
+                  <Label htmlFor="email">E-Mail-Adresse</Label>
                   <Input
-                    id="username"
-                    type="text"
-                    placeholder="Benutzername eingeben"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    disabled={loginMutation.isPending}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="password">Passwort</Label>
-                  <Input
-                    id="password"
-                    type="password"
-                    placeholder="Passwort eingeben"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
+                    id="email"
+                    type="email"
+                    placeholder="Ihre E-Mail-Adresse eingeben"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                     disabled={loginMutation.isPending}
                   />
                 </div>
@@ -140,14 +160,23 @@ export default function CourseAccess() {
                   className="w-full"
                   disabled={loginMutation.isPending}
                 >
-                  {loginMutation.isPending ? "Anmelden..." : "Anmelden"}
+                  {loginMutation.isPending ? "Anmelden..." : "Mit E-Mail anmelden"}
                 </Button>
               </form>
               
-              <div className="mt-6 p-4 bg-blue-50 rounded-lg text-sm text-blue-700">
-                <h4 className="font-semibold mb-2">Test-Anmeldedaten:</h4>
-                <p><strong>Benutzername:</strong> test</p>
-                <p><strong>Passwort:</strong> test</p>
+              <div className="mt-6 p-4 bg-amber-50 rounded-lg border border-amber-200">
+                <h4 className="font-semibold mb-2 text-amber-800">Test-Zugang:</h4>
+                <p className="text-sm text-amber-700 mb-3">
+                  Für Testzwecke können Sie sich mit der Test-E-Mail anmelden
+                </p>
+                <Button
+                  onClick={handleTestLogin}
+                  variant="outline"
+                  className="w-full"
+                  disabled={testLoginMutation.isPending}
+                >
+                  {testLoginMutation.isPending ? "Test-Login..." : "Test-Login (test@test.com)"}
+                </Button>
               </div>
             </CardContent>
           </Card>
@@ -170,7 +199,7 @@ export default function CourseAccess() {
               </div>
             </div>
             <div className="flex items-center gap-4">
-              <span className="text-sm text-gray-600">Willkommen, {user?.username}</span>
+              <span className="text-sm text-gray-600">Willkommen, {user?.name || user?.email}</span>
               <Button variant="outline" size="sm" onClick={handleLogout}>
                 Abmelden
               </Button>
@@ -209,8 +238,10 @@ export default function CourseAccess() {
                   <div className="text-sm text-gray-600">Gesamtdauer</div>
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-blue-600">89€</div>
-                  <div className="text-sm text-gray-600">Kurswert</div>
+                  <div className="text-2xl font-bold text-blue-600">
+                    €{videos.reduce((total, video) => total + parseFloat(video.price || "0"), 0).toFixed(2)}
+                  </div>
+                  <div className="text-sm text-gray-600">Gekaufte Inhalte</div>
                 </div>
               </div>
             </div>
@@ -228,11 +259,13 @@ export default function CourseAccess() {
                 <CardContent className="p-12 text-center">
                   <FileVideo className="w-16 h-16 text-gray-400 mx-auto mb-4" />
                   <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                    Noch keine Videos verfügbar
+                    Keine Videos verfügbar
                   </h3>
-                  <p className="text-gray-600">
-                    Der Administrator hat noch keine Kursvideos hochgeladen. 
-                    Bitte prüfen Sie später erneut.
+                  <p className="text-gray-600 mb-4">
+                    Sie haben noch keine Videos gekauft oder Ihnen wurden keine Videos zugewiesen.
+                  </p>
+                  <p className="text-sm text-gray-500">
+                    Kontaktieren Sie uns, um Zugang zu weiteren Kursinhalten zu erhalten.
                   </p>
                 </CardContent>
               </Card>
