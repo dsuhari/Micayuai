@@ -42,6 +42,7 @@ export default function CoursePayment() {
       });
     },
     onError: (error: any) => {
+      console.error("Registration error:", error);
       toast({
         title: "Registrierungsfehler",
         description: error.message || "Registrierung konnte nicht versendet werden. Bitte versuchen Sie es erneut.",
