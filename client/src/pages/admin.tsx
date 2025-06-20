@@ -8,6 +8,8 @@ import { useLocation } from "wouter";
 import { LogOut, Mail, User, Building, MessageSquare, Calendar, Video as VideoIcon, Users, Play, X, Clock, ShoppingCart } from "lucide-react";
 import { motion } from "framer-motion";
 import { type ContactSubmission, type Video } from "@shared/schema";
+import { useLanguage } from "@/contexts/LanguageContext";
+import LanguageSwitcher from "@/components/language-switcher";
 import VideoManagement from "@/components/video-management";
 import UserManagement from "@/components/user-management";
 import PurchaseManagement from "@/components/purchase-management";
@@ -19,6 +21,7 @@ interface AdminUser {
 
 export default function Admin() {
   const [, setLocation] = useLocation();
+  const { t } = useLanguage();
   const [adminUser, setAdminUser] = useState<AdminUser | null>(null);
   const [selectedVideo, setSelectedVideo] = useState<Video | null>(null);
 
@@ -57,13 +60,16 @@ export default function Admin() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-6">
             <div>
-              <h1 className="text-2xl font-bold text-slate-900">Admin Dashboard</h1>
-              <p className="text-slate-600">Willkommen zurück, {adminUser.username}</p>
+              <h1 className="text-2xl font-bold text-slate-900">{t('admin.dashboard')}</h1>
+              <p className="text-slate-600">{t('admin.welcome')}, {adminUser.username}</p>
             </div>
-            <Button onClick={handleLogout} variant="outline">
-              <LogOut className="h-4 w-4 mr-2" />
-              Abmelden
-            </Button>
+            <div className="flex items-center gap-4">
+              <LanguageSwitcher />
+              <Button onClick={handleLogout} variant="outline">
+                <LogOut className="h-4 w-4 mr-2" />
+                {t('admin.logout')}
+              </Button>
+            </div>
           </div>
         </div>
       </div>
@@ -78,19 +84,19 @@ export default function Admin() {
             <TabsList className="grid w-full grid-cols-4">
               <TabsTrigger value="submissions" className="flex items-center gap-2">
                 <Mail className="h-4 w-4" />
-                Kontaktanfragen
+                {t('admin.contact_requests')}
               </TabsTrigger>
               <TabsTrigger value="users" className="flex items-center gap-2">
                 <Users className="h-4 w-4" />
-                Benutzerverwaltung
+                {t('admin.user_management')}
               </TabsTrigger>
               <TabsTrigger value="videos" className="flex items-center gap-2">
                 <VideoIcon className="h-4 w-4" />
-                Video Management
+                {t('admin.video_management')}
               </TabsTrigger>
               <TabsTrigger value="purchases" className="flex items-center gap-2">
                 <ShoppingCart className="h-4 w-4" />
-                Verkäufe
+                {t('admin.sales')}
               </TabsTrigger>
             </TabsList>
             

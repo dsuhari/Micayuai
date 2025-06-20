@@ -14,6 +14,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { insertVideoSchema, type InsertVideo } from "@shared/schema";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/contexts/LanguageContext";
+import DifficultyIndicator from "./difficulty-indicator";
 import { z } from "zod";
 
 const uploadSchema = z.object({
@@ -21,6 +23,7 @@ const uploadSchema = z.object({
   description: z.string().optional(),
   moduleNumber: z.string().optional(),
   price: z.string().optional(),
+  difficultyLevel: z.number().min(1).max(5).optional(),
 });
 
 type UploadFormData = z.infer<typeof uploadSchema>;
@@ -31,6 +34,7 @@ interface VideoUploadProps {
 
 export default function VideoUpload({ onSuccess }: VideoUploadProps) {
   const { toast } = useToast();
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [dragActive, setDragActive] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -44,6 +48,7 @@ export default function VideoUpload({ onSuccess }: VideoUploadProps) {
       description: "",
       moduleNumber: "",
       price: "",
+      difficultyLevel: 1,
     },
   });
 
@@ -321,16 +326,12 @@ export default function VideoUpload({ onSuccess }: VideoUploadProps) {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="1">Modul 1: Grundlagen der Enterprise Architecture</SelectItem>
-                        <SelectItem value="2">Modul 2: TOGAF Framework</SelectItem>
-                        <SelectItem value="3">Modul 3: Business Architecture</SelectItem>
-                        <SelectItem value="4">Modul 4: Informations- und Datenarchitektur</SelectItem>
-                        <SelectItem value="5">Modul 5: Anwendungsarchitektur</SelectItem>
-                        <SelectItem value="6">Modul 6: Technologiearchitektur</SelectItem>
-                        <SelectItem value="7">Modul 7: Cloud-Native Architekturen</SelectItem>
-                        <SelectItem value="8">Modul 8: Data Mesh und Event-Driven Architecture</SelectItem>
-                        <SelectItem value="9">Modul 9: KI/ML Integration</SelectItem>
-                        <SelectItem value="10">Modul 10: Governance und Compliance</SelectItem>
+                        <SelectItem value="1">Modul 1: EA Fundamentals & TOGAF Framework</SelectItem>
+                        <SelectItem value="2">Modul 2: Architecture Development Method (ADM)</SelectItem>
+                        <SelectItem value="3">Modul 3: Business Applications & Analytics Strategy</SelectItem>
+                        <SelectItem value="4">Modul 4: AI Integration & Machine Learning Strategy</SelectItem>
+                        <SelectItem value="5">Modul 5: Cloud Infrastructure Architecture</SelectItem>
+                        <SelectItem value="6">Modul 6: Transformation Programme Management</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -338,6 +339,31 @@ export default function VideoUpload({ onSuccess }: VideoUploadProps) {
                 )}
               />
               
+              <FormField
+                control={form.control}
+                name="difficultyLevel"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Schwierigkeitsgrad</FormLabel>
+                    <Select onValueChange={(value) => field.onChange(parseInt(value))} value={field.value?.toString() || "1"}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Schwierigkeitsgrad auswählen" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="1">Level 1 - Anfänger</SelectItem>
+                        <SelectItem value="2">Level 2 - Grundlagen</SelectItem>
+                        <SelectItem value="3">Level 3 - Fortgeschritten</SelectItem>
+                        <SelectItem value="4">Level 4 - Experte</SelectItem>
+                        <SelectItem value="5">Level 5 - Spezialist</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
               <FormField
                 control={form.control}
                 name="price"

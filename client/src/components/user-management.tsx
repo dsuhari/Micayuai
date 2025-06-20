@@ -13,11 +13,13 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { insertRegisteredUserSchema, type RegisteredUser, type InsertRegisteredUser } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { useState } from "react";
 
 // Add User Dialog Component
 function AddUserDialog() {
   const { toast } = useToast();
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   
   const form = useForm<InsertRegisteredUser>({
@@ -182,6 +184,7 @@ function AddUserDialog() {
 // Main User Management Component
 export default function UserManagement() {
   const { toast } = useToast();
+  const { t } = useLanguage();
   const [searchTerm, setSearchTerm] = useState("");
   
   const { data: users = [], isLoading } = useQuery<RegisteredUser[]>({

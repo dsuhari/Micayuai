@@ -5,6 +5,8 @@ import { Badge } from "@/components/ui/badge";
 import { useQuery } from "@tanstack/react-query";
 import { ShoppingCart, User, Video, Calendar, Euro, Eye } from "lucide-react";
 import { type Purchase, type Customer, type Video as VideoType } from "@shared/schema";
+import { useLanguage } from "@/contexts/LanguageContext";
+import DifficultyIndicator from "./difficulty-indicator";
 
 interface PurchaseWithDetails extends Purchase {
   customer?: Customer;
@@ -12,6 +14,7 @@ interface PurchaseWithDetails extends Purchase {
 }
 
 export default function PurchaseManagement() {
+  const { t } = useLanguage();
   const [selectedCustomerId, setSelectedCustomerId] = useState<number | null>(null);
   const [selectedVideoId, setSelectedVideoId] = useState<number | null>(null);
 

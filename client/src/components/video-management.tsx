@@ -9,10 +9,13 @@ import { type Video } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import VideoUpload from "./video-upload";
+import DifficultyIndicator from "./difficulty-indicator";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 // Main Video Management Component
 export default function VideoManagement() {
   const { toast } = useToast();
+  const { t } = useLanguage();
   const [selectedVideo, setSelectedVideo] = useState<Video | null>(null);
   
   const { data: videos = [], isLoading } = useQuery<Video[]>({
@@ -118,11 +121,16 @@ export default function VideoManagement() {
                             <h4 className="font-semibold text-gray-900 truncate">
                               {video.title}
                             </h4>
-                            {video.moduleNumber && (
-                              <Badge variant="outline">
-                                Modul {video.moduleNumber}
-                              </Badge>
-                            )}
+                            <div className="flex items-center gap-2">
+                              {video.moduleNumber && (
+                                <Badge variant="outline">
+                                  Modul {video.moduleNumber}
+                                </Badge>
+                              )}
+                              {(video as any).difficultyLevel && (
+                                <DifficultyIndicator level={(video as any).difficultyLevel} size="sm" />
+                              )}
+                            </div>
                           </div>
                           
                           {video.description && (
