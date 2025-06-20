@@ -5,9 +5,9 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
-import { LogOut, Mail, User, Building, MessageSquare, Calendar, Video as VideoIcon, Users } from "lucide-react";
+import { LogOut, Mail, User, Building, MessageSquare, Calendar, Video as VideoIcon, Users, Play, X, Clock } from "lucide-react";
 import { motion } from "framer-motion";
-import { type ContactSubmission } from "@shared/schema";
+import { type ContactSubmission, type Video } from "@shared/schema";
 import VideoManagement from "@/components/video-management";
 import UserManagement from "@/components/user-management";
 
@@ -19,6 +19,7 @@ interface AdminUser {
 export default function Admin() {
   const [, setLocation] = useLocation();
   const [adminUser, setAdminUser] = useState<AdminUser | null>(null);
+  const [selectedVideo, setSelectedVideo] = useState<Video | null>(null);
 
   useEffect(() => {
     const storedUser = localStorage.getItem("adminUser");

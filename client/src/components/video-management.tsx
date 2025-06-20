@@ -1,9 +1,10 @@
+import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient } from "@/lib/queryClient";
-import { Play, Edit, Trash2, Video as VideoIcon } from "lucide-react";
+import { Play, Edit, Trash2, Video as VideoIcon, X, Clock } from "lucide-react";
 import { type Video } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -12,6 +13,7 @@ import VideoUpload from "./video-upload";
 // Main Video Management Component
 export default function VideoManagement() {
   const { toast } = useToast();
+  const [selectedVideo, setSelectedVideo] = useState<Video | null>(null);
   
   const { data: videos = [], isLoading } = useQuery<Video[]>({
     queryKey: ["/api/videos"],
@@ -159,7 +161,7 @@ export default function VideoManagement() {
                             variant="outline" 
                             size="sm" 
                             className="text-green-600 hover:bg-green-50"
-                            onClick={() => window.open(`/uploads/videos/${video.filename}`, '_blank')}
+                            onClick={() => setSelectedVideo(video)}
                           >
                             <Play className="w-4 h-4 mr-1" />
                             Abspielen
@@ -188,6 +190,48 @@ export default function VideoManagement() {
               </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {/* Video Player Modal */}
+      {selectedVideo && (
+        <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-hidden">
+            <div className="flex items-center justify-between p-4 border-b">
+              <div>
+                <h3 className="text-lg font-semibold text-gray-900">{selectedVideo.title}</h3>
+                {selectedVideo.description && (
+                  <p className="text-sm text-gray-600 mt-1">{selectedVideo.description}</p>
+                )}
+              </div>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setSelectedVideo(null)}
+                className="text-gray-500 hover:text-gray-700"
+              >
+                <X className="w-5 h-5" />
+              </Button>
+            </div>
+            <div className="p-4">
+              <video
+                controls
+                className="w-full h-auto max-h-[60vh] bg-black rounded"
+                autoPlay
+              >
+                <source src={`/uploads/videos/${selectedVideo.filename}`} type="video/mp4" />
+                <source src={`/uploads/videos/${selectedVideo.filename}`} type="video/webm" />
+                <source src={`/uploads/videos/${selectedVideo.filename}`} type="video/ogg" />
+                Ihr Browser unterstützt das Video-Element nicht.
+              </video>
+              {selectedVideo.duration && (
+                <div className="mt-3 flex items-center gap-2 text-sm text-gray-600">
+                  <Clock className="w-4 h-4" />
+                  <span>Dauer: {selectedVideo.duration}</span>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       )}
     </div>
