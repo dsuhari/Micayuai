@@ -32,8 +32,9 @@ export const contactSubmissions = pgTable("contact_submissions", {
 export const customers = pgTable("customers", {
   id: serial("id").primaryKey(),
   email: text("email").notNull().unique(),
-  password: text("password").notNull(),
   name: text("name").notNull(),
+  company: text("company"),
+  paymentId: text("payment_id"),
   enrolledAt: timestamp("enrolled_at").defaultNow().notNull(),
   hasAccess: boolean("has_access").default(false).notNull(),
 });
@@ -63,10 +64,9 @@ export const insertContactSubmissionSchema = createInsertSchema(contactSubmissio
   message: true,
 });
 
-export const insertCustomerSchema = createInsertSchema(customers).pick({
-  email: true,
-  password: true,
-  name: true,
+export const insertCustomerSchema = createInsertSchema(customers).omit({
+  id: true,
+  enrolledAt: true,
 });
 
 export const insertVideoSchema = createInsertSchema(videos).pick({

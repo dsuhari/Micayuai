@@ -57,3 +57,35 @@
     @apply font-sans antialiased bg-background text-foreground;
   }
 }
+
+/* PayPal Button Styling */
+paypal-button {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  background: #0070ba;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  padding: 12px 24px;
+}
+
+paypal-button:hover {
+  background: #005ea6;
+}
+
+paypal-button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.paypal-button-container {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}

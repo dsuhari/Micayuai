@@ -5,6 +5,7 @@ import { storage } from "./storage";
 import { insertContactSubmissionSchema, insertVideoSchema, insertRegisteredUserSchema, adminLoginSchema, type Video, type RegisteredUser } from "@shared/schema";
 import { z } from "zod";
 import { sendContactEmail } from "./email";
+import { createPaypalOrder, capturePaypalOrder, loadPaypalDefault } from "./paypal";
 import multer from "multer";
 import path from "path";
 import fs from "fs";
@@ -286,6 +287,55 @@ export async function registerRoutes(app: Express): Promise<Server> {
         res.status(404).json({ success: false, message: "User not found" });
       }
     } catch (error) {
+      res.status(500).json({ success: false, message: "Internal server error" });
+    }
+  });
+
+  // PayPal routes
+  app.get("/paypal/setup", async (req, res) => {
+    await loadPaypalDefault(req, res);
+  });
+
+  app.post("/paypal/order", async (req, res) => {
+    // Request body should contain: { intent, amount, currency }
+    await createPaypalOrder(req, res);
+  });
+
+  app.post("/paypal/order/:orderID/capture", async (req, res) => {
+    await capturePaypalOrder(req, res);
+  });
+
+  // Payment completion endpoint
+  app.post("/api/payment/complete", async (req, res) => {
+    try {
+      const { email, name, company, orderID } = req.body;
+      
+      if (!email || !name || !orderID) {
+        return res.status(400).json({ success: false, message: "Missing required fields" });
+      }
+
+      // Create customer record for paid course
+      try {
+        const existingCustomer = await storage.getCustomerByEmail(email);
+        
+        if (!existingCustomer) {
+          await storage.createCustomer({
+            email,
+            name,
+            company: company || null,
+            hasAccess: true,
+            paymentId: orderID
+          });
+        } else {
+          await storage.updateCustomerAccess(existingCustomer.id, true);
+        }
+      } catch (customerError) {
+        console.error("Failed to create/update customer:", customerError);
+      }
+
+      res.json({ success: true, message: "Payment processed successfully" });
+    } catch (error) {
+      console.error("Payment completion error:", error);
       res.status(500).json({ success: false, message: "Internal server error" });
     }
   });
