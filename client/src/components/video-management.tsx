@@ -145,6 +145,11 @@ export default function VideoManagement() {
                                 💾 {video.fileSize}
                               </span>
                             )}
+                            {video.price && (
+                              <span className="flex items-center gap-1 font-semibold text-green-600">
+                                💰 €{video.price}
+                              </span>
+                            )}
                           </div>
                           
                           <p className="text-xs text-gray-400 mt-2">

@@ -1,4 +1,4 @@
-import { pgTable, text, serial, timestamp, boolean } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, timestamp, boolean, integer } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { relations } from "drizzle-orm";
 import { z } from "zod";
@@ -40,6 +40,16 @@ export const customers = pgTable("customers", {
   hasAccess: boolean("has_access").default(false).notNull(),
 });
 
+// Neue Tabelle für Käufe
+export const purchases = pgTable("purchases", {
+  id: serial("id").primaryKey(),
+  customerId: integer("customer_id").notNull().references(() => customers.id),
+  videoId: integer("video_id").notNull().references(() => videos.id),
+  purchasePrice: text("purchase_price").notNull(), // Preis zum Zeitpunkt des Kaufs
+  purchasedAt: timestamp("purchased_at").defaultNow().notNull(),
+  paymentId: text("payment_id"), // PayPal Transaktion ID
+});
+
 export const videos = pgTable("videos", {
   id: serial("id").primaryKey(),
   title: text("title").notNull(),
@@ -48,6 +58,7 @@ export const videos = pgTable("videos", {
   fileSize: text("file_size"),
   duration: text("duration"),
   moduleNumber: text("module_number"),
+  price: text("price"), // Preis für das Video
   uploadedAt: timestamp("uploaded_at").defaultNow().notNull(),
   isActive: boolean("is_active").default(true).notNull(),
 });
@@ -69,13 +80,21 @@ export const contactSubmissionsRelations = relations(contactSubmissions, ({ one 
 }));
 
 export const customersRelations = relations(customers, ({ many }) => ({
-  videos: many(videos),
+  purchases: many(purchases),
 }));
 
-export const videosRelations = relations(videos, ({ one }) => ({
+export const videosRelations = relations(videos, ({ many }) => ({
+  purchases: many(purchases),
+}));
+
+export const purchasesRelations = relations(purchases, ({ one }) => ({
   customer: one(customers, {
-    fields: [videos.id],
+    fields: [purchases.customerId],
     references: [customers.id],
+  }),
+  video: one(videos, {
+    fields: [purchases.videoId],
+    references: [videos.id],
   }),
 }));
 
@@ -104,6 +123,14 @@ export const insertVideoSchema = createInsertSchema(videos).pick({
   fileSize: true,
   duration: true,
   moduleNumber: true,
+  price: true,
+});
+
+export const insertPurchaseSchema = createInsertSchema(purchases).pick({
+  customerId: true,
+  videoId: true,
+  purchasePrice: true,
+  paymentId: true,
 });
 
 export const insertRegisteredUserSchema = createInsertSchema(registeredUsers).pick({
@@ -134,5 +161,7 @@ export type InsertVideo = z.infer<typeof insertVideoSchema>;
 export type Video = typeof videos.$inferSelect;
 export type InsertRegisteredUser = z.infer<typeof insertRegisteredUserSchema>;
 export type RegisteredUser = typeof registeredUsers.$inferSelect;
+export type InsertPurchase = z.infer<typeof insertPurchaseSchema>;
+export type Purchase = typeof purchases.$inferSelect;
 export type LoginCredentials = z.infer<typeof loginSchema>;
 export type AdminLoginCredentials = z.infer<typeof adminLoginSchema>;

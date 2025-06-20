@@ -1,4 +1,4 @@
-import { users, contactSubmissions, customers, videos, registeredUsers, type User, type InsertUser, type ContactSubmission, type InsertContactSubmission, type Customer, type InsertCustomer, type Video, type InsertVideo, type RegisteredUser, type InsertRegisteredUser, type AdminLoginCredentials } from "@shared/schema";
+import { users, contactSubmissions, customers, videos, registeredUsers, purchases, type User, type InsertUser, type ContactSubmission, type InsertContactSubmission, type Customer, type InsertCustomer, type Video, type InsertVideo, type RegisteredUser, type InsertRegisteredUser, type Purchase, type InsertPurchase, type AdminLoginCredentials } from "@shared/schema";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
 
@@ -10,6 +10,7 @@ export interface IStorage {
   createContactSubmission(submission: InsertContactSubmission): Promise<ContactSubmission>;
   getAllContactSubmissions(): Promise<ContactSubmission[]>;
   // Customer methods
+  getAllCustomers(): Promise<Customer[]>;
   getCustomerByEmail(email: string): Promise<Customer | undefined>;
   createCustomer(customer: InsertCustomer): Promise<Customer>;
   updateCustomerAccess(id: number, hasAccess: boolean): Promise<Customer>;
@@ -26,6 +27,12 @@ export interface IStorage {
   createRegisteredUser(user: InsertRegisteredUser): Promise<RegisteredUser>;
   updateRegisteredUser(id: number, updates: Partial<InsertRegisteredUser>): Promise<RegisteredUser>;
   deactivateRegisteredUser(id: number): Promise<boolean>;
+  // Purchase methods
+  getAllPurchases(): Promise<Purchase[]>;
+  getPurchasesByCustomerId(customerId: number): Promise<Purchase[]>;
+  getPurchasesByVideoId(videoId: number): Promise<Purchase[]>;
+  createPurchase(purchase: InsertPurchase): Promise<Purchase>;
+  getPurchaseById(id: number): Promise<Purchase | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -72,6 +79,10 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Customer methods
+  async getAllCustomers(): Promise<Customer[]> {
+    return await db.select().from(customers);
+  }
+
   async getCustomerByEmail(email: string): Promise<Customer | undefined> {
     const [customer] = await db.select().from(customers).where(eq(customers.email, email));
     return customer || undefined;
@@ -183,6 +194,32 @@ export class DatabaseStorage implements IStorage {
       .returning();
     
     return !!user;
+  }
+
+  // Purchase methods
+  async getAllPurchases(): Promise<Purchase[]> {
+    return await db.select().from(purchases);
+  }
+
+  async getPurchasesByCustomerId(customerId: number): Promise<Purchase[]> {
+    return await db.select().from(purchases).where(eq(purchases.customerId, customerId));
+  }
+
+  async getPurchasesByVideoId(videoId: number): Promise<Purchase[]> {
+    return await db.select().from(purchases).where(eq(purchases.videoId, videoId));
+  }
+
+  async createPurchase(insertPurchase: InsertPurchase): Promise<Purchase> {
+    const [purchase] = await db
+      .insert(purchases)
+      .values(insertPurchase)
+      .returning();
+    return purchase;
+  }
+
+  async getPurchaseById(id: number): Promise<Purchase | undefined> {
+    const [purchase] = await db.select().from(purchases).where(eq(purchases.id, id));
+    return purchase || undefined;
   }
 }
 

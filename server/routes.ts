@@ -2,7 +2,7 @@ import type { Express } from "express";
 import express from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertContactSubmissionSchema, insertVideoSchema, insertRegisteredUserSchema, adminLoginSchema, type Video, type RegisteredUser } from "@shared/schema";
+import { insertContactSubmissionSchema, insertVideoSchema, insertRegisteredUserSchema, insertPurchaseSchema, adminLoginSchema, type Video, type RegisteredUser, type Purchase } from "@shared/schema";
 import { z } from "zod";
 import { sendContactEmail } from "./email";
 import { createPaypalOrder, capturePaypalOrder, loadPaypalDefault } from "./paypal";
@@ -183,7 +183,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ success: false, message: "Keine Video-Datei hochgeladen" });
       }
 
-      const { title, description, moduleNumber } = req.body;
+      const { title, description, moduleNumber, price } = req.body;
       
       if (!title) {
         return res.status(400).json({ success: false, message: "Titel ist erforderlich" });
@@ -198,6 +198,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         fileSize,
         duration: "", // Will be filled later
         moduleNumber: moduleNumber || "",
+        price: price || "",
       };
 
       const video = await storage.createVideo(videoData);
@@ -315,6 +316,60 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Customer management endpoints
+  app.get("/api/customers", async (req, res) => {
+    try {
+      const customers = await storage.getAllCustomers();
+      res.json(customers);
+    } catch (error) {
+      res.status(500).json({ success: false, message: "Internal server error" });
+    }
+  });
+
+  // Purchase management endpoints
+  app.get("/api/purchases", async (req, res) => {
+    try {
+      const purchases = await storage.getAllPurchases();
+      res.json(purchases);
+    } catch (error) {
+      res.status(500).json({ success: false, message: "Internal server error" });
+    }
+  });
+
+  app.get("/api/purchases/customer/:customerId", async (req, res) => {
+    try {
+      const customerId = parseInt(req.params.customerId);
+      const purchases = await storage.getPurchasesByCustomerId(customerId);
+      res.json(purchases);
+    } catch (error) {
+      res.status(500).json({ success: false, message: "Internal server error" });
+    }
+  });
+
+  app.get("/api/purchases/video/:videoId", async (req, res) => {
+    try {
+      const videoId = parseInt(req.params.videoId);
+      const purchases = await storage.getPurchasesByVideoId(videoId);
+      res.json(purchases);
+    } catch (error) {
+      res.status(500).json({ success: false, message: "Internal server error" });
+    }
+  });
+
+  app.post("/api/purchases", async (req, res) => {
+    try {
+      const result = insertPurchaseSchema.safeParse(req.body);
+      if (!result.success) {
+        return res.status(400).json({ success: false, message: "Invalid purchase data", errors: result.error.errors });
+      }
+
+      const purchase = await storage.createPurchase(result.data);
+      res.json(purchase);
+    } catch (error) {
+      res.status(500).json({ success: false, message: "Internal server error" });
+    }
+  });
+
   // PayPal routes
   app.get("/paypal/setup", async (req, res) => {
     await loadPaypalDefault(req, res);
@@ -332,18 +387,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Payment completion endpoint
   app.post("/api/payment/complete", async (req, res) => {
     try {
-      const { email, name, company, orderID } = req.body;
+      const { email, name, company, orderID, videoId, amount } = req.body;
       
       if (!email || !name || !orderID) {
         return res.status(400).json({ success: false, message: "Missing required fields" });
       }
 
-      // Create customer record for paid course
+      // Create or get customer record
+      let customer;
       try {
         const existingCustomer = await storage.getCustomerByEmail(email);
         
         if (!existingCustomer) {
-          await storage.createCustomer({
+          customer = await storage.createCustomer({
             email,
             name,
             company: company || null,
@@ -351,10 +407,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
             paymentId: orderID
           });
         } else {
-          await storage.updateCustomerAccess(existingCustomer.id, true);
+          customer = await storage.updateCustomerAccess(existingCustomer.id, true);
+        }
+
+        // Create purchase record if videoId and amount are provided
+        if (videoId && amount && customer) {
+          await storage.createPurchase({
+            customerId: customer.id,
+            videoId: parseInt(videoId),
+            purchasePrice: amount.toString(),
+            paymentId: orderID
+          });
         }
       } catch (customerError) {
-        console.error("Failed to create/update customer:", customerError);
+        console.error("Failed to create/update customer or purchase:", customerError);
       }
 
       res.json({ success: true, message: "Payment processed successfully" });

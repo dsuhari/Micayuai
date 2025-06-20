@@ -20,6 +20,7 @@ const uploadSchema = z.object({
   title: z.string().min(1, "Titel ist erforderlich"),
   description: z.string().optional(),
   moduleNumber: z.string().optional(),
+  price: z.string().optional(),
 });
 
 type UploadFormData = z.infer<typeof uploadSchema>;
@@ -42,6 +43,7 @@ export default function VideoUpload({ onSuccess }: VideoUploadProps) {
       title: "",
       description: "",
       moduleNumber: "",
+      price: "",
     },
   });
 
@@ -52,6 +54,7 @@ export default function VideoUpload({ onSuccess }: VideoUploadProps) {
       formData.append('title', data.formData.title);
       if (data.formData.description) formData.append('description', data.formData.description);
       if (data.formData.moduleNumber) formData.append('moduleNumber', data.formData.moduleNumber);
+      if (data.formData.price) formData.append('price', data.formData.price);
 
       // Simulate progress for better UX
       setUploadProgress(10);
@@ -330,6 +333,30 @@ export default function VideoUpload({ onSuccess }: VideoUploadProps) {
                         <SelectItem value="10">Modul 10: Governance und Compliance</SelectItem>
                       </SelectContent>
                     </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              
+              <FormField
+                control={form.control}
+                name="price"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Preis (EUR)</FormLabel>
+                    <FormControl>
+                      <Input 
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        placeholder="z.B. 29.99" 
+                        value={field.value || ""}
+                        onChange={field.onChange}
+                        onBlur={field.onBlur}
+                        name={field.name}
+                        ref={field.ref}
+                      />
+                    </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}

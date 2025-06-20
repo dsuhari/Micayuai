@@ -5,11 +5,12 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
-import { LogOut, Mail, User, Building, MessageSquare, Calendar, Video as VideoIcon, Users, Play, X, Clock } from "lucide-react";
+import { LogOut, Mail, User, Building, MessageSquare, Calendar, Video as VideoIcon, Users, Play, X, Clock, ShoppingCart } from "lucide-react";
 import { motion } from "framer-motion";
 import { type ContactSubmission, type Video } from "@shared/schema";
 import VideoManagement from "@/components/video-management";
 import UserManagement from "@/components/user-management";
+import PurchaseManagement from "@/components/purchase-management";
 
 interface AdminUser {
   id: number;
@@ -74,7 +75,7 @@ export default function Admin() {
           transition={{ duration: 0.8 }}
         >
           <Tabs defaultValue="submissions" className="w-full">
-            <TabsList className="grid w-full grid-cols-3">
+            <TabsList className="grid w-full grid-cols-4">
               <TabsTrigger value="submissions" className="flex items-center gap-2">
                 <Mail className="h-4 w-4" />
                 Kontaktanfragen
@@ -86,6 +87,10 @@ export default function Admin() {
               <TabsTrigger value="videos" className="flex items-center gap-2">
                 <VideoIcon className="h-4 w-4" />
                 Video Management
+              </TabsTrigger>
+              <TabsTrigger value="purchases" className="flex items-center gap-2">
+                <ShoppingCart className="h-4 w-4" />
+                Verkäufe
               </TabsTrigger>
             </TabsList>
             
@@ -182,6 +187,10 @@ export default function Admin() {
             
             <TabsContent value="videos" className="mt-6">
               <VideoManagement />
+            </TabsContent>
+            
+            <TabsContent value="purchases" className="mt-6">
+              <PurchaseManagement />
             </TabsContent>
           </Tabs>
         </motion.div>
