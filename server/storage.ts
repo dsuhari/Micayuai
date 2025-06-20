@@ -1,4 +1,4 @@
-import { users, contactSubmissions, customers, type User, type InsertUser, type ContactSubmission, type InsertContactSubmission, type Customer, type InsertCustomer, type AdminLoginCredentials } from "@shared/schema";
+import { users, contactSubmissions, customers, videos, type User, type InsertUser, type ContactSubmission, type InsertContactSubmission, type Customer, type InsertCustomer, type Video, type InsertVideo, type AdminLoginCredentials } from "@shared/schema";
 
 export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
@@ -11,23 +11,33 @@ export interface IStorage {
   getCustomerByEmail(email: string): Promise<Customer | undefined>;
   createCustomer(customer: InsertCustomer): Promise<Customer>;
   updateCustomerAccess(id: number, hasAccess: boolean): Promise<Customer>;
+  // Video methods
+  getAllVideos(): Promise<Video[]>;
+  getVideoById(id: number): Promise<Video | undefined>;
+  createVideo(video: InsertVideo): Promise<Video>;
+  updateVideo(id: number, updates: Partial<InsertVideo>): Promise<Video>;
+  deleteVideo(id: number): Promise<boolean>;
 }
 
 export class MemStorage implements IStorage {
   private users: Map<number, User>;
   private contactSubmissions: Map<number, ContactSubmission>;
   private customers: Map<number, Customer>;
+  private videos: Map<number, Video>;
   private currentUserId: number;
   private currentContactId: number;
   private currentCustomerId: number;
+  private currentVideoId: number;
 
   constructor() {
     this.users = new Map();
     this.contactSubmissions = new Map();
     this.customers = new Map();
+    this.videos = new Map();
     this.currentUserId = 1;
     this.currentCustomerId = 1;
     this.currentContactId = 1;
+    this.currentVideoId = 1;
     
     // Create default admin user
     this.users.set(1, {
@@ -109,6 +119,52 @@ export class MemStorage implements IStorage {
     const updatedCustomer = { ...customer, hasAccess };
     this.customers.set(id, updatedCustomer);
     return updatedCustomer;
+  }
+
+  // Video methods
+  async getAllVideos(): Promise<Video[]> {
+    return Array.from(this.videos.values()).filter(video => video.isActive);
+  }
+
+  async getVideoById(id: number): Promise<Video | undefined> {
+    return this.videos.get(id);
+  }
+
+  async createVideo(insertVideo: InsertVideo): Promise<Video> {
+    const id = this.currentVideoId++;
+    const video: Video = {
+      id,
+      title: insertVideo.title,
+      description: insertVideo.description || null,
+      filename: insertVideo.filename,
+      fileSize: insertVideo.fileSize || null,
+      duration: insertVideo.duration || null,
+      moduleNumber: insertVideo.moduleNumber || null,
+      uploadedAt: new Date(),
+      isActive: true,
+    };
+    this.videos.set(id, video);
+    return video;
+  }
+
+  async updateVideo(id: number, updates: Partial<InsertVideo>): Promise<Video> {
+    const video = this.videos.get(id);
+    if (!video) {
+      throw new Error("Video not found");
+    }
+    const updatedVideo = { ...video, ...updates };
+    this.videos.set(id, updatedVideo);
+    return updatedVideo;
+  }
+
+  async deleteVideo(id: number): Promise<boolean> {
+    const video = this.videos.get(id);
+    if (!video) {
+      return false;
+    }
+    const updatedVideo = { ...video, isActive: false };
+    this.videos.set(id, updatedVideo);
+    return true;
   }
 }
 

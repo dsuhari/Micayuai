@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertContactSubmissionSchema, adminLoginSchema } from "@shared/schema";
+import { insertContactSubmissionSchema, insertVideoSchema, adminLoginSchema, type Video } from "@shared/schema";
 import { z } from "zod";
 import { sendContactEmail } from "./email";
 
@@ -66,6 +66,59 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const submissions = await storage.getAllContactSubmissions();
       res.json(submissions);
+    } catch (error) {
+      res.status(500).json({ success: false, message: "Internal server error" });
+    }
+  });
+
+  // Video management endpoints
+  app.get("/api/videos", async (req, res) => {
+    try {
+      const videos = await storage.getAllVideos();
+      res.json(videos);
+    } catch (error) {
+      res.status(500).json({ success: false, message: "Internal server error" });
+    }
+  });
+
+  app.post("/api/videos", async (req, res) => {
+    try {
+      const validatedData = insertVideoSchema.parse(req.body);
+      const video = await storage.createVideo(validatedData);
+      res.json(video);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ success: false, message: "Invalid video data", errors: error.errors });
+      } else {
+        res.status(500).json({ success: false, message: "Internal server error" });
+      }
+    }
+  });
+
+  app.put("/api/videos/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const validatedData = insertVideoSchema.partial().parse(req.body);
+      const video = await storage.updateVideo(id, validatedData);
+      res.json(video);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ success: false, message: "Invalid video data", errors: error.errors });
+      } else {
+        res.status(500).json({ success: false, message: "Internal server error" });
+      }
+    }
+  });
+
+  app.delete("/api/videos/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const success = await storage.deleteVideo(id);
+      if (success) {
+        res.json({ success: true, message: "Video deleted successfully" });
+      } else {
+        res.status(404).json({ success: false, message: "Video not found" });
+      }
     } catch (error) {
       res.status(500).json({ success: false, message: "Internal server error" });
     }
