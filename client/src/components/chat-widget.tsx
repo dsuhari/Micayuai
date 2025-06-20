@@ -38,8 +38,8 @@ export default function ChatWidget() {
     const message = userMessage.toLowerCase();
 
     // Course-related questions
-    if (message.includes("course") || message.includes("kurs") || message.includes("einführung")) {
-      return "The 'Einführung in Enterprise Architektur' course is offered for 89 EUR. It's a comprehensive online training program covering enterprise architecture fundamentals. The course includes practical applications and is based on Dennis's 17 years of experience and his published book. You can register through the contact form on our website.";
+    if (message.includes("course") || message.includes("kurs") || message.includes("einführung") || message.includes("curriculum") || message.includes("modules")) {
+      return "The 'Einführung in Enterprise Architektur' course is offered for 89 EUR. It features 10 comprehensive modules covering both traditional EA fundamentals (TOGAF, business architecture, governance) and modern technologies (cloud architecture, data architectures, event-driven systems, AI integration). The course includes real-world case studies from the banking sector and practical implementation guidance. You can register through the contact form on our website.";
     }
 
     // Price-related questions
@@ -59,7 +59,12 @@ export default function ChatWidget() {
 
     // Enterprise Architecture questions
     if (message.includes("enterprise architecture") || message.includes("ea") || message.includes("architektur")) {
-      return "Enterprise Architecture is the practice of analyzing, designing, planning, and implementing enterprise analysis to successfully execute business strategies. It involves creating a blueprint for organizational structure, processes, information systems, and technology infrastructure. Dennis specializes in helping organizations design and implement effective enterprise architecture frameworks.";
+      return "Enterprise Architecture is the practice of analyzing, designing, planning, and implementing enterprise analysis to successfully execute business strategies. Modern EA includes traditional frameworks (TOGAF, Zachman) plus contemporary patterns like cloud-native architectures, event-driven systems, data mesh architectures, and AI integration. Dennis specializes in helping organizations design and implement both traditional and modern EA frameworks.";
+    }
+
+    // Modern technology questions
+    if (message.includes("cloud") || message.includes("event-driven") || message.includes("data architecture") || message.includes("microservices")) {
+      return "The enhanced Enterprise Architecture course covers modern technology patterns essential for today's digital transformation: cloud-native architectures, event-driven systems with Apache Kafka, data mesh and analytics platforms, microservices patterns, and AI/ML integration architectures. These topics are covered in modules 6-10 of the course, complementing traditional EA foundations.";
     }
 
     // Contact questions

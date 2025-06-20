@@ -6,10 +6,12 @@ import { Clock, Users, Award, CheckCircle } from "lucide-react";
 
 export default function CourseSection() {
   const courseFeatures = [
-    "8 comprehensive modules covering EA fundamentals",
-    "Real-world case studies and practical exercises",
+    "10 comprehensive modules covering modern EA practices",
+    "Data Architecture & Event-Driven Systems design",
+    "Cloud Architecture patterns and AI integration",
+    "Real-world case studies from financial institutions",
     "Interactive workshops and Q&A sessions",
-    "Downloadable resources and templates",
+    "Downloadable frameworks and implementation templates",
     "Certificate of completion",
     "Lifetime access to course materials"
   ];
@@ -34,7 +36,7 @@ export default function CourseSection() {
             viewport={{ once: true }}
             className="mt-4 text-lg leading-8 text-slate-600"
           >
-            Master the fundamentals of Enterprise Architecture with our comprehensive online course
+            Master modern Enterprise Architecture including data architectures, cloud, AI, and event-driven systems
           </motion.p>
         </div>
 
@@ -55,7 +57,7 @@ export default function CourseSection() {
                   Einführung in Enterprise Architektur
                 </CardTitle>
                 <CardDescription className="text-base text-slate-600 mt-2">
-                  Comprehensive online course for EA beginners and professionals
+                  Modern Enterprise Architecture including data, cloud, AI, and event-driven systems
                 </CardDescription>
                 <div className="mt-4">
                   <span className="text-4xl font-bold text-primary">89 EUR</span>
@@ -120,16 +122,94 @@ export default function CourseSection() {
           </motion.div>
         </div>
 
+        {/* Course Curriculum */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
           viewport={{ once: true }}
+          className="mt-16"
+        >
+          <div className="text-center mb-12">
+            <h3 className="text-2xl font-bold text-slate-900 mb-4">Course Curriculum</h3>
+            <p className="text-lg text-slate-600 max-w-3xl mx-auto">
+              10 comprehensive modules covering traditional EA foundations plus modern technologies
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+            {/* Traditional EA Modules */}
+            <div className="space-y-6">
+              <h4 className="text-xl font-semibold text-slate-900 mb-4 flex items-center">
+                <span className="w-8 h-8 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-sm font-bold mr-3">1-5</span>
+                Enterprise Architecture Fundamentals
+              </h4>
+              <div className="space-y-4">
+                <div className="border-l-4 border-blue-200 pl-4">
+                  <h5 className="font-medium text-slate-900">Module 1: EA Foundations & Frameworks</h5>
+                  <p className="text-sm text-slate-600">TOGAF, Zachman, EA governance and strategy alignment</p>
+                </div>
+                <div className="border-l-4 border-blue-200 pl-4">
+                  <h5 className="font-medium text-slate-900">Module 2: Business Architecture</h5>
+                  <p className="text-sm text-slate-600">Process modeling, capability mapping, value streams</p>
+                </div>
+                <div className="border-l-4 border-blue-200 pl-4">
+                  <h5 className="font-medium text-slate-900">Module 3: Application Architecture</h5>
+                  <p className="text-sm text-slate-600">System integration, API design, microservices patterns</p>
+                </div>
+                <div className="border-l-4 border-blue-200 pl-4">
+                  <h5 className="font-medium text-slate-900">Module 4: Technology Architecture</h5>
+                  <p className="text-sm text-slate-600">Infrastructure design, platform strategies, security</p>
+                </div>
+                <div className="border-l-4 border-blue-200 pl-4">
+                  <h5 className="font-medium text-slate-900">Module 5: EA Governance & Implementation</h5>
+                  <p className="text-sm text-slate-600">Architecture review boards, compliance, change management</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Modern Technology Modules */}
+            <div className="space-y-6">
+              <h4 className="text-xl font-semibold text-slate-900 mb-4 flex items-center">
+                <span className="w-8 h-8 bg-primary/10 text-primary rounded-full flex items-center justify-center text-sm font-bold mr-3">6-10</span>
+                Modern IT Architecture Patterns
+              </h4>
+              <div className="space-y-4">
+                <div className="border-l-4 border-primary/30 pl-4">
+                  <h5 className="font-medium text-slate-900">Module 6: Cloud Architecture Patterns</h5>
+                  <p className="text-sm text-slate-600">Cloud-native design, multi-cloud strategies, serverless</p>
+                </div>
+                <div className="border-l-4 border-primary/30 pl-4">
+                  <h5 className="font-medium text-slate-900">Module 7: Data Architecture & Analytics</h5>
+                  <p className="text-sm text-slate-600">Data lakes, warehouses, real-time analytics, data mesh</p>
+                </div>
+                <div className="border-l-4 border-primary/30 pl-4">
+                  <h5 className="font-medium text-slate-900">Module 8: Event-Driven Architecture</h5>
+                  <p className="text-sm text-slate-600">Event streaming, CQRS, saga patterns, Apache Kafka</p>
+                </div>
+                <div className="border-l-4 border-primary/30 pl-4">
+                  <h5 className="font-medium text-slate-900">Module 9: AI & Machine Learning Integration</h5>
+                  <p className="text-sm text-slate-600">MLOps, AI governance, model deployment architectures</p>
+                </div>
+                <div className="border-l-4 border-primary/30 pl-4">
+                  <h5 className="font-medium text-slate-900">Module 10: Digital Transformation Case Studies</h5>
+                  <p className="text-sm text-slate-600">Banking sector examples, real-world implementations</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.6 }}
+          viewport={{ once: true }}
           className="mt-12 text-center"
         >
           <p className="text-sm text-slate-600 max-w-2xl mx-auto">
-            Join hundreds of professionals who have advanced their careers with our Enterprise Architecture training. 
-            Contact us below to secure your enrollment and start your EA journey today.
+            Join hundreds of professionals who have advanced their careers with our comprehensive Enterprise Architecture training. 
+            Contact us below to secure your enrollment and start your modern EA journey today.
           </p>
         </motion.div>
       </div>

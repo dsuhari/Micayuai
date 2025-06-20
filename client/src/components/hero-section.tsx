@@ -30,7 +30,7 @@ export default function HeroSection() {
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="mt-3 text-base text-slate-600 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0"
               >
-                Learn the fundamentals of Enterprise Architecture with our comprehensive online course. 8+ hours of expert content, practical exercises, and lifetime access - all for just 89 EUR.
+                Learn modern Enterprise Architecture including cloud, data architectures, event-driven systems, and AI integration. 10+ hours of expert content covering traditional EA plus cutting-edge technologies - all for just 89 EUR.
               </motion.p>
               <motion.div 
                 initial={{ opacity: 0, y: 20 }}
