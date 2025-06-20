@@ -1,4 +1,4 @@
-import { users, contactSubmissions, customers, videos, registeredUsers, purchases, type User, type InsertUser, type ContactSubmission, type InsertContactSubmission, type Customer, type InsertCustomer, type Video, type InsertVideo, type RegisteredUser, type InsertRegisteredUser, type Purchase, type InsertPurchase, type AdminLoginCredentials } from "@shared/schema";
+import { users, contactSubmissions, customers, videos, registeredUsers, purchases, modules, type User, type InsertUser, type ContactSubmission, type InsertContactSubmission, type Customer, type InsertCustomer, type Video, type InsertVideo, type RegisteredUser, type InsertRegisteredUser, type Purchase, type InsertPurchase, type Module, type InsertModule, type AdminLoginCredentials } from "@shared/schema";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
 
@@ -33,6 +33,13 @@ export interface IStorage {
   getPurchasesByVideoId(videoId: number): Promise<Purchase[]>;
   createPurchase(purchase: InsertPurchase): Promise<Purchase>;
   getPurchaseById(id: number): Promise<Purchase | undefined>;
+  // Module methods
+  getAllModules(): Promise<Module[]>;
+  getModuleById(id: number): Promise<Module | undefined>;
+  getModuleByNumber(moduleNumber: string): Promise<Module | undefined>;
+  createModule(module: InsertModule): Promise<Module>;
+  updateModule(id: number, updates: Partial<InsertModule>): Promise<Module>;
+  deleteModule(id: number): Promise<boolean>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -220,6 +227,49 @@ export class DatabaseStorage implements IStorage {
   async getPurchaseById(id: number): Promise<Purchase | undefined> {
     const [purchase] = await db.select().from(purchases).where(eq(purchases.id, id));
     return purchase || undefined;
+  }
+
+  // Module methods
+  async getAllModules(): Promise<Module[]> {
+    return await db.select().from(modules).orderBy(modules.orderIndex);
+  }
+
+  async getModuleById(id: number): Promise<Module | undefined> {
+    const [module] = await db.select().from(modules).where(eq(modules.id, id));
+    return module || undefined;
+  }
+
+  async getModuleByNumber(moduleNumber: string): Promise<Module | undefined> {
+    const [module] = await db.select().from(modules).where(eq(modules.moduleNumber, moduleNumber));
+    return module || undefined;
+  }
+
+  async createModule(insertModule: InsertModule): Promise<Module> {
+    const [module] = await db
+      .insert(modules)
+      .values({
+        ...insertModule,
+        updatedAt: new Date(),
+      })
+      .returning();
+    return module;
+  }
+
+  async updateModule(id: number, updates: Partial<InsertModule>): Promise<Module> {
+    const [module] = await db
+      .update(modules)
+      .set({
+        ...updates,
+        updatedAt: new Date(),
+      })
+      .where(eq(modules.id, id))
+      .returning();
+    return module;
+  }
+
+  async deleteModule(id: number): Promise<boolean> {
+    const result = await db.delete(modules).where(eq(modules.id, id));
+    return (result.rowCount || 0) > 0;
   }
 }
 

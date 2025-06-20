@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
-import { LogOut, Mail, User, Building, MessageSquare, Calendar, Video as VideoIcon, Users, Play, X, Clock, ShoppingCart } from "lucide-react";
+import { LogOut, Mail, User, Building, MessageSquare, Calendar, Video as VideoIcon, Users, Play, X, Clock, ShoppingCart, BookOpen } from "lucide-react";
 import { motion } from "framer-motion";
 import { type ContactSubmission, type Video } from "@shared/schema";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -13,6 +13,7 @@ import LanguageSwitcher from "@/components/language-switcher";
 import VideoManagement from "@/components/video-management";
 import UserManagement from "@/components/user-management";
 import PurchaseManagement from "@/components/purchase-management";
+import ModuleManagement from "@/components/module-management";
 
 interface AdminUser {
   id: number;
@@ -81,18 +82,22 @@ export default function Admin() {
           transition={{ duration: 0.8 }}
         >
           <Tabs defaultValue="submissions" className="w-full">
-            <TabsList className="grid w-full grid-cols-4">
+            <TabsList className="grid w-full grid-cols-5">
               <TabsTrigger value="submissions" className="flex items-center gap-2">
                 <Mail className="h-4 w-4" />
                 {t('admin.contact_requests')}
               </TabsTrigger>
-              <TabsTrigger value="users" className="flex items-center gap-2">
-                <Users className="h-4 w-4" />
-                {t('admin.user_management')}
+              <TabsTrigger value="modules" className="flex items-center gap-2">
+                <BookOpen className="h-4 w-4" />
+                Module
               </TabsTrigger>
               <TabsTrigger value="videos" className="flex items-center gap-2">
                 <VideoIcon className="h-4 w-4" />
                 {t('admin.video_management')}
+              </TabsTrigger>
+              <TabsTrigger value="users" className="flex items-center gap-2">
+                <Users className="h-4 w-4" />
+                {t('admin.user_management')}
               </TabsTrigger>
               <TabsTrigger value="purchases" className="flex items-center gap-2">
                 <ShoppingCart className="h-4 w-4" />
@@ -100,6 +105,10 @@ export default function Admin() {
               </TabsTrigger>
             </TabsList>
             
+            <TabsContent value="modules" className="mt-6">
+              <ModuleManagement />
+            </TabsContent>
+
             <TabsContent value="submissions" className="mt-6">
               <Card>
                 <CardHeader>

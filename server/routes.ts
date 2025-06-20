@@ -2,7 +2,7 @@ import type { Express } from "express";
 import express from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertContactSubmissionSchema, insertVideoSchema, insertRegisteredUserSchema, insertPurchaseSchema, adminLoginSchema, type Video, type RegisteredUser, type Purchase } from "@shared/schema";
+import { insertContactSubmissionSchema, insertVideoSchema, insertRegisteredUserSchema, insertPurchaseSchema, insertModuleSchema, adminLoginSchema, type Video, type RegisteredUser, type Purchase, type Module } from "@shared/schema";
 import { z } from "zod";
 import { sendContactEmail } from "./email";
 import { createPaypalOrder, capturePaypalOrder, loadPaypalDefault } from "./paypal";
@@ -457,6 +457,71 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Payment completion endpoint
+  // Module management endpoints
+  app.get("/api/modules", async (req, res) => {
+    try {
+      const modules = await storage.getAllModules();
+      res.json(modules);
+    } catch (error) {
+      res.status(500).json({ success: false, message: "Internal server error" });
+    }
+  });
+
+  app.get("/api/modules/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const module = await storage.getModuleById(id);
+      if (!module) {
+        return res.status(404).json({ success: false, message: "Module not found" });
+      }
+      res.json(module);
+    } catch (error) {
+      res.status(500).json({ success: false, message: "Internal server error" });
+    }
+  });
+
+  app.post("/api/modules", async (req, res) => {
+    try {
+      const result = insertModuleSchema.safeParse(req.body);
+      if (!result.success) {
+        return res.status(400).json({ success: false, message: "Invalid module data", errors: result.error.errors });
+      }
+
+      const module = await storage.createModule(result.data);
+      res.json(module);
+    } catch (error) {
+      res.status(500).json({ success: false, message: "Internal server error" });
+    }
+  });
+
+  app.put("/api/modules/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const result = insertModuleSchema.partial().safeParse(req.body);
+      if (!result.success) {
+        return res.status(400).json({ success: false, message: "Invalid module data", errors: result.error.errors });
+      }
+
+      const module = await storage.updateModule(id, result.data);
+      res.json(module);
+    } catch (error) {
+      res.status(500).json({ success: false, message: "Internal server error" });
+    }
+  });
+
+  app.delete("/api/modules/:id", async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const deleted = await storage.deleteModule(id);
+      if (!deleted) {
+        return res.status(404).json({ success: false, message: "Module not found" });
+      }
+      res.json({ success: true, message: "Module deleted successfully" });
+    } catch (error) {
+      res.status(500).json({ success: false, message: "Internal server error" });
+    }
+  });
+
   app.post("/api/payment/complete", async (req, res) => {
     try {
       const { email, name, company, orderID, videoId, amount } = req.body;

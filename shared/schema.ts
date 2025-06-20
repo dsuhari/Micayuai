@@ -50,6 +50,18 @@ export const purchases = pgTable("purchases", {
   paymentId: text("payment_id"), // PayPal Transaktion ID
 });
 
+export const modules = pgTable("modules", {
+  id: serial("id").primaryKey(),
+  moduleNumber: text("module_number").notNull().unique(),
+  title: text("title").notNull(),
+  description: text("description").notNull(),
+  difficultyLevel: integer("difficulty_level").default(1), // Schwierigkeitsgrad 1-5
+  orderIndex: integer("order_index").default(0), // Reihenfolge der Module
+  isActive: boolean("is_active").default(true).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
 export const videos = pgTable("videos", {
   id: serial("id").primaryKey(),
   title: text("title").notNull(),
@@ -84,8 +96,16 @@ export const customersRelations = relations(customers, ({ many }) => ({
   purchases: many(purchases),
 }));
 
-export const videosRelations = relations(videos, ({ many }) => ({
+export const modulesRelations = relations(modules, ({ many }) => ({
+  videos: many(videos),
+}));
+
+export const videosRelations = relations(videos, ({ many, one }) => ({
   purchases: many(purchases),
+  module: one(modules, {
+    fields: [videos.moduleNumber],
+    references: [modules.moduleNumber],
+  }),
 }));
 
 export const purchasesRelations = relations(purchases, ({ one }) => ({
@@ -115,6 +135,15 @@ export const insertContactSubmissionSchema = createInsertSchema(contactSubmissio
 export const insertCustomerSchema = createInsertSchema(customers).omit({
   id: true,
   enrolledAt: true,
+});
+
+export const insertModuleSchema = createInsertSchema(modules).pick({
+  moduleNumber: true,
+  title: true,
+  description: true,
+  difficultyLevel: true,
+  orderIndex: true,
+  isActive: true,
 });
 
 export const insertVideoSchema = createInsertSchema(videos).pick({
@@ -159,6 +188,8 @@ export type InsertContactSubmission = z.infer<typeof insertContactSubmissionSche
 export type ContactSubmission = typeof contactSubmissions.$inferSelect;
 export type InsertCustomer = z.infer<typeof insertCustomerSchema>;
 export type Customer = typeof customers.$inferSelect;
+export type InsertModule = z.infer<typeof insertModuleSchema>;
+export type Module = typeof modules.$inferSelect;
 export type InsertVideo = z.infer<typeof insertVideoSchema>;
 export type Video = typeof videos.$inferSelect;
 export type InsertRegisteredUser = z.infer<typeof insertRegisteredUserSchema>;
