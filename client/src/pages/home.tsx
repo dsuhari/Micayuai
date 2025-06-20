@@ -6,6 +6,7 @@ import CourseSection from "@/components/course-section";
 import RegistrationSection from "@/components/registration-section";
 import ContactSection from "@/components/contact-section";
 import Footer from "@/components/footer";
+import ChatWidget from "@/components/chat-widget";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <AboutSection />
       <ContactSection />
       <Footer />
+      <ChatWidget />
     </div>
   );
 }
