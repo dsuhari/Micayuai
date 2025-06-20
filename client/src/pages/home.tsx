@@ -5,6 +5,7 @@ import AboutSection from "@/components/about-section";
 import StatsSection from "@/components/stats-section";
 import PortfolioSection from "@/components/portfolio-section";
 import BookSection from "@/components/book-section";
+import CourseSection from "@/components/course-section";
 import ContactSection from "@/components/contact-section";
 import Footer from "@/components/footer";
 
@@ -17,6 +18,7 @@ export default function Home() {
       <AboutSection />
       <PortfolioSection />
       <BookSection />
+      <CourseSection />
       <ContactSection />
       <Footer />
     </div>

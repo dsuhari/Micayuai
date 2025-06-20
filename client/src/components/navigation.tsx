@@ -68,6 +68,12 @@ export default function Navigation() {
               >
                 Book
               </button>
+              <button 
+                onClick={() => scrollToSection('course')}
+                className="text-slate-600 hover:text-primary px-3 py-2 text-sm font-medium transition-colors"
+              >
+                Course
+              </button>
               <Button 
                 onClick={() => scrollToSection('contact')}
                 className="bg-primary text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-secondary transition-colors"
@@ -124,6 +130,12 @@ export default function Navigation() {
               className="text-slate-600 hover:text-primary block px-3 py-2 text-base font-medium w-full text-left"
             >
               Book
+            </button>
+            <button 
+              onClick={() => scrollToSection('course')}
+              className="text-slate-600 hover:text-primary block px-3 py-2 text-base font-medium w-full text-left"
+            >
+              Course
             </button>
             <Button 
               onClick={() => scrollToSection('contact')}
