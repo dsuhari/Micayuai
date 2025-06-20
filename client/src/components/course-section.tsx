@@ -3,8 +3,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Clock, Users, Award, CheckCircle } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function CourseSection() {
+  const { t } = useLanguage();
+  
   const courseFeatures = [
     "6 comprehensive modules using the Micayu GmbH case study",
     "Practical EA implementation from foundations to transformation",
@@ -27,7 +30,7 @@ export default function CourseSection() {
             viewport={{ once: true }}
             className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl"
           >
-            Online Course
+            {t('course.title')}
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -36,7 +39,7 @@ export default function CourseSection() {
             viewport={{ once: true }}
             className="mt-4 text-lg leading-8 text-slate-600"
           >
-            Master modern Enterprise Architecture including data architectures, cloud, AI, and event-driven systems
+            {t('course.subtitle')}
           </motion.p>
         </div>
 
@@ -131,9 +134,9 @@ export default function CourseSection() {
           className="mt-16"
         >
           <div className="text-center mb-12">
-            <h3 className="text-2xl font-bold text-slate-900 mb-4">Course Curriculum</h3>
+            <h3 className="text-2xl font-bold text-slate-900 mb-4">{t('course.curriculum')}</h3>
             <p className="text-lg text-slate-600 max-w-3xl mx-auto">
-              6 comprehensive modules using the Micayu GmbH case study to demonstrate practical EA implementation
+              {t('course.curriculum_desc')}
             </p>
           </div>
 
@@ -142,20 +145,20 @@ export default function CourseSection() {
             <div className="space-y-6">
               <h4 className="text-xl font-semibold text-slate-900 mb-4 flex items-center">
                 <span className="w-8 h-8 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-sm font-bold mr-3">1-3</span>
-                EA Foundations & Development
+                {t('course.foundations')}
               </h4>
               <div className="space-y-4">
                 <div className="border-l-4 border-blue-200 pl-4">
-                  <h5 className="font-medium text-slate-900">Modul 1: EA Fundamentals</h5>
-                  <p className="text-sm text-slate-600">Core principles, frameworks, and governance foundations</p>
+                  <h5 className="font-medium text-slate-900">{t('module.1.title')}</h5>
+                  <p className="text-sm text-slate-600">{t('module.1.desc')}</p>
                 </div>
                 <div className="border-l-4 border-blue-200 pl-4">
-                  <h5 className="font-medium text-slate-900">Modul 2: Architecture Development: Micayu GmbH</h5>
-                  <p className="text-sm text-slate-600">Initial architecture planning and business alignment</p>
+                  <h5 className="font-medium text-slate-900">{t('module.2.title')}</h5>
+                  <p className="text-sm text-slate-600">{t('module.2.desc')}</p>
                 </div>
                 <div className="border-l-4 border-blue-200 pl-4">
-                  <h5 className="font-medium text-slate-900">Modul 3: Architecture Development II</h5>
-                  <p className="text-sm text-slate-600">Building the Business Applications landscape and realizing the reporting and analytics strategy at Micayu GmbH</p>
+                  <h5 className="font-medium text-slate-900">{t('module.3.title')}</h5>
+                  <p className="text-sm text-slate-600">{t('module.3.desc')}</p>
                 </div>
               </div>
             </div>
@@ -164,20 +167,20 @@ export default function CourseSection() {
             <div className="space-y-6">
               <h4 className="text-xl font-semibold text-slate-900 mb-4 flex items-center">
                 <span className="w-8 h-8 bg-primary/10 text-primary rounded-full flex items-center justify-center text-sm font-bold mr-3">4-6</span>
-                Modern Technologies & Transformation
+                {t('course.transformation')}
               </h4>
               <div className="space-y-4">
                 <div className="border-l-4 border-primary/30 pl-4">
-                  <h5 className="font-medium text-slate-900">Modul 4: Integrating AI at Micayu GmbH</h5>
-                  <p className="text-sm text-slate-600">AI strategy, implementation, and governance frameworks</p>
+                  <h5 className="font-medium text-slate-900">{t('module.4.title')}</h5>
+                  <p className="text-sm text-slate-600">{t('module.4.desc')}</p>
                 </div>
                 <div className="border-l-4 border-primary/30 pl-4">
-                  <h5 className="font-medium text-slate-900">Modul 5: Building the Cloud Infrastructure Architecture</h5>
-                  <p className="text-sm text-slate-600">Cloud-native patterns and infrastructure design for Micayu GmbH</p>
+                  <h5 className="font-medium text-slate-900">{t('module.5.title')}</h5>
+                  <p className="text-sm text-slate-600">{t('module.5.desc')}</p>
                 </div>
                 <div className="border-l-4 border-primary/30 pl-4">
-                  <h5 className="font-medium text-slate-900">Modul 6: Starting the Transformation Programme</h5>
-                  <p className="text-sm text-slate-600">Change management, roadmap execution, and program governance</p>
+                  <h5 className="font-medium text-slate-900">{t('module.6.title')}</h5>
+                  <p className="text-sm text-slate-600">{t('module.6.desc')}</p>
                 </div>
               </div>
             </div>
@@ -192,7 +195,7 @@ export default function CourseSection() {
           className="mt-12 text-center"
         >
           <p className="text-sm text-slate-600 max-w-2xl mx-auto">
-            Contact us below to secure your enrollment and start your modern EA journey today.
+            {t('course.enroll_cta')}
           </p>
         </motion.div>
       </div>

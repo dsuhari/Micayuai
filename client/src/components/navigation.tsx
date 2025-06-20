@@ -2,9 +2,12 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import { useLanguage } from "@/contexts/LanguageContext";
+import LanguageSwitcher from "./language-switcher";
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
+  const { t } = useLanguage();
 
   const toggleMenu = () => setIsOpen(!isOpen);
 
@@ -43,19 +46,19 @@ export default function Navigation() {
                 onClick={() => scrollToSection('home')}
                 className="text-slate-900 hover:text-primary px-3 py-2 text-sm font-medium transition-colors"
               >
-                Home
+                {t('nav.home')}
               </button>
               <button 
                 onClick={() => scrollToSection('services')}
                 className="text-slate-600 hover:text-primary px-3 py-2 text-sm font-medium transition-colors"
               >
-                Services
+                {t('nav.services')}
               </button>
               <button 
                 onClick={() => scrollToSection('course')}
                 className="text-slate-600 hover:text-primary px-3 py-2 text-sm font-medium transition-colors"
               >
-                Course
+                {t('nav.course')}
               </button>
               <button 
                 onClick={() => scrollToSection('course-payment')}
@@ -67,14 +70,15 @@ export default function Navigation() {
                 onClick={() => scrollToSection('about')}
                 className="text-slate-600 hover:text-primary px-3 py-2 text-sm font-medium transition-colors"
               >
-                About
+                {t('nav.about')}
               </button>
               <Button 
                 onClick={() => scrollToSection('contact')}
                 className="bg-primary text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-secondary transition-colors"
               >
-                Contact Us
+                {t('nav.contact')}
               </Button>
+              <LanguageSwitcher />
               <Link href="/course">
                 <Button variant="outline" size="sm" className="ml-2">
                   Kurs-Zugang
@@ -110,19 +114,19 @@ export default function Navigation() {
               onClick={() => scrollToSection('home')}
               className="text-slate-900 hover:text-primary block px-3 py-2 text-base font-medium w-full text-left"
             >
-              Home
+              {t('nav.home')}
             </button>
             <button 
               onClick={() => scrollToSection('services')}
               className="text-slate-600 hover:text-primary block px-3 py-2 text-base font-medium w-full text-left"
             >
-              Services
+              {t('nav.services')}
             </button>
             <button 
               onClick={() => scrollToSection('course')}
               className="text-slate-600 hover:text-primary block px-3 py-2 text-base font-medium w-full text-left"
             >
-              Course
+              {t('nav.course')}
             </button>
             <button 
               onClick={() => scrollToSection('registration')}
@@ -134,14 +138,17 @@ export default function Navigation() {
               onClick={() => scrollToSection('about')}
               className="text-slate-600 hover:text-primary block px-3 py-2 text-base font-medium w-full text-left"
             >
-              About
+              {t('nav.about')}
             </button>
             <Button 
               onClick={() => scrollToSection('contact')}
               className="bg-primary text-white block px-3 py-2 rounded-md text-base font-medium hover:bg-secondary w-full"
             >
-              Contact Us
+              {t('nav.contact')}
             </Button>
+            <div className="px-3 py-2">
+              <LanguageSwitcher />
+            </div>
             <Link href="/course">
               <Button variant="outline" className="mt-2 w-full">
                 Kurs-Zugang
