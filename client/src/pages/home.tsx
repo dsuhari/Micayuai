@@ -15,7 +15,6 @@ export default function Home() {
       <HeroSection />
       <ServicesSection />
       <AboutSection />
-      <StatsSection />
       <PortfolioSection />
       <BookSection />
       <ContactSection />
