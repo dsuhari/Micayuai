@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
+import dennisPhoto from "@assets/8aITOSNA_1750424576153.png";
 
 export default function HeroSection() {
   const scrollToSection = (sectionId: string) => {
@@ -61,11 +62,18 @@ export default function HeroSection() {
         </div>
       </div>
       <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2">
-        <img 
-          className="h-56 w-full object-cover sm:h-72 md:h-96 lg:w-full lg:h-full" 
-          src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&h=800" 
-          alt="Professional consulting team working on enterprise solutions"
-        />
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="h-56 w-full sm:h-72 md:h-96 lg:w-full lg:h-full flex items-center justify-center bg-gradient-to-br from-primary/5 to-secondary/5"
+        >
+          <img 
+            className="h-48 w-48 sm:h-64 sm:w-64 md:h-80 md:w-80 lg:h-96 lg:w-96 rounded-full object-cover shadow-2xl border-4 border-white" 
+            src={dennisPhoto}
+            alt="Dennis Suhari - Enterprise Architecture Expert"
+          />
+        </motion.div>
       </div>
     </section>
   );

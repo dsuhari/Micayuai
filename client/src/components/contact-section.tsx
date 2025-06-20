@@ -65,11 +65,11 @@ export default function ContactSection() {
             viewport={{ once: true }}
           >
             <h2 className="text-3xl font-bold text-slate-900 sm:text-4xl">
-              Ready to Build Your Team's Expertise?
+              Ready to Enroll in the Course?
             </h2>
             <div className="mt-3">
               <p className="text-lg text-slate-600">
-                Let's discuss how our training and coaching programs can accelerate your organization's capabilities in enterprise architecture, data, and AI.
+                Get started with "Einführung in Enterprise Architektur" - our comprehensive online course for just 89 EUR. Contact us to secure your enrollment.
               </p>
             </div>
             <div className="mt-9 space-y-6">
