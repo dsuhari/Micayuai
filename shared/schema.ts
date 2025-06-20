@@ -1,5 +1,6 @@
 import { pgTable, text, serial, timestamp, boolean } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
+import { relations } from "drizzle-orm";
 import { z } from "zod";
 
 export const users = pgTable("users", {
@@ -50,6 +51,33 @@ export const videos = pgTable("videos", {
   uploadedAt: timestamp("uploaded_at").defaultNow().notNull(),
   isActive: boolean("is_active").default(true).notNull(),
 });
+
+// Relations
+export const usersRelations = relations(users, ({ many }) => ({
+  contactSubmissions: many(contactSubmissions),
+}));
+
+export const registeredUsersRelations = relations(registeredUsers, ({ many }) => ({
+  contactSubmissions: many(contactSubmissions),
+}));
+
+export const contactSubmissionsRelations = relations(contactSubmissions, ({ one }) => ({
+  user: one(users, {
+    fields: [contactSubmissions.email],
+    references: [users.username],
+  }),
+}));
+
+export const customersRelations = relations(customers, ({ many }) => ({
+  videos: many(videos),
+}));
+
+export const videosRelations = relations(videos, ({ one }) => ({
+  customer: one(customers, {
+    fields: [videos.id],
+    references: [customers.id],
+  }),
+}));
 
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
