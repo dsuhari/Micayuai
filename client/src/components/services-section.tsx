@@ -6,35 +6,24 @@ export default function ServicesSection() {
   const services = [
     {
       icon: Building2,
-      title: "Enterprise Architecture",
-      description: "Design scalable, robust technology architectures that align with business objectives and support long-term growth.",
+      title: "Enterprise Architecture Training",
+      description: "Comprehensive training programs to build your team's expertise in designing scalable, robust technology architectures.",
       features: [
-        "System Integration Strategy",
-        "Cloud Architecture Design", 
-        "Technology Roadmapping",
-        "Legacy System Modernization"
-      ]
-    },
-    {
-      icon: BarChart3,
-      title: "Data & Analytics",
-      description: "Transform your data into actionable insights with comprehensive analytics solutions and data governance strategies.",
-      features: [
-        "Data Strategy & Governance",
-        "Business Intelligence Platforms",
-        "Advanced Analytics",
-        "Data Pipeline Optimization"
+        "Architecture Fundamentals",
+        "System Design Principles", 
+        "Technology Strategy",
+        "Best Practices & Patterns"
       ]
     },
     {
       icon: Brain,
-      title: "AI & Machine Learning",
-      description: "Implement cutting-edge AI solutions that automate processes, enhance decision-making, and drive innovation.",
+      title: "Data & AI Coaching",
+      description: "One-on-one coaching sessions to accelerate your organization's data and AI capabilities through personalized guidance.",
       features: [
-        "AI Strategy Development",
-        "Machine Learning Models",
-        "Natural Language Processing",
-        "Computer Vision Solutions"
+        "Data Strategy Development",
+        "AI Implementation Roadmaps",
+        "Leadership Coaching",
+        "Technical Mentorship"
       ]
     }
   ];
@@ -59,7 +48,7 @@ export default function ServicesSection() {
             viewport={{ once: true }}
             className="mt-2 text-3xl leading-8 font-bold tracking-tight text-slate-900 sm:text-4xl"
           >
-            Comprehensive Technology Consulting
+            Training & Coaching Excellence
           </motion.p>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
@@ -68,12 +57,12 @@ export default function ServicesSection() {
             viewport={{ once: true }}
             className="mt-4 max-w-2xl text-xl text-slate-600 lg:mx-auto"
           >
-            We provide end-to-end consulting services that transform how organizations leverage technology, data, and artificial intelligence.
+            Specialized training and coaching programs to build your team's expertise in enterprise architecture, data analytics, and artificial intelligence.
           </motion.p>
         </div>
 
         <div className="mt-16">
-          <div className="space-y-10 md:space-y-0 md:grid md:grid-cols-3 md:gap-x-8 md:gap-y-10">
+          <div className="space-y-10 md:space-y-0 md:grid md:grid-cols-2 md:gap-x-8 md:gap-y-10 max-w-4xl mx-auto">
             {services.map((service, index) => (
               <motion.div
                 key={service.title}

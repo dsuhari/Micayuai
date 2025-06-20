@@ -21,8 +21,8 @@ export default function HeroSection() {
                 transition={{ duration: 0.8 }}
                 className="text-4xl tracking-tight font-bold text-slate-900 sm:text-5xl md:text-6xl"
               >
-                <span className="block xl:inline">Transform Your</span>
-                <span className="block text-primary xl:inline"> Enterprise with AI</span>
+                <span className="block xl:inline">Build Expertise in</span>
+                <span className="block text-primary xl:inline"> Enterprise Architecture & AI</span>
               </motion.h1>
               <motion.p 
                 initial={{ opacity: 0, y: 20 }}
@@ -30,7 +30,7 @@ export default function HeroSection() {
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="mt-3 text-base text-slate-600 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0"
               >
-                Expert consulting in Enterprise Architecture, Data Analytics, and Artificial Intelligence. We help organizations design, implement, and optimize technology solutions that drive real business value.
+                Professional training and coaching in Enterprise Architecture, Data Analytics, and Artificial Intelligence. We help organizations build internal expertise and capabilities that drive sustainable technology transformation.
               </motion.p>
               <motion.div 
                 initial={{ opacity: 0, y: 20 }}
@@ -43,7 +43,7 @@ export default function HeroSection() {
                     onClick={() => scrollToSection('contact')}
                     className="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-primary hover:bg-secondary md:py-4 md:text-lg md:px-10 transition-colors"
                   >
-                    Start Your Project
+                    Start Your Training
                   </Button>
                 </div>
                 <div className="mt-3 sm:mt-0 sm:ml-3">

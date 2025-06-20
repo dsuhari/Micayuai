@@ -41,8 +41,12 @@ export class MemStorage implements IStorage {
   async createContactSubmission(insertSubmission: InsertContactSubmission): Promise<ContactSubmission> {
     const id = this.currentContactId++;
     const submission: ContactSubmission = {
-      ...insertSubmission,
       id,
+      name: insertSubmission.name,
+      email: insertSubmission.email,
+      company: insertSubmission.company || null,
+      service: insertSubmission.service || null,
+      message: insertSubmission.message,
       submittedAt: new Date(),
     };
     this.contactSubmissions.set(id, submission);

@@ -33,7 +33,7 @@ export default function AboutSection() {
               Why Choose DatarcAde.ai?
             </h2>
             <p className="mt-3 max-w-3xl text-lg text-slate-600">
-              We combine deep technical expertise with business acumen to deliver solutions that create measurable impact. Our team of seasoned consultants has helped organizations across industries transform their technology landscape.
+              We combine deep technical expertise with proven training methodologies to build lasting capabilities within your organization. Our focused approach on training and coaching ensures your team gains practical skills that drive real business transformation.
             </p>
 
             <div className="mt-8 space-y-4">

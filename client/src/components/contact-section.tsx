@@ -65,11 +65,11 @@ export default function ContactSection() {
             viewport={{ once: true }}
           >
             <h2 className="text-3xl font-bold text-slate-900 sm:text-4xl">
-              Ready to Transform Your Business?
+              Ready to Build Your Team's Expertise?
             </h2>
             <div className="mt-3">
               <p className="text-lg text-slate-600">
-                Let's discuss how our expertise in enterprise architecture, data, and AI can drive your organization forward.
+                Let's discuss how our training and coaching programs can accelerate your organization's capabilities in enterprise architecture, data, and AI.
               </p>
             </div>
             <div className="mt-9 space-y-6">
@@ -86,7 +86,7 @@ export default function ContactSection() {
                   <Mail className="h-6 w-6 text-slate-400" />
                 </div>
                 <div className="ml-3 text-base text-slate-600">
-                  <p>contact@datarcade.ai</p>
+                  <p>dennis.suhari@datarcade.ai</p>
                 </div>
               </div>
               <div className="flex">
@@ -109,7 +109,7 @@ export default function ContactSection() {
           >
             <Card>
               <CardContent className="p-6">
-                <h3 className="text-lg font-medium text-slate-900 mb-6">Request a Consultation</h3>
+                <h3 className="text-lg font-medium text-slate-900 mb-6">Request Training Information</h3>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                   <div>
                     <Label htmlFor="name">Full Name</Label>
@@ -159,20 +159,19 @@ export default function ContactSection() {
                         <SelectValue placeholder="Select a service" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="enterprise-architecture">Enterprise Architecture</SelectItem>
-                        <SelectItem value="data-analytics">Data & Analytics</SelectItem>
-                        <SelectItem value="ai-ml">AI & Machine Learning</SelectItem>
-                        <SelectItem value="multiple">Multiple Services</SelectItem>
+                        <SelectItem value="enterprise-architecture-training">Enterprise Architecture Training</SelectItem>
+                        <SelectItem value="data-ai-coaching">Data & AI Coaching</SelectItem>
+                        <SelectItem value="both-services">Both Training & Coaching</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
                   
                   <div>
-                    <Label htmlFor="message">Project Description</Label>
+                    <Label htmlFor="message">Training Objectives</Label>
                     <Textarea
                       id="message"
                       {...form.register("message")}
-                      placeholder="Tell us about your project and objectives..."
+                      placeholder="Tell us about your team's training needs and objectives..."
                       rows={4}
                       className="mt-1"
                     />
@@ -188,7 +187,7 @@ export default function ContactSection() {
                     disabled={contactMutation.isPending}
                     className="w-full bg-primary hover:bg-secondary"
                   >
-                    {contactMutation.isPending ? "Sending..." : "Send Consultation Request"}
+                    {contactMutation.isPending ? "Sending..." : "Request Training Information"}
                   </Button>
                 </form>
               </CardContent>

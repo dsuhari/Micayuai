@@ -14,25 +14,25 @@ export default function PortfolioSection() {
 
   const caseStudies = [
     {
-      category: "Data Analytics",
-      title: "Global Retailer Data Platform",
-      description: "Implemented a comprehensive data platform that unified customer data across 15 countries, resulting in 35% improvement in customer insights.",
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
-      tags: ["Big Data", "Cloud", "Analytics"]
+      category: "Enterprise Architecture Training",
+      title: "Fortune 500 Architecture Bootcamp",
+      description: "Delivered comprehensive 12-week training program for 50+ architects, establishing enterprise-wide design standards and best practices.",
+      image: "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
+      tags: ["Training Program", "Enterprise Standards", "Best Practices"]
     },
     {
-      category: "AI Implementation",
-      title: "Manufacturing AI Optimization",
-      description: "Deployed machine learning models for predictive maintenance, reducing downtime by 60% and saving $2.3M annually.",
-      image: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
-      tags: ["Machine Learning", "IoT", "Predictive Analytics"]
+      category: "Data & AI Coaching",
+      title: "Technology Leadership Coaching",
+      description: "One-on-one coaching for C-level executives on AI strategy and data governance, resulting in successful $5M AI initiative launch.",
+      image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
+      tags: ["Executive Coaching", "AI Strategy", "Leadership Development"]
     },
     {
-      category: "Enterprise Architecture",
-      title: "Financial Services Modernization",
-      description: "Architected a cloud-native platform that modernized legacy systems, improving transaction processing speed by 300%.",
-      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
-      tags: ["Cloud Migration", "Microservices", "API Gateway"]
+      category: "Hybrid Training Program",
+      title: "Healthcare Digital Transformation",
+      description: "Combined training and coaching program for healthcare IT teams, accelerating cloud migration and AI adoption by 6 months.",
+      image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
+      tags: ["Healthcare IT", "Digital Transformation", "Team Development"]
     }
   ];
 
@@ -56,7 +56,7 @@ export default function PortfolioSection() {
             viewport={{ once: true }}
             className="mt-4 max-w-2xl text-lg text-slate-600 mx-auto"
           >
-            Explore how we've helped organizations transform their technology landscape and achieve breakthrough results.
+            See how our training and coaching programs have empowered teams and leaders to drive successful technology initiatives.
           </motion.p>
         </div>
 

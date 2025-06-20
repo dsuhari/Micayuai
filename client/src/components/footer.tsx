@@ -21,7 +21,7 @@ export default function Footer() {
           >
             <div className="text-2xl font-bold text-white">DatarcAde.ai</div>
             <p className="text-slate-400 text-base max-w-xs">
-              Expert consulting in Enterprise Architecture, Data Analytics, and Artificial Intelligence.
+              Professional training and coaching in Enterprise Architecture, Data Analytics, and Artificial Intelligence.
             </p>
             <div className="flex space-x-6">
               <a href="#" className="text-slate-400 hover:text-slate-300 transition-colors">
@@ -55,7 +55,7 @@ export default function Footer() {
                       onClick={() => scrollToSection('services')}
                       className="text-base text-slate-400 hover:text-slate-300 transition-colors"
                     >
-                      Enterprise Architecture
+                      Enterprise Architecture Training
                     </button>
                   </li>
                   <li>
@@ -63,15 +63,7 @@ export default function Footer() {
                       onClick={() => scrollToSection('services')}
                       className="text-base text-slate-400 hover:text-slate-300 transition-colors"
                     >
-                      Data & Analytics
-                    </button>
-                  </li>
-                  <li>
-                    <button 
-                      onClick={() => scrollToSection('services')}
-                      className="text-base text-slate-400 hover:text-slate-300 transition-colors"
-                    >
-                      AI & Machine Learning
+                      Data & AI Coaching
                     </button>
                   </li>
                 </ul>
@@ -93,6 +85,14 @@ export default function Footer() {
                       className="text-base text-slate-400 hover:text-slate-300 transition-colors"
                     >
                       Portfolio
+                    </button>
+                  </li>
+                  <li>
+                    <button 
+                      onClick={() => scrollToSection('book')}
+                      className="text-base text-slate-400 hover:text-slate-300 transition-colors"
+                    >
+                      Book
                     </button>
                   </li>
                   <li>
