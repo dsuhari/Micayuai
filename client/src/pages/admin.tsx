@@ -22,8 +22,14 @@ export default function Admin() {
 
   useEffect(() => {
     const storedUser = localStorage.getItem("adminUser");
-    if (storedUser) {
-      setAdminUser(JSON.parse(storedUser));
+    if (storedUser && storedUser !== "undefined") {
+      try {
+        setAdminUser(JSON.parse(storedUser));
+      } catch (error) {
+        console.error("Error parsing admin user data:", error);
+        localStorage.removeItem("adminUser");
+        setLocation("/login");
+      }
     } else {
       setLocation("/login");
     }

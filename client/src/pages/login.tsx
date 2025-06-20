@@ -36,7 +36,7 @@ export default function Login() {
         description: "Welcome to the admin area.",
       });
       // Store login state in localStorage for demo purposes
-      localStorage.setItem("adminUser", JSON.stringify(data.user));
+      localStorage.setItem("adminUser", JSON.stringify(data));
       setLocation("/admin");
     },
     onError: (error: any) => {
