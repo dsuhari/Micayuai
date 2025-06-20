@@ -27,6 +27,13 @@ export default function PortfolioSection() {
       image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
       tags: ["Executive Coaching", "AI Strategy", "Leadership Development"]
     },
+    {
+      category: "University Lecture",
+      title: "Enterprise Architecture Management at LeibnizFH",
+      description: "Teaching 'Introduction to Enterprise Architecture Management' as part of the Bachelor's program in Business Informatics since 2018, developing practical curriculum and mentoring future IT professionals.",
+      image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
+      tags: ["University Teaching", "Curriculum Development", "Business Informatics"]
+    },
 
   ];
 
@@ -54,7 +61,7 @@ export default function PortfolioSection() {
           </motion.p>
         </div>
 
-        <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-2 max-w-4xl mx-auto">
+        <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {caseStudies.map((study, index) => (
             <motion.div
               key={study.title}
