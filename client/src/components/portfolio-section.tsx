@@ -13,13 +13,7 @@ export default function PortfolioSection() {
   };
 
   const caseStudies = [
-    {
-      category: "Enterprise Architecture Training",
-      title: "Fortune 500 Architecture Bootcamp",
-      description: "Delivered comprehensive 12-week training program for 50+ architects, establishing enterprise-wide design standards and best practices.",
-      image: "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
-      tags: ["Training Program", "Enterprise Standards", "Best Practices"]
-    },
+
     {
       category: "Data & AI Coaching",
       title: "Technology Leadership Coaching",
@@ -61,7 +55,7 @@ export default function PortfolioSection() {
           </motion.p>
         </div>
 
-        <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-2 max-w-4xl mx-auto">
           {caseStudies.map((study, index) => (
             <motion.div
               key={study.title}
