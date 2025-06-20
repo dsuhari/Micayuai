@@ -30,7 +30,7 @@ export default function HeroSection() {
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="mt-3 text-base text-slate-600 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0"
               >
-                Professional training and coaching in Enterprise Architecture, Data Analytics, and Artificial Intelligence. We help organizations build internal expertise and capabilities that drive sustainable technology transformation.
+                Learn from a seasoned IT architect with 17 years of enterprise experience and 6+ years of university teaching. Dennis Suhari combines real-world expertise from major financial institutions with proven educational methodologies to accelerate your team's capabilities in enterprise architecture and data analytics.
               </motion.p>
               <motion.div 
                 initial={{ opacity: 0, y: 20 }}

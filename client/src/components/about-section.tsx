@@ -3,19 +3,19 @@ import { motion } from "framer-motion";
 export default function AboutSection() {
   const stats = [
     {
-      value: "15+",
+      value: "17+",
       label: "Years of Experience",
-      description: "Proven track record in enterprise technology consulting"
+      description: "Enterprise architecture and data analytics expertise"
     },
     {
-      value: "200+",
-      label: "Projects Delivered", 
-      description: "Successful implementations across diverse industries"
+      value: "6+",
+      label: "Years Teaching", 
+      description: "University-level enterprise architecture instruction"
     },
     {
-      value: "98%",
-      label: "Client Satisfaction",
-      description: "Consistently exceeding client expectations"
+      value: "2024",
+      label: "Published Book",
+      description: "Springer Vieweg enterprise architecture guide"
     }
   ];
 
@@ -30,11 +30,23 @@ export default function AboutSection() {
             viewport={{ once: true }}
           >
             <h2 className="text-3xl font-bold text-slate-900 sm:text-4xl">
-              Why Choose DatarcAde.ai?
+              About Dennis Suhari
             </h2>
             <p className="mt-3 max-w-3xl text-lg text-slate-600">
-              We combine deep technical expertise with proven training methodologies to build lasting capabilities within your organization. Our focused approach on training and coaching ensures your team gains practical skills that drive real business transformation.
+              With 17 years of expertise in enterprise architecture, data integration, and advanced analytics platforms, Dennis brings proven experience from leading enterprise transformations at major financial institutions. As a published author and university lecturer, he combines deep technical knowledge with exceptional teaching abilities to deliver practical, results-driven training and coaching programs.
             </p>
+            
+            <div className="mt-6 space-y-3 text-base text-slate-600">
+              <p>
+                <strong>Current Role:</strong> IT Architect Data Science & Analytics at Nord/LB Hannover, where he manages cloud-based analytics platforms using Cloudera CDP, Azure technologies, and AI integration.
+              </p>
+              <p>
+                <strong>Teaching Experience:</strong> Part-time lecturer at Leibniz Fachschule Hannover, teaching "Introduction to Enterprise Architecture Management" in the Business Informatics program since 2018.
+              </p>
+              <p>
+                <strong>Published Author:</strong> "Enterprise Architektur entschlüsselt" (Springer Vieweg, 2024) - a comprehensive practical guide to enterprise architecture fundamentals and applications.
+              </p>
+            </div>
 
             <div className="mt-8 space-y-4">
               {stats.map((stat, index) => (
