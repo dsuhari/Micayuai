@@ -16,8 +16,8 @@ import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useState } from "react";
 
-// Add User Dialog Component
-function AddUserDialog() {
+// User Dialog Component (for both Add and Edit)
+function UserDialog({ user, onSuccess }: { user?: RegisteredUser; onSuccess: () => void }) {
   const { toast } = useToast();
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
@@ -33,45 +33,76 @@ function AddUserDialog() {
     },
   });
 
-  const createMutation = useMutation({
+  // Reset form when dialog opens with user data
+  const handleOpenChange = (isOpen: boolean) => {
+    setOpen(isOpen);
+    if (isOpen && user) {
+      form.reset({
+        email: user.email,
+        firstName: user.firstName || "",
+        lastName: user.lastName || "",
+        company: user.company || "",
+        source: user.source || "",
+      });
+    } else if (isOpen && !user) {
+      form.reset({
+        email: "",
+        firstName: "",
+        lastName: "",
+        company: "",
+        source: "",
+      });
+    }
+  };
+
+  const saveMutation = useMutation({
     mutationFn: async (data: InsertRegisteredUser) => {
-      return await apiRequest("/api/registered-users", "POST", data);
+      const url = user ? `/api/registered-users/${user.id}` : "/api/registered-users";
+      const method = user ? "PUT" : "POST";
+      return await apiRequest(url, method, data);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/registered-users"] });
       toast({
-        title: "Benutzer hinzugefügt",
-        description: "Der neue Benutzer wurde erfolgreich registriert.",
+        title: user ? "Benutzer aktualisiert" : "Benutzer hinzugefügt",
+        description: user ? "Der Benutzer wurde erfolgreich aktualisiert." : "Der neue Benutzer wurde erfolgreich registriert.",
       });
-      form.reset();
-      setOpen(false);
+      handleOpenChange(false);
+      onSuccess();
     },
     onError: () => {
       toast({
         title: "Fehler",
-        description: "Der Benutzer konnte nicht hinzugefügt werden.",
+        description: user ? "Der Benutzer konnte nicht aktualisiert werden." : "Der Benutzer konnte nicht hinzugefügt werden.",
         variant: "destructive",
       });
     },
   });
 
   const onSubmit = (data: InsertRegisteredUser) => {
-    createMutation.mutate(data);
+    saveMutation.mutate(data);
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
-        <Button className="mb-6">
-          <UserPlus className="w-4 h-4 mr-2" />
-          Benutzer hinzufügen
-        </Button>
+        {user ? (
+          <Button variant="outline" size="sm" className="text-blue-600 hover:bg-blue-50">
+            <Edit className="w-4 h-4 mr-1" />
+            Bearbeiten
+          </Button>
+        ) : (
+          <Button className="mb-6">
+            <UserPlus className="w-4 h-4 mr-2" />
+            Benutzer hinzufügen
+          </Button>
+        )}
       </DialogTrigger>
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <UserPlus className="w-5 h-5" />
-            Neuen Benutzer registrieren
+            {user ? <Edit className="w-5 h-5" /> : <UserPlus className="w-5 h-5" />}
+            {user ? "Benutzer bearbeiten" : "Neuen Benutzer registrieren"}
           </DialogTitle>
         </DialogHeader>
         <Form {...form}>
@@ -162,14 +193,14 @@ function AddUserDialog() {
               <Button 
                 type="submit" 
                 className="flex-1" 
-                disabled={createMutation.isPending}
+                disabled={saveMutation.isPending}
               >
-                {createMutation.isPending ? "Wird hinzugefügt..." : "Benutzer hinzufügen"}
+                {saveMutation.isPending ? "Speichern..." : (user ? "Aktualisieren" : "Benutzer hinzufügen")}
               </Button>
               <Button 
                 type="button" 
                 variant="outline" 
-                onClick={() => setOpen(false)}
+                onClick={() => handleOpenChange(false)}
               >
                 Abbrechen
               </Button>
@@ -271,7 +302,7 @@ export default function UserManagement() {
             Alle registrierten Benutzer und Kursinteressenten verwalten
           </p>
         </div>
-        <AddUserDialog />
+        <UserDialog onSuccess={() => {}} />
       </div>
       
       {/* Search and Stats */}
@@ -370,10 +401,7 @@ export default function UserManagement() {
                         </div>
                         
                         <div className="flex gap-2 ml-4">
-                          <Button variant="outline" size="sm" className="text-blue-600 hover:bg-blue-50">
-                            <Edit className="w-4 h-4 mr-1" />
-                            Bearbeiten
-                          </Button>
+                          <UserDialog user={user} onSuccess={() => {}} />
                           
                           <Button 
                             variant="outline" 
