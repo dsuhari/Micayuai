@@ -102,14 +102,7 @@ function ModuleDialog({ module, onSuccess }: { module?: Module; onSuccess: () =>
 
   const form = useForm<ModuleFormData>({
     resolver: zodResolver(moduleSchema),
-    defaultValues: module ? {
-      moduleNumber: module.moduleNumber,
-      title: module.title,
-      description: module.description,
-      difficultyLevel: module.difficultyLevel,
-      orderIndex: module.orderIndex,
-      isActive: module.isActive,
-    } : {
+    defaultValues: {
       moduleNumber: "",
       title: "",
       description: "",
@@ -118,6 +111,30 @@ function ModuleDialog({ module, onSuccess }: { module?: Module; onSuccess: () =>
       isActive: true,
     },
   });
+
+  // Reset form when dialog opens with module data
+  const handleOpenChange = (isOpen: boolean) => {
+    setOpen(isOpen);
+    if (isOpen && module) {
+      form.reset({
+        moduleNumber: module.moduleNumber,
+        title: module.title,
+        description: module.description,
+        difficultyLevel: module.difficultyLevel,
+        orderIndex: module.orderIndex,
+        isActive: module.isActive,
+      });
+    } else if (isOpen && !module) {
+      form.reset({
+        moduleNumber: "",
+        title: "",
+        description: "",
+        difficultyLevel: 1,
+        orderIndex: 0,
+        isActive: true,
+      });
+    }
+  };
 
   const saveMutation = useMutation({
     mutationFn: async (data: ModuleFormData) => {
@@ -131,8 +148,7 @@ function ModuleDialog({ module, onSuccess }: { module?: Module; onSuccess: () =>
         title: module ? "Modul aktualisiert" : "Modul erstellt",
         description: module ? "Das Modul wurde erfolgreich aktualisiert." : "Das neue Modul wurde erstellt.",
       });
-      form.reset();
-      setOpen(false);
+      handleOpenChange(false);
       onSuccess();
     },
     onError: () => {
@@ -149,7 +165,7 @@ function ModuleDialog({ module, onSuccess }: { module?: Module; onSuccess: () =>
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
         {module ? (
           <Button variant="ghost" size="sm">
@@ -267,7 +283,7 @@ function ModuleDialog({ module, onSuccess }: { module?: Module; onSuccess: () =>
               <Button type="submit" disabled={saveMutation.isPending}>
                 {saveMutation.isPending ? "Speichern..." : "Speichern"}
               </Button>
-              <Button type="button" variant="outline" onClick={() => setOpen(false)}>
+              <Button type="button" variant="outline" onClick={() => handleOpenChange(false)}>
                 Abbrechen
               </Button>
             </div>
