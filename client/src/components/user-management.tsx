@@ -37,13 +37,16 @@ function UserDialog({ user, onSuccess }: { user?: RegisteredUser; onSuccess: () 
   const handleOpenChange = (isOpen: boolean) => {
     setOpen(isOpen);
     if (isOpen && user) {
-      form.reset({
-        email: user.email,
-        firstName: user.firstName || "",
-        lastName: user.lastName || "",
-        company: user.company || "",
-        source: user.source || "",
-      });
+      // Add small delay to ensure proper form reset
+      setTimeout(() => {
+        form.reset({
+          email: user.email,
+          firstName: user.firstName || "",
+          lastName: user.lastName || "",
+          company: user.company || "",
+          source: user.source || "",
+        });
+      }, 100);
     } else if (isOpen && !user) {
       form.reset({
         email: "",
@@ -114,7 +117,14 @@ function UserDialog({ user, onSuccess }: { user?: RegisteredUser; onSuccess: () 
                 <FormItem>
                   <FormLabel>E-Mail Adresse *</FormLabel>
                   <FormControl>
-                    <Input placeholder="benutzer@example.com" {...field} />
+                    <Input 
+                      placeholder="benutzer@example.com" 
+                      value={field.value || ""}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      name={field.name}
+                      ref={field.ref}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -129,7 +139,14 @@ function UserDialog({ user, onSuccess }: { user?: RegisteredUser; onSuccess: () 
                   <FormItem>
                     <FormLabel>Vorname</FormLabel>
                     <FormControl>
-                      <Input placeholder="Max" value={field.value || ""} onChange={field.onChange} />
+                      <Input 
+                        placeholder="Max" 
+                        value={field.value || ""} 
+                        onChange={field.onChange}
+                        onBlur={field.onBlur}
+                        name={field.name}
+                        ref={field.ref}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -143,7 +160,14 @@ function UserDialog({ user, onSuccess }: { user?: RegisteredUser; onSuccess: () 
                   <FormItem>
                     <FormLabel>Nachname</FormLabel>
                     <FormControl>
-                      <Input placeholder="Mustermann" value={field.value || ""} onChange={field.onChange} />
+                      <Input 
+                        placeholder="Mustermann" 
+                        value={field.value || ""} 
+                        onChange={field.onChange}
+                        onBlur={field.onBlur}
+                        name={field.name}
+                        ref={field.ref}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
