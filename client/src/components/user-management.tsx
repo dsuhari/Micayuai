@@ -7,7 +7,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient } from "@/lib/queryClient";
-import { Users, UserPlus, Edit, UserX, Building, Mail, Calendar, Search, Video as VideoIcon } from "lucide-react";
+import { Users, UserPlus, Edit, UserX, Building, Mail, Calendar, Search, Video as VideoIcon, User } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { insertRegisteredUserSchema, type RegisteredUser, type InsertRegisteredUser, type Customer, type Purchase, type Video } from "@shared/schema";
@@ -241,6 +241,7 @@ export default function UserManagement() {
   const { toast } = useToast();
   const { t } = useLanguage();
   const [searchTerm, setSearchTerm] = useState("");
+  const [selectedUser, setSelectedUser] = useState<RegisteredUser | null>(null);
   
   const { data: users = [], isLoading } = useQuery<RegisteredUser[]>({
     queryKey: ["/api/registered-users"],
@@ -407,7 +408,11 @@ export default function UserManagement() {
               
               <div className="grid gap-4">
                 {sourceUsers.map((user) => (
-                  <Card key={user.id} className="hover:shadow-md transition-shadow">
+                  <Card 
+                    key={user.id} 
+                    className="hover:shadow-md transition-shadow cursor-pointer border-2 hover:border-blue-200"
+                    onClick={() => setSelectedUser(user)}
+                  >
                     <CardContent className="p-6">
                       <div className="flex justify-between items-start">
                         <div className="flex-1 min-w-0">
@@ -508,6 +513,145 @@ export default function UserManagement() {
             </div>
           ))}
         </div>
+      )}
+
+      {/* User Detail Dialog */}
+      {selectedUser && (
+        <Dialog open={!!selectedUser} onOpenChange={() => setSelectedUser(null)}>
+          <DialogContent className="max-w-2xl">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-2">
+                <User className="w-5 h-5" />
+                Benutzer Details: {selectedUser.firstName && selectedUser.lastName 
+                  ? `${selectedUser.firstName} ${selectedUser.lastName}`
+                  : selectedUser.email
+                }
+              </DialogTitle>
+            </DialogHeader>
+            
+            <div className="space-y-6">
+              {/* Basic Info */}
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <h4 className="font-medium text-gray-900 mb-2">Kontaktinformationen</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <Mail className="w-4 h-4 text-gray-400" />
+                      <span>{selectedUser.email}</span>
+                    </div>
+                    {selectedUser.firstName && (
+                      <div>
+                        <strong>Name:</strong> {selectedUser.firstName} {selectedUser.lastName || ""}
+                      </div>
+                    )}
+                    {selectedUser.company && (
+                      <div className="flex items-center gap-2">
+                        <Building className="w-4 h-4 text-gray-400" />
+                        <span>{selectedUser.company}</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+                
+                <div>
+                  <h4 className="font-medium text-gray-900 mb-2">Registration</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <Calendar className="w-4 h-4 text-gray-400" />
+                      <span>
+                        {new Date(selectedUser.registeredAt).toLocaleDateString('de-DE', {
+                          year: 'numeric',
+                          month: 'long',
+                          day: 'numeric',
+                          hour: '2-digit',
+                          minute: '2-digit'
+                        })}
+                      </span>
+                    </div>
+                    <div>
+                      <Badge className={getSourceColor(selectedUser.source || "")}>
+                        {getSourceLabel(selectedUser.source || "")}
+                      </Badge>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Purchase History */}
+              {(() => {
+                const userPurchases = getUserPurchases(selectedUser.email);
+                if (userPurchases.length > 0) {
+                  return (
+                    <div>
+                      <h4 className="font-medium text-gray-900 mb-3">Gekaufte Module</h4>
+                      <div className="space-y-3">
+                        {userPurchases.map((purchase, index) => (
+                          <div key={index} className="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                            <div className="flex items-center gap-3">
+                              <VideoIcon className="w-4 h-4 text-blue-600" />
+                              <div>
+                                <div className="font-medium">
+                                  {purchase.video?.title || `Video ID: ${purchase.videoId}`}
+                                </div>
+                                {purchase.moduleNumber && (
+                                  <Badge variant="outline" className="text-xs mt-1">
+                                    Modul {purchase.moduleNumber}
+                                  </Badge>
+                                )}
+                              </div>
+                            </div>
+                            <div className="text-right text-sm">
+                              <div className="font-medium text-green-600">
+                                €{parseFloat(purchase.purchasePrice || "0").toFixed(2)}
+                              </div>
+                              <div className="text-gray-500">
+                                {new Date(purchase.purchasedAt).toLocaleDateString('de-DE')}
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                        <div className="border-t pt-3">
+                          <div className="flex justify-between items-center font-medium">
+                            <span>Gesamtsumme:</span>
+                            <span className="text-green-600">
+                              €{userPurchases.reduce((sum, p) => sum + parseFloat(p.purchasePrice || "0"), 0).toFixed(2)}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                }
+                return (
+                  <div className="text-center py-6 text-gray-500">
+                    <VideoIcon className="w-12 h-12 mx-auto mb-2 text-gray-300" />
+                    <p>Keine Käufe vorhanden</p>
+                  </div>
+                );
+              })()}
+
+              {/* Actions */}
+              <div className="flex gap-3 pt-4 border-t">
+                <UserDialog user={selectedUser} onSuccess={() => setSelectedUser(null)} />
+                <Button 
+                  variant="outline" 
+                  className="text-red-600 hover:bg-red-50"
+                  onClick={() => {
+                    handleDeactivate(selectedUser.id, selectedUser.email);
+                    setSelectedUser(null);
+                  }}
+                  disabled={deactivateMutation.isPending}
+                >
+                  <UserX className="w-4 h-4 mr-2" />
+                  Deaktivieren
+                </Button>
+                <Button variant="outline" onClick={() => setSelectedUser(null)}>
+                  Schließen
+                </Button>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
       )}
     </div>
   );
