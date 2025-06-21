@@ -7,10 +7,10 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { queryClient } from "@/lib/queryClient";
-import { Users, UserPlus, Edit, UserX, Building, Mail, Calendar, Search } from "lucide-react";
+import { Users, UserPlus, Edit, UserX, Building, Mail, Calendar, Search, Video as VideoIcon } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { insertRegisteredUserSchema, type RegisteredUser, type InsertRegisteredUser } from "@shared/schema";
+import { insertRegisteredUserSchema, type RegisteredUser, type InsertRegisteredUser, type Customer, type Purchase, type Video } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -246,6 +246,18 @@ export default function UserManagement() {
     queryKey: ["/api/registered-users"],
   });
 
+  const { data: customers = [] } = useQuery<Customer[]>({
+    queryKey: ["/api/customers"],
+  });
+
+  const { data: purchases = [] } = useQuery<Purchase[]>({
+    queryKey: ["/api/purchases"],
+  });
+
+  const { data: videos = [] } = useQuery<Video[]>({
+    queryKey: ["/api/videos"],
+  });
+
   const deactivateMutation = useMutation({
     mutationFn: async (id: number) => {
       return await apiRequest(`/api/registered-users/${id}`, "DELETE");
@@ -308,6 +320,23 @@ export default function UserManagement() {
     }
   };
 
+  // Get purchased modules for a user
+  const getUserPurchases = (userEmail: string) => {
+    const customer = customers.find(c => c.email === userEmail);
+    if (!customer) return [];
+    
+    const userPurchases = purchases.filter(p => p.customerId === customer.id);
+    return userPurchases.map(purchase => {
+      const video = videos.find(v => v.id === purchase.videoId);
+      return {
+        ...purchase,
+        video,
+        moduleNumber: video?.moduleNumber,
+        videoTitle: video?.title,
+      };
+    });
+  };
+
   if (isLoading) {
     return (
       <div className="flex justify-center items-center py-12">
@@ -344,6 +373,7 @@ export default function UserManagement() {
         <div className="flex gap-4 text-sm text-gray-500">
           <span><strong>Gesamt:</strong> {users.length} Benutzer</span>
           <span><strong>Gefiltert:</strong> {filteredUsers.length}</span>
+          <span><strong>Mit Käufen:</strong> {filteredUsers.filter(user => getUserPurchases(user.email).length > 0).length}</span>
         </div>
       </div>
 
@@ -421,6 +451,38 @@ export default function UserManagement() {
                                 })}
                               </span>
                             </div>
+
+                            {/* Purchased Modules */}
+                            {(() => {
+                              const userPurchases = getUserPurchases(user.email);
+                              if (userPurchases.length > 0) {
+                                const uniqueModules = Array.from(
+                                  new Set(userPurchases.map(p => p.moduleNumber).filter(Boolean))
+                                ).sort();
+                                
+                                return (
+                                  <div className="flex items-start gap-2 mt-2">
+                                    <VideoIcon className="w-4 h-4 mt-0.5 text-green-600" />
+                                    <div>
+                                      <span className="text-sm font-medium text-green-800">
+                                        Gekaufte Module: 
+                                      </span>
+                                      <div className="flex flex-wrap gap-1 mt-1">
+                                        {uniqueModules.map(moduleNumber => (
+                                          <Badge key={moduleNumber} variant="outline" className="text-xs bg-green-50 text-green-700 border-green-200">
+                                            Modul {moduleNumber}
+                                          </Badge>
+                                        ))}
+                                      </div>
+                                      <div className="text-xs text-green-600 mt-1">
+                                        Gesamt: €{userPurchases.reduce((sum, p) => sum + parseFloat(p.purchasePrice || "0"), 0).toFixed(2)}
+                                      </div>
+                                    </div>
+                                  </div>
+                                );
+                              }
+                              return null;
+                            })()}
                           </div>
                         </div>
                         
