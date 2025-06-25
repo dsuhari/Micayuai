@@ -44,7 +44,7 @@ export default function ChatWidget() {
 
     // Price-related questions
     if (message.includes("price") || message.includes("cost") || message.includes("preis") || message.includes("kosten")) {
-      return "The 'Einführung in Enterprise Architektur' course is priced at 89 EUR. For personalized Data & AI Coaching services, please contact Dennis directly at dennis.suhari@micayu.ai or +49 157 82207391 for a custom quote.";
+      return "The 'Einführung in Enterprise Architektur' course is priced at 89 EUR. For flexible Data & AI Coaching sessions, please contact Dennis directly at dennis.suhari@micayu.ai or +49 157 82207391 for pricing that fits your needs and schedule.";
     }
 
     // About Dennis questions
@@ -54,7 +54,7 @@ export default function ChatWidget() {
 
     // Services questions
     if (message.includes("services") || message.includes("dienst") || message.includes("coaching")) {
-      return "micayu.ai offers Data & AI Coaching - personalized guidance for implementing data analytics and AI solutions. We also provide the 'Einführung in Enterprise Architektur' online course for 89 EUR. Both services are tailored to your specific needs and based on Dennis's extensive experience in the field.";
+      return "micayu.ai offers Data & AI Coaching - flexible guidance sessions for data analytics and AI initiatives that fit around your schedule. We also provide the 'Einführung in Enterprise Architektur' online course for 89 EUR. Both services are designed to provide practical support based on Dennis's extensive experience in the field.";
     }
 
     // Enterprise Architecture questions

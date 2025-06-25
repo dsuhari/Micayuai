@@ -18,12 +18,12 @@ export default function ServicesSection() {
     {
       icon: Brain,
       title: "Data & AI Coaching",
-      description: "One-on-one coaching sessions to accelerate your organization's data and AI capabilities through personalized guidance.",
+      description: "Flexible coaching sessions to guide your data and AI initiatives with practical advice and strategic direction.",
       features: [
-        "Data Strategy Development",
-        "AI Implementation Roadmaps",
-        "Leadership Coaching",
-        "Technical Mentorship"
+        "Strategic Guidance Sessions",
+        "Implementation Support",
+        "Best Practice Consulting",
+        "Technology Assessment"
       ]
     }
   ];

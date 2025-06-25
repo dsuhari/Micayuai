@@ -196,7 +196,7 @@ const translations = {
     'services.training.title': 'Training & Workshops',
     'services.training.desc': 'Hands-on training programs for your teams',
     'services.coaching.title': 'Data & AI Coaching',
-    'services.coaching.desc': 'Personalized guidance for data and AI projects',
+    'services.coaching.desc': 'Flexible guidance sessions for data and AI initiatives',
     
     // Course Section
     'course.title': 'Online Course',

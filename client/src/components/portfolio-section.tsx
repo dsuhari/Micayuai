@@ -16,10 +16,10 @@ export default function PortfolioSection() {
 
     {
       category: "Data & AI Coaching",
-      title: "Technology Leadership Coaching",
-      description: "One-on-one coaching for C-level executives on AI strategy and data governance, resulting in successful $5M AI initiative launch.",
+      title: "Strategic AI Guidance",
+      description: "Flexible consulting sessions for executives on AI strategy and data governance, providing practical guidance for successful technology initiatives.",
       image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
-      tags: ["Executive Coaching", "AI Strategy", "Leadership Development"]
+      tags: ["Strategic Consulting", "AI Planning", "Technology Guidance"]
     },
     {
       category: "University Lecture",
