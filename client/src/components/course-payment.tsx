@@ -38,15 +38,15 @@ export default function CoursePayment() {
       setRegistrationData(form.getValues());
       setStep("payment");
       toast({
-        title: "Registrierung erfolgreich!",
-        description: "Bitte vervollständigen Sie die Zahlung über PayPal.",
+        title: "Registration successful!",
+        description: "Please complete the payment via PayPal.",
       });
     },
     onError: (error: any) => {
       console.error("Registration error:", error);
       toast({
-        title: "Registrierungsfehler",
-        description: error.message || "Registrierung konnte nicht versendet werden. Bitte versuchen Sie es erneut.",
+        title: "Registration error",
+        description: error.message || "Registration could not be sent. Please try again.",
         variant: "destructive",
       });
     },
@@ -56,12 +56,12 @@ export default function CoursePayment() {
     const courseRegistrationData = {
       ...data,
       service: "course-enrollment",
-      message: `Kursanmeldung: Einführung in Enterprise Architektur
+      message: `Course Enrollment: Introduction to Enterprise Architecture
 
-Kurs: Einführung in Enterprise Architektur (89 EUR)
-Hintergrund: ${data.message || "Keine zusätzlichen Informationen angegeben"}
+Course: Introduction to Enterprise Architecture (89 EUR)
+Background: ${data.message || "No additional information provided"}
 
-Anmeldung über Website-Formular mit PayPal-Zahlung eingereicht.`
+Registration submitted via website form with PayPal payment.`
     };
     registrationMutation.mutate(courseRegistrationData);
   };
@@ -80,14 +80,14 @@ Anmeldung über Website-Formular mit PayPal-Zahlung eingereicht.`
       
       setStep("success");
       toast({
-        title: "Zahlung erfolgreich!",
-        description: "Ihre Kursanmeldung ist vollständig. Sie erhalten bald weitere Informationen per E-Mail.",
+        title: "Payment successful!",
+        description: "Your course enrollment is complete. You will receive further information via email soon.",
       });
     } catch (error) {
       console.error("Payment completion error:", error);
       toast({
-        title: "Fehler beim Abschluss",
-        description: "Die Zahlung wurde verarbeitet, aber es gab ein Problem beim Abschluss. Bitte kontaktieren Sie uns.",
+        title: "Completion error",
+        description: "Payment was processed, but there was an issue with completion. Please contact us.",
         variant: "destructive",
       });
     }
@@ -102,14 +102,14 @@ Anmeldung über Website-Formular mit PayPal-Zahlung eingereicht.`
               <div className="mx-auto w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
                 <CheckCircle className="w-8 h-8 text-green-600" />
               </div>
-              <CardTitle className="text-2xl text-green-800">Anmeldung erfolgreich!</CardTitle>
+              <CardTitle className="text-2xl text-green-800">Registration successful!</CardTitle>
               <CardDescription className="text-lg">
-                Vielen Dank für Ihre Anmeldung zum Enterprise Architecture Kurs
+                Thank you for enrolling in the Enterprise Architecture course
               </CardDescription>
             </CardHeader>
             <CardContent className="text-center space-y-4">
               <p className="text-gray-600">
-                Ihre Zahlung wurde erfolgreich verarbeitet. Sie erhalten in Kürze eine Bestätigungsmail mit weiteren Details zum Kursstart.
+                Your payment was successfully processed. You will receive a confirmation email with course details shortly.
               </p>
               <div className="pt-4">
                 <Button onClick={() => {
@@ -117,7 +117,7 @@ Anmeldung über Website-Formular mit PayPal-Zahlung eingereicht.`
                   form.reset();
                   setRegistrationData(null);
                 }} variant="outline">
-                  Neue Anmeldung
+                  New Registration
                 </Button>
               </div>
             </CardContent>
@@ -133,18 +133,18 @@ Anmeldung über Website-Formular mit PayPal-Zahlung eingereicht.`
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Card className="max-w-2xl mx-auto">
             <CardHeader className="text-center">
-              <CardTitle className="text-2xl">Zahlung vervollständigen</CardTitle>
+              <CardTitle className="text-2xl">Complete Payment</CardTitle>
               <CardDescription>
-                Einführung in Enterprise Architektur - 89 EUR
+                Introduction to Enterprise Architecture - 89 EUR
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="bg-gray-50 p-4 rounded-lg">
-                <h3 className="font-semibold mb-2">Anmeldedaten:</h3>
+                <h3 className="font-semibold mb-2">Registration Details:</h3>
                 <p><strong>Name:</strong> {registrationData?.name}</p>
-                <p><strong>E-Mail:</strong> {registrationData?.email}</p>
+                <p><strong>Email:</strong> {registrationData?.email}</p>
                 {registrationData?.company && (
-                  <p><strong>Unternehmen:</strong> {registrationData.company}</p>
+                  <p><strong>Company:</strong> {registrationData.company}</p>
                 )}
               </div>
               
@@ -152,7 +152,7 @@ Anmeldung über Website-Formular mit PayPal-Zahlung eingereicht.`
                 <div className="bg-white p-6 rounded-lg shadow-sm">
                   <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
                     <Euro className="w-5 h-5" />
-                    PayPal Zahlung (89,00 EUR)
+                    PayPal Payment (89,00 EUR)
                   </h3>
                   <div className="paypal-button-container">
                     <PayPalButton
@@ -162,29 +162,29 @@ Anmeldung über Website-Formular mit PayPal-Zahlung eingereicht.`
                       onSuccess={(orderID: string) => handlePaymentSuccess(orderID)}
                       onError={(error) => {
                         toast({
-                          title: "Zahlungsfehler",
-                          description: "Die Zahlung konnte nicht verarbeitet werden. Bitte versuchen Sie es erneut.",
+                          title: "Payment error",
+                          description: "Payment could not be processed. Please try again.",
                           variant: "destructive",
                         });
                       }}
                       onCancel={() => {
                         toast({
-                          title: "Zahlung abgebrochen",
-                          description: "Die Zahlung wurde abgebrochen.",
+                          title: "Payment cancelled",
+                          description: "Payment was cancelled.",
                           variant: "destructive",
                         });
                       }}
                     />
                   </div>
                   <p className="text-sm text-gray-600 mt-4">
-                    Sichere Zahlung über PayPal
+                    Secure payment via PayPal
                   </p>
                 </div>
                 
                 <div className="bg-amber-50 p-6 rounded-lg border border-amber-200">
                   <h3 className="text-lg font-semibold mb-4 flex items-center gap-2 text-amber-800">
                     <TestTube className="w-5 h-5" />
-                    Test-Zugang (kostenlos)
+                    Test Access (free)
                   </h3>
                   <TestLogin 
                     onSuccess={() => setStep("success")}
@@ -197,7 +197,7 @@ Anmeldung über Website-Formular mit PayPal-Zahlung eingereicht.`
                   onClick={() => setStep("form")} 
                   variant="outline"
                 >
-                  Zurück zur Anmeldung
+                  Back to Registration
                 </Button>
               </div>
             </CardContent>
@@ -212,10 +212,10 @@ Anmeldung über Website-Formular mit PayPal-Zahlung eingereicht.`
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">
-            Kursanmeldung: Einführung in Enterprise Architektur
+            Course Enrollment: Introduction to Enterprise Architecture
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Melden Sie sich jetzt für unseren umfassenden Enterprise Architecture Kurs an und zahlen Sie sicher über PayPal.
+            Register now for our comprehensive Enterprise Architecture course and pay securely via PayPal.
           </p>
         </div>
 
@@ -290,9 +290,9 @@ Anmeldung über Website-Formular mit PayPal-Zahlung eingereicht.`
           {/* Registration Form */}
           <Card>
             <CardHeader>
-              <CardTitle>Jetzt anmelden</CardTitle>
+              <CardTitle>Register Now</CardTitle>
               <CardDescription>
-                Füllen Sie das Formular aus und bezahlen Sie sicher über PayPal
+                Fill out the form and pay securely via PayPal
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -303,10 +303,10 @@ Anmeldung über Website-Formular mit PayPal-Zahlung eingereicht.`
                     name="name"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Vollständiger Name *</FormLabel>
+                        <FormLabel>Full Name *</FormLabel>
                         <FormControl>
                           <Input 
-                            placeholder="Ihr vollständiger Name" 
+                            placeholder="Your full name" 
                             {...field} 
                             required
                           />
@@ -321,11 +321,11 @@ Anmeldung über Website-Formular mit PayPal-Zahlung eingereicht.`
                     name="email"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>E-Mail-Adresse *</FormLabel>
+                        <FormLabel>Email Address *</FormLabel>
                         <FormControl>
                           <Input 
                             type="email" 
-                            placeholder="ihre.email@beispiel.com" 
+                            placeholder="your.email@example.com" 
                             {...field} 
                             required
                           />
@@ -340,10 +340,10 @@ Anmeldung über Website-Formular mit PayPal-Zahlung eingereicht.`
                     name="company"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Unternehmen (optional)</FormLabel>
+                        <FormLabel>Company (optional)</FormLabel>
                         <FormControl>
                           <Input 
-                            placeholder="Ihr Unternehmen" 
+                            placeholder="Your company" 
                             {...field}
                             value={field.value || ""}
                           />
@@ -358,10 +358,10 @@ Anmeldung über Website-Formular mit PayPal-Zahlung eingereicht.`
                     name="message"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Zusätzliche Informationen (optional)</FormLabel>
+                        <FormLabel>Additional Information (optional)</FormLabel>
                         <FormControl>
                           <Textarea 
-                            placeholder="Ihre Erfahrung mit Enterprise Architecture, spezielle Interessen, etc."
+                            placeholder="Your experience with Enterprise Architecture, special interests, etc."
                             rows={4}
                             {...field} 
                           />
@@ -377,7 +377,7 @@ Anmeldung über Website-Formular mit PayPal-Zahlung eingereicht.`
                     size="lg"
                     disabled={registrationMutation.isPending}
                   >
-                    {registrationMutation.isPending ? "Anmeldung wird verarbeitet..." : "Zur PayPal-Zahlung"}
+                    {registrationMutation.isPending ? "Processing registration..." : "Continue to PayPal Payment"}
                   </Button>
                 </form>
               </Form>

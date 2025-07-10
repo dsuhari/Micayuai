@@ -35,15 +35,15 @@ export default function RegistrationSection() {
     },
     onSuccess: (data) => {
       toast({
-        title: "Kursanmeldung eingegangen!",
-        description: "Vielen Dank für Ihr Interesse. Wir werden Sie bald mit den Anmeldedetails kontaktieren.",
+        title: "Course registration received!",
+        description: "Thank you for your interest. We will contact you soon with enrollment details.",
       });
       form.reset();
     },
     onError: (error: any) => {
       toast({
-        title: "Anmeldungsfehler",
-        description: error.message || "Anmeldung konnte nicht versendet werden. Bitte versuchen Sie es erneut.",
+        title: "Registration error",
+        description: error.message || "Registration could not be sent. Please try again.",
         variant: "destructive",
       });
     },
@@ -53,12 +53,12 @@ export default function RegistrationSection() {
     const registrationData = {
       ...data,
       service: "course-enrollment",
-      message: `Kursanmeldung: Einführung in Enterprise Architektur
+      message: `Course Enrollment: Introduction to Enterprise Architecture
 
-Kurs: Einführung in Enterprise Architektur (89 EUR)
-Hintergrund: ${data.message || "Keine zusätzlichen Informationen angegeben"}
+Course: Introduction to Enterprise Architecture (89 EUR)
+Background: ${data.message || "No additional information provided"}
 
-Anmeldung über Website-Formular eingereicht.`
+Registration submitted via website form.`
     };
     registrationMutation.mutate(registrationData);
   };

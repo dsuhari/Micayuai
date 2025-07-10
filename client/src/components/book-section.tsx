@@ -64,13 +64,31 @@ export default function BookSection() {
                     Ein Praxisorientierter Leitfaden von den Grundlagen bis zur Anwendung
                   </p>
                   
+                  <div className="flex items-center mb-4">
+                    <div className="flex text-yellow-400">
+                      {"★".repeat(5)}
+                    </div>
+                    <span className="ml-2 text-sm text-slate-600">5.0 out of 5 stars (3 reviews)</span>
+                  </div>
+                  
                   <p className="text-base text-slate-600 mb-6">
-                    This comprehensive guide provides practical insights into Enterprise Architecture, 
-                    covering fundamentals through real-world application. Perfect for architects, 
-                    IT leaders, and anyone looking to master enterprise-level system design.
+                    Discover Dennis Suhari's practical work that focuses on promoting awareness of Enterprise Architecture, 
+                    imparting practical experience, and supporting readers in successfully applying their knowledge. 
+                    A key element of this book is the practical case study that provides unique insights into building 
+                    enterprise architecture from business to IT architecture from the ground up.
                   </p>
                   
                   <div className="space-y-4">
+                    <div className="bg-white p-4 rounded-lg border">
+                      <h4 className="font-semibold text-slate-900 mb-3">What You'll Learn:</h4>
+                      <ul className="space-y-2 text-sm text-slate-600">
+                        <li>• Fundamental foundations of enterprise architecture</li>
+                        <li>• Modeling techniques and practical EAM tools</li>
+                        <li>• Real-world architecture development via Micayu GmbH case study</li>
+                        <li>• Future perspectives on AI and Enterprise Architecture Management</li>
+                      </ul>
+                    </div>
+                    
                     <div className="grid grid-cols-2 gap-4 text-sm text-slate-600">
                       <div>
                         <span className="font-medium">Author:</span> Dennis Suhari
@@ -78,11 +96,28 @@ export default function BookSection() {
                       <div>
                         <span className="font-medium">Publisher:</span> Springer Vieweg
                       </div>
+                      <div>
+                        <span className="font-medium">Pages:</span> 160
+                      </div>
+                      <div>
+                        <span className="font-medium">Edition:</span> 2024
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-200">
+                      <div>
+                        <span className="text-green-800 font-semibold">Available on Amazon</span>
+                        <div className="text-sm text-green-600">Hardcover & Kindle Edition</div>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-2xl font-bold text-green-700">€46.72</div>
+                        <div className="text-sm text-green-600">Kindle: €37.49</div>
+                      </div>
                     </div>
                     
                     <Button
                       asChild
-                      className="w-full bg-primary hover:bg-secondary"
+                      className="w-full bg-primary hover:bg-secondary mt-6"
                     >
                       <a 
                         href="https://www.amazon.de/Enterprise-Architektur-entschl%C3%BCsselt-Praxisorientierter-Grundlagen/dp/3658439297" 
