@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import dennisProfile from "@assets/dennis-profile.png";
+import dennisProfile from "@assets/250624_142711_3557_1752168398997.jpeg";
 
 export default function AboutSection() {
   const stats = [
