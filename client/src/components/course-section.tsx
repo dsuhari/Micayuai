@@ -163,7 +163,7 @@ export default function CourseSection() {
             <div className="space-y-6">
               <h4 className="text-xl font-semibold text-slate-900 mb-4 flex items-center">
                 <span className="w-8 h-8 bg-primary/10 text-primary rounded-full flex items-center justify-center text-sm font-bold mr-3">2-6</span>
-                Architekturentwicklung anhand der Micayu GmbH
+                Architecture Development using Micayu GmbH
               </h4>
               <div className="space-y-4">
                 <div className="border-l-4 border-primary/30 pl-4">
