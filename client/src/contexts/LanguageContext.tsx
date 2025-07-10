@@ -69,7 +69,7 @@ const translations = {
     'module.3.title': 'Modul 3: Business Applications & Analytics',
     'module.3.desc': 'Building the Business Applications landscape and realizing the reporting and analytics strategy at Micayu GmbH',
     'module.4.title': 'Modul 4: Integrating AI',
-    'module.4.desc': 'AI-Strategie, Implementierung und Governance-Frameworks',
+    'module.4.desc': 'Referenzarchitekturen und Implementierung',
     'module.5.title': 'Modul 5: Building the Cloud Infrastructure Architecture',
     'module.5.desc': 'Cloud-native Patterns und Infrastruktur-Design für Micayu GmbH',
     'module.6.title': 'Modul 6: Starting the Transformation Programme',
