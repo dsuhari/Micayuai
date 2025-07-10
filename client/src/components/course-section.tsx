@@ -141,67 +141,59 @@ export default function CourseSection() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            {/* EA Foundations & Development */}
-            <div className="space-y-6">
-              <h4 className="text-xl font-semibold text-slate-900 mb-4 flex items-center">
-                <span className="w-8 h-8 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-sm font-bold mr-3">1-3</span>
-                {t('course.foundations')}
-              </h4>
-              <div className="space-y-4">
-                <div className="border-l-4 border-blue-200 pl-4">
-                  <div className="flex items-center justify-between mb-2">
-                    <h5 className="font-medium text-slate-900">{t('module.1.title')}</h5>
-                    <DifficultyIndicator level={1} size="sm" />
-                  </div>
-                  <p className="text-sm text-slate-600">{t('module.1.desc')}</p>
-                </div>
-                <div className="border-l-4 border-blue-200 pl-4">
-                  <div className="flex items-center justify-between mb-2">
-                    <h5 className="font-medium text-slate-900">{t('module.2.title')}</h5>
-                    <DifficultyIndicator level={2} size="sm" />
-                  </div>
-                  <p className="text-sm text-slate-600">{t('module.2.desc')}</p>
-                </div>
-                <div className="border-l-4 border-blue-200 pl-4">
-                  <div className="flex items-center justify-between mb-2">
-                    <h5 className="font-medium text-slate-900">{t('module.3.title')}</h5>
-                    <DifficultyIndicator level={3} size="sm" />
-                  </div>
-                  <p className="text-sm text-slate-600">{t('module.3.desc')}</p>
-                </div>
+          <div className="grid md:grid-cols-2 gap-6 max-w-6xl mx-auto">
+            {/* Module 1 */}
+            <div className="border-l-4 border-blue-200 pl-4 p-4 bg-blue-50/30 rounded-r-lg">
+              <div className="flex items-center justify-between mb-2">
+                <h5 className="font-medium text-slate-900">{t('module.1.title')}</h5>
+                <DifficultyIndicator level={1} size="sm" />
               </div>
+              <p className="text-sm text-slate-600">{t('module.1.desc')}</p>
             </div>
 
-            {/* Modern Technologies & Transformation */}
-            <div className="space-y-6">
-              <h4 className="text-xl font-semibold text-slate-900 mb-4 flex items-center">
-                <span className="w-8 h-8 bg-primary/10 text-primary rounded-full flex items-center justify-center text-sm font-bold mr-3">4-6</span>
-                {t('course.transformation')}
-              </h4>
-              <div className="space-y-4">
-                <div className="border-l-4 border-primary/30 pl-4">
-                  <div className="flex items-center justify-between mb-2">
-                    <h5 className="font-medium text-slate-900">{t('module.4.title')}</h5>
-                    <DifficultyIndicator level={4} size="sm" />
-                  </div>
-                  <p className="text-sm text-slate-600">{t('module.4.desc')}</p>
-                </div>
-                <div className="border-l-4 border-primary/30 pl-4">
-                  <div className="flex items-center justify-between mb-2">
-                    <h5 className="font-medium text-slate-900">{t('module.5.title')}</h5>
-                    <DifficultyIndicator level={4} size="sm" />
-                  </div>
-                  <p className="text-sm text-slate-600">{t('module.5.desc')}</p>
-                </div>
-                <div className="border-l-4 border-primary/30 pl-4">
-                  <div className="flex items-center justify-between mb-2">
-                    <h5 className="font-medium text-slate-900">{t('module.6.title')}</h5>
-                    <DifficultyIndicator level={5} size="sm" />
-                  </div>
-                  <p className="text-sm text-slate-600">{t('module.6.desc')}</p>
-                </div>
+            {/* Module 2 */}
+            <div className="border-l-4 border-blue-200 pl-4 p-4 bg-blue-50/30 rounded-r-lg">
+              <div className="flex items-center justify-between mb-2">
+                <h5 className="font-medium text-slate-900">{t('module.2.title')}</h5>
+                <DifficultyIndicator level={2} size="sm" />
               </div>
+              <p className="text-sm text-slate-600">{t('module.2.desc')}</p>
+            </div>
+
+            {/* Module 3 */}
+            <div className="border-l-4 border-primary/30 pl-4 p-4 bg-primary/5 rounded-r-lg">
+              <div className="flex items-center justify-between mb-2">
+                <h5 className="font-medium text-slate-900">{t('module.3.title')}</h5>
+                <DifficultyIndicator level={3} size="sm" />
+              </div>
+              <p className="text-sm text-slate-600">{t('module.3.desc')}</p>
+            </div>
+
+            {/* Module 4 */}
+            <div className="border-l-4 border-primary/30 pl-4 p-4 bg-primary/5 rounded-r-lg">
+              <div className="flex items-center justify-between mb-2">
+                <h5 className="font-medium text-slate-900">{t('module.4.title')}</h5>
+                <DifficultyIndicator level={4} size="sm" />
+              </div>
+              <p className="text-sm text-slate-600">{t('module.4.desc')}</p>
+            </div>
+
+            {/* Module 5 */}
+            <div className="border-l-4 border-green-300 pl-4 p-4 bg-green-50/30 rounded-r-lg">
+              <div className="flex items-center justify-between mb-2">
+                <h5 className="font-medium text-slate-900">{t('module.5.title')}</h5>
+                <DifficultyIndicator level={4} size="sm" />
+              </div>
+              <p className="text-sm text-slate-600">{t('module.5.desc')}</p>
+            </div>
+
+            {/* Module 6 */}
+            <div className="border-l-4 border-green-300 pl-4 p-4 bg-green-50/30 rounded-r-lg">
+              <div className="flex items-center justify-between mb-2">
+                <h5 className="font-medium text-slate-900">{t('module.6.title')}</h5>
+                <DifficultyIndicator level={5} size="sm" />
+              </div>
+              <p className="text-sm text-slate-600">{t('module.6.desc')}</p>
             </div>
           </div>
         </motion.div>
