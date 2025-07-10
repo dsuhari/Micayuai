@@ -258,17 +258,17 @@ Anmeldung über Website-Formular mit PayPal-Zahlung eingereicht.`
 
             <Card>
               <CardHeader>
-                <CardTitle>Was Sie lernen werden</CardTitle>
+                <CardTitle>What You Will Learn</CardTitle>
               </CardHeader>
               <CardContent>
                 <ul className="space-y-2 text-gray-600">
                   <li className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span>Grundlagen der Enterprise Architecture</span>
+                    <span>Enterprise Architecture Fundamentals</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span>Moderne Datenarchitekturen und Cloud-Technologien</span>
+                    <span>Modern Data Architectures and Cloud Technologies</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
@@ -276,11 +276,11 @@ Anmeldung über Website-Formular mit PayPal-Zahlung eingereicht.`
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span>AI-Integration in Unternehmensarchitekturen</span>
+                    <span>AI Integration in Enterprise Architectures</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span>Praktische Umsetzungsstrategien</span>
+                    <span>Practical Implementation Strategies</span>
                   </li>
                 </ul>
               </CardContent>
