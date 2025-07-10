@@ -226,14 +226,14 @@ Anmeldung über Website-Formular mit PayPal-Zahlung eingereicht.`
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <BookOpen className="w-5 h-5" />
-                  Kursdetails
+                  Course Details
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="flex items-center gap-3">
                   <Euro className="w-5 h-5 text-green-600" />
                   <div>
-                    <p className="font-semibold">Kurspreis</p>
+                    <p className="font-semibold">Course Price</p>
                     <p className="text-2xl font-bold text-green-600">89,00 EUR</p>
                   </div>
                 </div>
@@ -241,16 +241,16 @@ Anmeldung über Website-Formular mit PayPal-Zahlung eingereicht.`
                 <div className="flex items-center gap-3">
                   <Calendar className="w-5 h-5 text-blue-600" />
                   <div>
-                    <p className="font-semibold">Dauer</p>
-                    <p className="text-gray-600">Selbstgesteuert, lebenslanger Zugang</p>
+                    <p className="font-semibold">Duration</p>
+                    <p className="text-gray-600">Self-paced, lifetime access</p>
                   </div>
                 </div>
                 
                 <div className="flex items-center gap-3">
                   <Users className="w-5 h-5 text-purple-600" />
                   <div>
-                    <p className="font-semibold">Zielgruppe</p>
-                    <p className="text-gray-600">IT-Architekten, Entwickler, Manager</p>
+                    <p className="font-semibold">Target Audience</p>
+                    <p className="text-gray-600">IT Architects, Developers, Managers</p>
                   </div>
                 </div>
               </CardContent>
