@@ -27,9 +27,12 @@ export default function CourseAccess() {
     queryKey: ["/api/videos/customer", user?.email],
     queryFn: async () => {
       if (!user?.email) return [];
+      console.log("Fetching videos for user:", user.email);
       const response = await fetch(`/api/videos/customer/${encodeURIComponent(user.email)}`);
       if (!response.ok) throw new Error('Failed to fetch accessible videos');
-      return response.json();
+      const data = await response.json();
+      console.log("Fetched videos:", data);
+      return data;
     },
     enabled: isLoggedIn && !!user?.email,
   });
@@ -80,6 +83,7 @@ export default function CourseAccess() {
       return await apiRequest("/api/test/login", "POST", { email });
     },
     onSuccess: (data: any) => {
+      console.log("Test login successful, user data:", data);
       toast({
         title: "Test Login Erfolgreich",
         description: "Willkommen zum Enterprise Architecture Kurs!",
