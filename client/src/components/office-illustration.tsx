@@ -112,7 +112,7 @@ export default function OfficeIllustration() {
           Data & AI Architecture Expert
         </text>
         <text x="400" y="580" fontFamily="Arial, sans-serif" fontSize="16" fill="#64748b" textAnchor="middle">
-          Dennis Suhari - DatarcAde.ai
+          Dennis Suhari - micayu.ai
         </text>
       </svg>
     </motion.div>
