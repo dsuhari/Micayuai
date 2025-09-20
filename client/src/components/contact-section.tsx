@@ -70,7 +70,7 @@ export default function ContactSection() {
             </h2>
             <div className="mt-3">
               <p className="text-lg text-slate-600">
-                Enroll in "Einführung in Enterprise Architektur" course (89 EUR) or inquire about Data & AI Coaching services. Contact us to discuss your needs.
+Inquire about Data & AI Coaching services. Contact us to discuss your needs.
               </p>
             </div>
             <div className="mt-9 space-y-6">
