@@ -26,7 +26,7 @@ const translations = {
     // Hero Section
     'hero.title': 'Data & AI Architecture Expert',
     'hero.subtitle': 'Transformieren Sie Ihr Unternehmen mit modernen Enterprise Architecture Praktiken',
-    'hero.description': 'Professionelle Beratung und Schulungen für Enterprise Architecture, Datenintegration und AI-Strategien von einem erfahrenen IT-Architekten mit 17+ Jahren Branchenerfahrung.',
+    'hero.description': 'Professionelle Beratung und Schulungen für Enterprise Architecture, Datenintegration und AI-Strategien von einem erfahrenen IT-Architekten mit 18 Jahren Branchenerfahrung.',
     'hero.enroll': 'Jetzt anmelden - 89 EUR',
     'hero.learn_more': 'Mehr erfahren',
     
@@ -85,7 +85,7 @@ const translations = {
     
     // About Section
     'about.title': 'Über Dennis Suhari',
-    'about.description': 'Mit 17 Jahren Expertise in Enterprise Architecture, Datenintegration und fortschrittlichen Analytics-Plattformen bringt Dennis bewährte Erfahrung aus der Leitung von Unternehmenstransformationen bei großen Finanzinstitutionen mit.',
+    'about.description': 'Mit 18 Jahren Expertise in Enterprise Architecture, Datenintegration und fortschrittlichen Analytics-Plattformen bringt Dennis bewährte Erfahrung aus der Leitung von Unternehmenstransformationen bei großen Finanzinstitutionen mit.',
     'about.current_role': 'Aktuelle Position',
     'about.current_role_desc': 'IT-Architekt Data Science & Analytics bei Nord/LB Hannover, wo er Cloud-basierte Analytics-Plattformen mit Cloudera CDP, Azure-Technologien und AI-Integration verwaltet.',
     'about.teaching': 'Lehrerfahrung',
@@ -94,7 +94,7 @@ const translations = {
     'about.author_desc': '"Enterprise Architektur entschlüsselt" (Springer Vieweg, 2024) - ein umfassender praktischer Leitfaden zu Enterprise Architecture Grundlagen und Anwendungen.',
     'about.network': 'Professionelles Netzwerk',
     'about.network_desc': 'Vernetzen Sie sich mit Dennis auf LinkedIn für Einblicke in Enterprise Architecture und Datenanalyse.',
-    'about.years_experience': '17+ Jahre Erfahrung',
+    'about.years_experience': '18 Jahre Erfahrung',
     'about.years_experience_desc': 'Enterprise Architecture und Datenanalyse-Expertise',
     'about.years_teaching': '6+ Jahre Lehre',
     'about.years_teaching_desc': 'Hochschul-Enterprise Architecture Unterricht',
@@ -151,7 +151,7 @@ const translations = {
     'course_access.welcome': 'Willkommen,',
     'course_access.logout': 'Abmelden',
     'course_access.about_course': 'Über diesen Kurs',
-    'course_access.course_description': 'Lernen Sie die Grundlagen und modernen Ansätze der Enterprise Architecture von Dennis Suhari, einem erfahrenen IT-Architekten mit über 17 Jahren Erfahrung.',
+    'course_access.course_description': 'Lernen Sie die Grundlagen und modernen Ansätze der Enterprise Architecture von Dennis Suhari, einem erfahrenen IT-Architekten mit über 18 Jahren Erfahrung.',
     'course_access.progress': 'Ihr Fortschritt',
     'course_access.completed': 'Abgeschlossen',
     'course_access.videos': 'Videos',
@@ -184,7 +184,7 @@ const translations = {
     // Hero Section
     'hero.title': 'Data & AI Architecture Expert',
     'hero.subtitle': 'Transform your enterprise with modern Enterprise Architecture practices',
-    'hero.description': 'Professional consulting and training for Enterprise Architecture, data integration, and AI strategies from an experienced IT architect with 17+ years of industry experience.',
+    'hero.description': 'Professional consulting and training for Enterprise Architecture, data integration, and AI strategies from an experienced IT architect with 18 years of industry experience.',
     'hero.enroll': 'Enroll Now - 89 EUR',
     'hero.learn_more': 'Learn More',
     
@@ -243,7 +243,7 @@ const translations = {
     
     // About Section
     'about.title': 'About Dennis Suhari',
-    'about.description': 'With 17 years of expertise in enterprise architecture, data integration, and advanced analytics platforms, Dennis brings proven experience from leading enterprise transformations at major financial institutions.',
+    'about.description': 'With 18 years of expertise in enterprise architecture, data integration, and advanced analytics platforms, Dennis brings proven experience from leading enterprise transformations at major financial institutions.',
     'about.current_role': 'Current Role',
     'about.current_role_desc': 'IT Architect Data Science & Analytics at Nord/LB Hannover, managing cloud-based analytics platforms using Cloudera CDP, Azure technologies, and AI integration.',
     'about.teaching': 'Teaching Experience',
@@ -252,7 +252,7 @@ const translations = {
     'about.author_desc': '"Enterprise Architektur entschlüsselt" (Springer Vieweg, 2024) - a comprehensive practical guide to enterprise architecture fundamentals and applications.',
     'about.network': 'Professional Network',
     'about.network_desc': 'Connect with Dennis on LinkedIn for insights on enterprise architecture and data analytics.',
-    'about.years_experience': '17+ Years of Experience',
+    'about.years_experience': '18 Years of Experience',
     'about.years_experience_desc': 'Enterprise architecture and data analytics expertise',
     'about.years_teaching': '6+ Years Teaching',
     'about.years_teaching_desc': 'University-level enterprise architecture instruction',
@@ -309,7 +309,7 @@ const translations = {
     'course_access.welcome': 'Welcome,',
     'course_access.logout': 'Logout',
     'course_access.about_course': 'About this Course',
-    'course_access.course_description': 'Learn the fundamentals and modern approaches of Enterprise Architecture from Dennis Suhari, an experienced IT architect with over 17 years of experience.',
+    'course_access.course_description': 'Learn the fundamentals and modern approaches of Enterprise Architecture from Dennis Suhari, an experienced IT architect with over 18 years of experience.',
     'course_access.progress': 'Your Progress',
     'course_access.completed': 'Completed',
     'course_access.videos': 'Videos',
@@ -342,7 +342,7 @@ const translations = {
     // Hero Section
     'hero.title': 'Experte für Daten und Computer',
     'hero.subtitle': 'Wir helfen Firmen mit neuen Computer-Methoden',
-    'hero.description': 'Dennis hilft Firmen dabei, ihre Computer-Systeme besser zu machen. Er hat 17 Jahre Erfahrung und kennt sich sehr gut aus.',
+    'hero.description': 'Dennis hilft Firmen dabei, ihre Computer-Systeme besser zu machen. Er hat 18 Jahre Erfahrung und kennt sich sehr gut aus.',
     'hero.enroll': 'Anmelden - 89 Euro',
     'hero.learn_more': 'Mehr wissen',
     
@@ -401,7 +401,7 @@ const translations = {
     
     // About Section
     'about.title': 'Über Dennis Suhari',
-    'about.description': 'Dennis arbeitet schon 17 Jahre mit Computer-Systemen in Firmen. Er hilft großen Banken dabei, ihre Computer besser zu machen.',
+    'about.description': 'Dennis arbeitet schon 18 Jahre mit Computer-Systemen in Firmen. Er hilft großen Banken dabei, ihre Computer besser zu machen.',
     'about.current_role': 'Sein Job',
     'about.current_role_desc': 'Dennis arbeitet bei der Nord/LB Bank. Er kümmert sich um Computer-Systeme für Daten.',
     'about.teaching': 'Er unterrichtet',
@@ -410,7 +410,7 @@ const translations = {
     'about.author_desc': 'Das Buch heißt "Enterprise Architektur entschlüsselt" und erklärt Computer-Systeme.',
     'about.network': 'Sie können ihn kontaktieren',
     'about.network_desc': 'Dennis ist auf LinkedIn. Dort können Sie mit ihm sprechen.',
-    'about.years_experience': '17 Jahre Erfahrung',
+    'about.years_experience': '18 Jahre Erfahrung',
     'about.years_experience_desc': 'Sehr viel Wissen über Computer-Systeme',
     'about.years_teaching': '6 Jahre Unterricht',
     'about.years_teaching_desc': 'Er bringt anderen Leuten Sachen bei',

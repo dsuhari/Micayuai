@@ -49,7 +49,7 @@ export default function ChatWidget() {
 
     // About Dennis questions
     if (message.includes("dennis") || message.includes("who") || message.includes("wer") || message.includes("experience")) {
-      return "Dennis Suhari is an IT Architect with 17+ years of experience in enterprise architecture, data integration, and analytics platforms. He currently works at Nord/LB Hannover managing cloud-based analytics platforms. Dennis is also a part-time lecturer at Leibniz Fachschule Hannover and author of 'Enterprise Architektur entschlüsselt' (Springer Vieweg, 2024). You can connect with him on LinkedIn: https://www.linkedin.com/in/dennis-suhari/";
+      return "Dennis Suhari is an IT Architect with 18 years of experience in enterprise architecture, data integration, and analytics platforms. He currently works at Nord/LB Hannover managing cloud-based analytics platforms. Dennis is also a part-time lecturer at Leibniz Fachschule Hannover and author of 'Enterprise Architektur entschlüsselt' (Springer Vieweg, 2024). You can connect with him on LinkedIn: https://www.linkedin.com/in/dennis-suhari/";
     }
 
     // Services questions
