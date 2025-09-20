@@ -21,8 +21,8 @@ export default function HeroSection() {
                 transition={{ duration: 0.8 }}
                 className="text-4xl tracking-tight font-bold text-slate-900 sm:text-5xl md:text-6xl"
               >
-                <span className="block xl:inline">Master</span>
-                <span className="block text-primary xl:inline"> Enterprise Architecture</span>
+                <span className="block xl:inline">Enterprise Architecture</span>
+                <span className="block text-primary xl:inline"> Course</span>
               </motion.h1>
               <motion.p 
                 initial={{ opacity: 0, y: 20 }}
@@ -30,7 +30,7 @@ export default function HeroSection() {
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="mt-3 text-base text-slate-600 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0"
               >
-                Learn modern Enterprise Architecture including cloud, data architectures, event-driven systems, and AI integration. 10+ hours of expert content covering traditional EA plus cutting-edge technologies - all for just 89 EUR.
+                Our comprehensive Enterprise Architecture course is currently in development. Stay tuned for updates on this exciting learning opportunity.
               </motion.p>
               <motion.div 
                 initial={{ opacity: 0, y: 20 }}
@@ -43,7 +43,7 @@ export default function HeroSection() {
                     onClick={() => scrollToSection('course')}
                     className="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-primary hover:bg-secondary md:py-4 md:text-lg md:px-10 transition-colors"
                   >
-                    Enroll Now - 89 EUR
+                    Coming Soon
                   </Button>
                 </div>
                 <div className="mt-3 sm:mt-0 sm:ml-3">

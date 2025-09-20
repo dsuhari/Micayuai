@@ -212,175 +212,34 @@ Registration submitted via website form with PayPal payment.`
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">
-            Course Enrollment: Introduction to Enterprise Architecture
+            Enterprise Architecture Course
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Register now for our comprehensive Enterprise Architecture course and pay securely via PayPal.
+            Our comprehensive Enterprise Architecture course is currently in development. Stay tuned for launch updates.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
-          {/* Course Details */}
-          <div className="space-y-6">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <BookOpen className="w-5 h-5" />
-                  Course Details
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex items-center gap-3">
-                  <Euro className="w-5 h-5 text-green-600" />
-                  <div>
-                    <p className="font-semibold">Course Price</p>
-                    <p className="text-2xl font-bold text-green-600">89,00 EUR</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-center gap-3">
-                  <Calendar className="w-5 h-5 text-blue-600" />
-                  <div>
-                    <p className="font-semibold">Duration</p>
-                    <p className="text-gray-600">Self-paced, lifetime access</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-center gap-3">
-                  <Users className="w-5 h-5 text-purple-600" />
-                  <div>
-                    <p className="font-semibold">Target Audience</p>
-                    <p className="text-gray-600">IT Architects, Developers, Managers</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle>What You Will Learn</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2 text-gray-600">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span>Enterprise Architecture Fundamentals</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span>Modern Data Architectures and Cloud Technologies</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span>Event-driven Architecture Patterns</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span>AI Integration in Enterprise Architectures</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span>Practical Implementation Strategies</span>
-                  </li>
-                </ul>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Registration Form */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Register Now</CardTitle>
-              <CardDescription>
-                Fill out the form and pay securely via PayPal
+        <div className="flex justify-center">
+          <Card className="max-w-2xl w-full">
+            <CardHeader className="text-center">
+              <div className="w-16 h-16 mx-auto mb-4 bg-amber-100 rounded-full flex items-center justify-center">
+                <BookOpen className="w-8 h-8 text-amber-600" />
+              </div>
+              <CardTitle className="text-2xl">Coming Soon</CardTitle>
+              <CardDescription className="text-lg">
+                Our comprehensive Enterprise Architecture course is currently in development
               </CardDescription>
             </CardHeader>
-            <CardContent>
-              <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                  <FormField
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Full Name *</FormLabel>
-                        <FormControl>
-                          <Input 
-                            placeholder="Your full name" 
-                            {...field} 
-                            required
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="email"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Email Address *</FormLabel>
-                        <FormControl>
-                          <Input 
-                            type="email" 
-                            placeholder="your.email@example.com" 
-                            {...field} 
-                            required
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="company"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Company (optional)</FormLabel>
-                        <FormControl>
-                          <Input 
-                            placeholder="Your company" 
-                            {...field}
-                            value={field.value || ""}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="message"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Additional Information (optional)</FormLabel>
-                        <FormControl>
-                          <Textarea 
-                            placeholder="Your experience with Enterprise Architecture, special interests, etc."
-                            rows={4}
-                            {...field} 
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <Button 
-                    type="submit" 
-                    className="w-full" 
-                    size="lg"
-                    disabled={registrationMutation.isPending}
-                  >
-                    {registrationMutation.isPending ? "Processing registration..." : "Continue to PayPal Payment"}
-                  </Button>
-                </form>
-              </Form>
+            <CardContent className="text-center space-y-4">
+              <p className="text-gray-600">
+                We're working on creating an extensive course covering modern Enterprise Architecture practices, including cloud architectures, data integration strategies, and AI implementation.
+              </p>
+              <p className="text-sm text-gray-500">
+                Stay tuned for updates on the official launch date and enrollment details.
+              </p>
+              <Button variant="outline" disabled className="mt-6">
+                Course Coming Soon
+              </Button>
             </CardContent>
           </Card>
         </div>
