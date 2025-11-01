@@ -6,6 +6,7 @@ import { insertContactSubmissionSchema, insertVideoSchema, insertRegisteredUserS
 import { z } from "zod";
 import { sendContactEmail } from "./email";
 import { createPaypalOrder, capturePaypalOrder, loadPaypalDefault } from "./paypal";
+import { getSignedUrl } from "./elevenlabs";
 import multer from "multer";
 import path from "path";
 import fs from "fs";
@@ -566,6 +567,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ success: false, message: "Internal server error" });
     }
   });
+
+  // ElevenLabs voice agent endpoint
+  app.post("/api/elevenlabs/signed-url", getSignedUrl);
 
   // Serve uploaded videos
   app.use('/uploads', (req, res, next) => {

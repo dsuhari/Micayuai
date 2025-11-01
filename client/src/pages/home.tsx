@@ -7,7 +7,7 @@ import CourseSection from "@/components/course-section";
 import CoursePayment from "@/components/course-payment";
 import ContactSection from "@/components/contact-section";
 import Footer from "@/components/footer";
-import ChatWidget from "@/components/chat-widget";
+import VoiceAgent from "@/components/voice-agent";
 
 export default function Home() {
   return (
@@ -21,7 +21,7 @@ export default function Home() {
       <CoursePayment />
       <ContactSection />
       <Footer />
-      <ChatWidget />
+      <VoiceAgent />
     </div>
   );
 }
