@@ -24,11 +24,11 @@ const translations = {
     'nav.contact_us': 'Kontakt',
     
     // Hero Section
-    'hero.title': 'Data & AI Architecture Expert',
-    'hero.subtitle': 'Transformieren Sie Ihr Unternehmen mit modernen Enterprise Architecture Praktiken',
-    'hero.description': 'Professionelle Beratung und Schulungen für Enterprise Architecture, Datenintegration und AI-Strategien von einem erfahrenen IT-Architekten mit 18 Jahren Branchenerfahrung.',
-    'hero.enroll': 'Jetzt anmelden - 89 EUR',
-    'hero.learn_more': 'Mehr erfahren',
+    'hero.title': 'Enterprise Architektur Lernen',
+    'hero.subtitle': 'Buch und E-Learning Kurs',
+    'hero.description': 'Lernen Sie Enterprise Architecture durch unser veröffentlichtes Fachbuch und unseren umfassenden Online-Kurs. Praxisorientiertes Wissen von einem erfahrenen IT-Architekten mit 18 Jahren Branchenerfahrung.',
+    'hero.enroll': 'Zum Kurs',
+    'hero.learn_more': 'Zum Buch',
     
     // Services Section
     'services.title': 'Enterprise Architecture Expertise',
@@ -174,11 +174,11 @@ const translations = {
     'nav.contact_us': 'Contact Us',
     
     // Hero Section
-    'hero.title': 'Data & AI Architecture Expert',
-    'hero.subtitle': 'Transform your enterprise with modern Enterprise Architecture practices',
-    'hero.description': 'Professional consulting and training for Enterprise Architecture, data integration, and AI strategies from an experienced IT architect with 18 years of industry experience.',
-    'hero.enroll': 'Enroll Now - 89 EUR',
-    'hero.learn_more': 'Learn More',
+    'hero.title': 'Learn Enterprise Architecture',
+    'hero.subtitle': 'Book and E-Learning Course',
+    'hero.description': 'Learn Enterprise Architecture through our published book and comprehensive online course. Practical knowledge from an experienced IT architect with 18 years of industry experience.',
+    'hero.enroll': 'View Course',
+    'hero.learn_more': 'View Book',
     
     // Services Section
     'services.title': 'Enterprise Architecture Expertise',
@@ -324,11 +324,11 @@ const translations = {
     'nav.contact_us': 'Kontakt',
     
     // Hero Section
-    'hero.title': 'Experte für Daten und Computer',
-    'hero.subtitle': 'Wir helfen Firmen mit neuen Computer-Methoden',
-    'hero.description': 'Dennis hilft Firmen dabei, ihre Computer-Systeme besser zu machen. Er hat 18 Jahre Erfahrung und kennt sich sehr gut aus.',
-    'hero.enroll': 'Anmelden - 89 Euro',
-    'hero.learn_more': 'Mehr wissen',
+    'hero.title': 'Computer-Systeme lernen',
+    'hero.subtitle': 'Buch und Online-Kurs',
+    'hero.description': 'Lernen Sie über Computer-Systeme durch unser Buch und unseren Online-Kurs. Dennis erklärt alles gut. Er hat 18 Jahre Erfahrung.',
+    'hero.enroll': 'Zum Kurs',
+    'hero.learn_more': 'Zum Buch',
     
     // Services Section
     'services.title': 'Was Sie lernen können',

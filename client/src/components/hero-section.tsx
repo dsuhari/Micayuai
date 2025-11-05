@@ -51,7 +51,7 @@ export default function HeroSection() {
                 <div className="mt-3 sm:mt-0 sm:ml-3">
                   <Button
                     variant="outline"
-                    onClick={() => scrollToSection('about')}
+                    onClick={() => scrollToSection('book')}
                     className="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-primary bg-slate-100 hover:bg-slate-200 md:py-4 md:text-lg md:px-10 transition-colors"
                   >
                     {t('hero.learn_more')}
