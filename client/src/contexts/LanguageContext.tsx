@@ -31,14 +31,8 @@ const translations = {
     'hero.learn_more': 'Mehr erfahren',
     
     // Services Section
-    'services.title': 'Unsere Leistungen',
-    'services.subtitle': 'Maßgeschneiderte Enterprise Architecture Lösungen für Ihr Unternehmen',
-    'services.consulting.title': 'EA Beratung',
-    'services.consulting.desc': 'Strategische Beratung für Enterprise Architecture Transformationen',
-    'services.training.title': 'Schulungen & Workshops',
-    'services.training.desc': 'Praxisorientierte Trainings für Ihre Teams',
-    'services.coaching.title': 'Data & AI Coaching',
-    'services.coaching.desc': 'Personalisierte Begleitung bei Daten- und AI-Projekten',
+    'services.title': 'Enterprise Architecture Expertise',
+    'services.subtitle': 'Lernen Sie Enterprise Architecture durch unseren umfassenden Online-Kurs und veröffentlichtes Buch',
     
     // Course Section
     'course.title': 'Online Course',
@@ -112,14 +106,12 @@ const translations = {
     'contact.company_placeholder': 'Your company name (optional)',
     'contact.service': 'Service',
     'contact.service_placeholder': 'Select a service',
-    'contact.service_consulting': 'EA Consulting',
-    'contact.service_training': 'Team Training',
-    'contact.service_coaching': 'Data & AI Coaching',
     'contact.service_course': 'Course Enrollment',
+    'contact.service_book': 'Book Inquiry',
     'contact.service_general': 'General Inquiry',
     'contact.message': 'Message',
-    'contact.message_placeholder': 'Tell us about your team\'s training requirements and goals...',
-    'contact.send': 'Request Training Information',
+    'contact.message_placeholder': 'Tell us about your training needs and objectives...',
+    'contact.send': 'Send Inquiry',
     'contact.sending': 'Sending...',
     
     // Registration Section
@@ -189,14 +181,8 @@ const translations = {
     'hero.learn_more': 'Learn More',
     
     // Services Section
-    'services.title': 'Our Services',
-    'services.subtitle': 'Tailored Enterprise Architecture solutions for your organization',
-    'services.consulting.title': 'EA Consulting',
-    'services.consulting.desc': 'Strategic consulting for Enterprise Architecture transformations',
-    'services.training.title': 'Training & Workshops',
-    'services.training.desc': 'Hands-on training programs for your teams',
-    'services.coaching.title': 'Data & AI Coaching',
-    'services.coaching.desc': 'Flexible guidance sessions for data and AI initiatives',
+    'services.title': 'Enterprise Architecture Expertise',
+    'services.subtitle': 'Learn Enterprise Architecture through our comprehensive online course and published book, backed by 18 years of real-world experience',
     
     // Course Section
     'course.title': 'Online Course',
@@ -270,14 +256,12 @@ const translations = {
     'contact.company_placeholder': 'Your company name (optional)',
     'contact.service': 'Service',
     'contact.service_placeholder': 'Select a service',
-    'contact.service_consulting': 'EA Consulting',
-    'contact.service_training': 'Team Training',
-    'contact.service_coaching': 'Data & AI Coaching',
     'contact.service_course': 'Course Enrollment',
+    'contact.service_book': 'Book Inquiry',
     'contact.service_general': 'General Inquiry',
     'contact.message': 'Message',
-    'contact.message_placeholder': 'Tell us about your team\'s training needs and objectives...',
-    'contact.send': 'Request Training Information',
+    'contact.message_placeholder': 'Tell us about your training needs and objectives...',
+    'contact.send': 'Send Inquiry',
     'contact.sending': 'Sending...',
     
     // Registration Section
@@ -347,14 +331,8 @@ const translations = {
     'hero.learn_more': 'Mehr wissen',
     
     // Services Section
-    'services.title': 'Was wir machen',
-    'services.subtitle': 'Wir helfen Ihrer Firma mit Computer-Systemen',
-    'services.consulting.title': 'Beratung',
-    'services.consulting.desc': 'Wir beraten Sie bei Computer-Problemen',
-    'services.training.title': 'Schulungen',
-    'services.training.desc': 'Wir bringen Ihrem Team neue Sachen bei',
-    'services.coaching.title': 'Hilfe mit Daten',
-    'services.coaching.desc': 'Wir helfen bei Daten und klugen Computern',
+    'services.title': 'Was Sie lernen können',
+    'services.subtitle': 'Lernen Sie über Computer-Systeme durch unseren Kurs und unser Buch',
     
     // Course Section
     'course.title': 'Online Kurs',
@@ -428,10 +406,8 @@ const translations = {
     'contact.company_placeholder': 'Name Ihrer Firma',
     'contact.service': 'Was möchten Sie?',
     'contact.service_placeholder': 'Wählen Sie aus',
-    'contact.service_consulting': 'Beratung',
-    'contact.service_training': 'Schulung',
-    'contact.service_coaching': 'Hilfe mit Daten',
     'contact.service_course': 'Kurs machen',
+    'contact.service_book': 'Buch-Frage',
     'contact.service_general': 'Frage stellen',
     'contact.message': 'Nachricht',
     'contact.message_placeholder': 'Was möchten Sie wissen?',

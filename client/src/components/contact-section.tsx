@@ -70,7 +70,7 @@ export default function ContactSection() {
             </h2>
             <div className="mt-3">
               <p className="text-lg text-slate-600">
-Inquire about Data & AI Coaching services. Contact us to discuss your needs.
+                Inquire about our online course or book. Contact us to discuss your needs.
               </p>
             </div>
             <div className="mt-9 space-y-6">
@@ -162,8 +162,8 @@ Inquire about Data & AI Coaching services. Contact us to discuss your needs.
                         <SelectValue placeholder="Select a service" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="data-ai-coaching">Data & AI Coaching</SelectItem>
                         <SelectItem value="course-enrollment">Course Enrollment</SelectItem>
+                        <SelectItem value="book-inquiry">Book Inquiry</SelectItem>
                         <SelectItem value="general-inquiry">General Inquiry</SelectItem>
                       </SelectContent>
                     </Select>
@@ -174,7 +174,7 @@ Inquire about Data & AI Coaching services. Contact us to discuss your needs.
                     <Textarea
                       id="message"
                       {...form.register("message")}
-                      placeholder="Tell us about your team's training needs and objectives..."
+                      placeholder="Tell us about your inquiry..."
                       rows={4}
                       className="mt-1"
                     />
@@ -190,7 +190,7 @@ Inquire about Data & AI Coaching services. Contact us to discuss your needs.
                     disabled={contactMutation.isPending}
                     className="w-full bg-primary hover:bg-secondary"
                   >
-                    {contactMutation.isPending ? "Sending..." : "Request Training Information"}
+                    {contactMutation.isPending ? "Sending..." : "Send Inquiry"}
                   </Button>
                 </form>
               </CardContent>
