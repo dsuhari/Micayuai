@@ -21,7 +21,7 @@ export default function Footer() {
           >
             <div className="text-2xl font-bold text-white">micayu</div>
             <p className="text-slate-400 text-base max-w-xs">
-              Professional Data & AI Coaching and Enterprise Architecture course training.
+              Professional Data, AI and Enterprise Architecture learning. Battle proven.
             </p>
             <div className="flex space-x-6">
               <a href="https://www.linkedin.com/in/dennis-suhari/" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-slate-300 transition-colors">
