@@ -54,30 +54,66 @@ export default function VideoUpload({ onSuccess }: VideoUploadProps) {
 
   const uploadMutation = useMutation({
     mutationFn: async (data: { file: File; formData: UploadFormData }) => {
-      const formData = new FormData();
-      formData.append('video', data.file);
-      formData.append('title', data.formData.title);
-      if (data.formData.description) formData.append('description', data.formData.description);
-      if (data.formData.moduleNumber) formData.append('moduleNumber', data.formData.moduleNumber);
-      if (data.formData.price) formData.append('price', data.formData.price);
+      return new Promise((resolve, reject) => {
+        const formData = new FormData();
+        formData.append('video', data.file);
+        formData.append('title', data.formData.title);
+        if (data.formData.description) formData.append('description', data.formData.description);
+        if (data.formData.moduleNumber) formData.append('moduleNumber', data.formData.moduleNumber);
+        if (data.formData.price) formData.append('price', data.formData.price);
 
-      // Simulate progress for better UX
-      setUploadProgress(10);
+        const xhr = new XMLHttpRequest();
 
-      const response = await fetch('/api/videos/upload', {
-        method: 'POST',
-        body: formData,
+        // Track upload progress
+        xhr.upload.addEventListener('progress', (e) => {
+          if (e.lengthComputable) {
+            const percentComplete = Math.round((e.loaded / e.total) * 100);
+            setUploadProgress(percentComplete);
+          }
+        });
+
+        // Handle successful upload
+        xhr.addEventListener('load', () => {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            try {
+              const response = JSON.parse(xhr.responseText);
+              setUploadProgress(100);
+              resolve(response);
+            } catch (e) {
+              reject(new Error('Ungültige Server-Antwort'));
+            }
+          } else {
+            try {
+              const errorData = JSON.parse(xhr.responseText);
+              reject(new Error(errorData.message || 'Upload fehlgeschlagen'));
+            } catch (e) {
+              reject(new Error(`Upload fehlgeschlagen (Status: ${xhr.status})`));
+            }
+          }
+        });
+
+        // Handle network errors
+        xhr.addEventListener('error', () => {
+          reject(new Error('Netzwerkfehler beim Upload'));
+        });
+
+        // Handle timeout
+        xhr.addEventListener('timeout', () => {
+          reject(new Error('Upload-Timeout: Bitte versuchen Sie es erneut oder wählen Sie eine kleinere Datei'));
+        });
+
+        // Handle abort
+        xhr.addEventListener('abort', () => {
+          reject(new Error('Upload abgebrochen'));
+        });
+
+        // Set timeout to 20 minutes (matching server timeout)
+        xhr.timeout = 20 * 60 * 1000;
+
+        // Open and send request
+        xhr.open('POST', '/api/videos/upload');
+        xhr.send(formData);
       });
-
-      setUploadProgress(90);
-
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.message || 'Upload fehlgeschlagen');
-      }
-
-      setUploadProgress(100);
-      return response.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/videos"] });
