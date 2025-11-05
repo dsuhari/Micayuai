@@ -17,7 +17,7 @@ export default function ChatWidget() {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "1",
-      content: "Hi! I'm your micayu.ai assistant. I can help you with questions about Dennis Suhari's enterprise architecture services, the 'Einführung in Enterprise Architektur' course, and general enterprise architecture topics. How can I assist you today?",
+      content: "Hi! I'm your micayu assistant. I can help you with questions about Dennis Suhari's enterprise architecture services, the 'Einführung in Enterprise Architektur' course, and general enterprise architecture topics. How can I assist you today?",
       isBot: true,
       timestamp: new Date(),
     },
@@ -44,7 +44,7 @@ export default function ChatWidget() {
 
     // Price-related questions
     if (message.includes("price") || message.includes("cost") || message.includes("preis") || message.includes("kosten")) {
-      return "The 'Einführung in Enterprise Architektur' course is priced at 89 EUR. For flexible Data & AI Coaching sessions, please contact Dennis directly at dennis.suhari@micayu.ai or +49 157 82207391 for pricing that fits your needs and schedule.";
+      return "The 'Einführung in Enterprise Architektur' course is priced at 89 EUR. For flexible Data & AI Coaching sessions, please contact Dennis directly at dennis.suhari@micayu or +49 157 82207391 for pricing that fits your needs and schedule.";
     }
 
     // About Dennis questions
@@ -54,7 +54,7 @@ export default function ChatWidget() {
 
     // Services questions
     if (message.includes("services") || message.includes("dienst") || message.includes("coaching")) {
-      return "micayu.ai offers Data & AI Coaching - flexible guidance sessions for data analytics and AI initiatives that fit around your schedule. We also provide the 'Einführung in Enterprise Architektur' online course for 89 EUR. Both services are designed to provide practical support based on Dennis's extensive experience in the field.";
+      return "micayu offers Data & AI Coaching - flexible guidance sessions for data analytics and AI initiatives that fit around your schedule. We also provide the 'Einführung in Enterprise Architektur' online course for 89 EUR. Both services are designed to provide practical support based on Dennis's extensive experience in the field.";
     }
 
     // Enterprise Architecture questions
@@ -69,12 +69,12 @@ export default function ChatWidget() {
 
     // Contact questions
     if (message.includes("contact") || message.includes("kontakt") || message.includes("reach") || message.includes("email")) {
-      return "You can contact Dennis Suhari at:\n📧 dennis.suhari@micayu.ai\n📞 +49 157 82207391\n📍 Sarstedt, Germany\n💼 LinkedIn: https://www.linkedin.com/in/dennis-suhari/\n\nFor course enrollment or service inquiries, please use the contact form on our website.";
+      return "You can contact Dennis Suhari at:\n📧 dennis.suhari@micayu\n📞 +49 157 82207391\n📍 Sarstedt, Germany\n💼 LinkedIn: https://www.linkedin.com/in/dennis-suhari/\n\nFor course enrollment or service inquiries, please use the contact form on our website.";
     }
 
     // Location questions
     if (message.includes("location") || message.includes("where") || message.includes("ort") || message.includes("germany")) {
-      return "micayu.ai is based in Sarstedt, Germany. Dennis Suhari works locally in the Hannover region and also provides online training and coaching services internationally.";
+      return "micayu is based in Sarstedt, Germany. Dennis Suhari works locally in the Hannover region and also provides online training and coaching services internationally.";
     }
 
     // Book questions
@@ -89,11 +89,11 @@ export default function ChatWidget() {
 
     // Registration questions
     if (message.includes("register") || message.includes("enroll") || message.includes("anmeld") || message.includes("sign up")) {
-      return "To register for the 'Einführung in Enterprise Architektur' course or inquire about Data & AI Coaching services, please fill out the contact form on our website or reach out directly to Dennis at dennis.suhari@micayu.ai. He will respond with enrollment details and payment information.";
+      return "To register for the 'Einführung in Enterprise Architektur' course or inquire about Data & AI Coaching services, please fill out the contact form on our website or reach out directly to Dennis at dennis.suhari@micayu. He will respond with enrollment details and payment information.";
     }
 
     // Default response
-    return "I'd be happy to help you with information about Dennis Suhari's enterprise architecture services, the online course, or general questions about enterprise architecture. You can also contact Dennis directly at dennis.suhari@micayu.ai for personalized assistance.";
+    return "I'd be happy to help you with information about Dennis Suhari's enterprise architecture services, the online course, or general questions about enterprise architecture. You can also contact Dennis directly at dennis.suhari@micayu for personalized assistance.";
   };
 
   const handleSendMessage = async () => {
@@ -161,7 +161,7 @@ export default function ChatWidget() {
               <CardHeader className="bg-primary text-white rounded-t-lg">
                 <CardTitle className="flex items-center text-lg">
                   <Bot className="h-5 w-5 mr-2" />
-                  micayu.ai Assistant
+                  micayu Assistant
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-0">

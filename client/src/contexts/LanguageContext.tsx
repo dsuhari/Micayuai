@@ -129,7 +129,7 @@ const translations = {
     
     // Course Access
     'course_access.title': 'Enterprise Architecture Kurs',
-    'course_access.subtitle': 'Dennis Suhari - micayu.ai',
+    'course_access.subtitle': 'Dennis Suhari - micayu',
     'course_access.login_title': 'Kurs-Anmeldung',
     'course_access.login_desc': 'Melden Sie sich an, um auf den Enterprise Architecture Kurs zuzugreifen',
     'course_access.email_label': 'E-Mail-Adresse',
@@ -279,7 +279,7 @@ const translations = {
     
     // Course Access
     'course_access.title': 'Enterprise Architecture Course',
-    'course_access.subtitle': 'Dennis Suhari - micayu.ai',
+    'course_access.subtitle': 'Dennis Suhari - micayu',
     'course_access.login_title': 'Course Login',
     'course_access.login_desc': 'Sign in to access the Enterprise Architecture course',
     'course_access.email_label': 'Email Address',

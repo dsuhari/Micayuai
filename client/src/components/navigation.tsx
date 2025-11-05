@@ -36,7 +36,7 @@ export default function Navigation() {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <div className="text-2xl font-bold text-primary">micayu.ai</div>
+            <div className="text-2xl font-bold text-primary">micayu</div>
           </div>
           
           {/* Desktop Navigation */}

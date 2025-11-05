@@ -27,12 +27,12 @@ Message:
 ${params.message}
 
 ---
-This email was sent from the micayu.ai course enrollment form.
+This email was sent from the micayu course enrollment form.
     `.trim();
 
     await mailService.send({
       to: 'd.suhari@icloud.com',
-      from: 'noreply@micayu.ai', // This should be verified in SendGrid
+      from: 'noreply@micayu', // This should be verified in SendGrid
       subject: `New Course Enrollment Inquiry from ${params.name}`,
       text: emailBody,
       html: emailBody.replace(/\n/g, '<br>')

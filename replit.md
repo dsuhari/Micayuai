@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is a full-stack web application for micayu.ai, showcasing Dennis Suhari's Enterprise Architecture expertise through an online course and published book. The platform features a modern React frontend, Express.js backend, PostgreSQL database with Drizzle ORM, and integrates PayPal for course payments, ElevenLabs Voice Agent for conversational AI support, and SendGrid for email communications.
+This is a full-stack web application for micayu, showcasing Dennis Suhari's Enterprise Architecture expertise through an online course and published book. The platform features a modern React frontend, Express.js backend, PostgreSQL database with Drizzle ORM, and integrates PayPal for course payments, ElevenLabs Voice Agent for conversational AI support, and SendGrid for email communications.
 
 ## User Preferences
 
