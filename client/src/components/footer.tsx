@@ -44,67 +44,44 @@ export default function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
             viewport={{ once: true }}
-            className="mt-12 grid grid-cols-2 gap-8 xl:mt-0 xl:col-span-2"
+            className="mt-12 xl:mt-0 xl:col-span-2"
           >
-            <div className="md:grid md:grid-cols-2 md:gap-8">
-              <div>
-                <h3 className="text-sm font-semibold text-slate-300 tracking-wider uppercase">Services</h3>
-                <ul className="mt-4 space-y-4">
-                  <li>
-                    <button 
-                      onClick={() => scrollToSection('services')}
-                      className="text-base text-slate-400 hover:text-slate-300 transition-colors"
-                    >
-                      Enterprise Architecture Training
-                    </button>
-                  </li>
-                  <li>
-                    <button 
-                      onClick={() => scrollToSection('services')}
-                      className="text-base text-slate-400 hover:text-slate-300 transition-colors"
-                    >
-                      Data & AI Coaching
-                    </button>
-                  </li>
-                </ul>
-              </div>
-              <div className="mt-12 md:mt-0">
-                <h3 className="text-sm font-semibold text-slate-300 tracking-wider uppercase">Company</h3>
-                <ul className="mt-4 space-y-4">
-                  <li>
-                    <button 
-                      onClick={() => scrollToSection('about')}
-                      className="text-base text-slate-400 hover:text-slate-300 transition-colors"
-                    >
-                      About
-                    </button>
-                  </li>
-                  <li>
-                    <button 
-                      onClick={() => scrollToSection('portfolio')}
-                      className="text-base text-slate-400 hover:text-slate-300 transition-colors"
-                    >
-                      Portfolio
-                    </button>
-                  </li>
-                  <li>
-                    <button 
-                      onClick={() => scrollToSection('book')}
-                      className="text-base text-slate-400 hover:text-slate-300 transition-colors"
-                    >
-                      Book
-                    </button>
-                  </li>
-                  <li>
-                    <button 
-                      onClick={() => scrollToSection('contact')}
-                      className="text-base text-slate-400 hover:text-slate-300 transition-colors"
-                    >
-                      Contact
-                    </button>
-                  </li>
-                </ul>
-              </div>
+            <div>
+              <h3 className="text-sm font-semibold text-slate-300 tracking-wider uppercase">Company</h3>
+              <ul className="mt-4 space-y-4">
+                <li>
+                  <button 
+                    onClick={() => scrollToSection('about')}
+                    className="text-base text-slate-400 hover:text-slate-300 transition-colors"
+                  >
+                    About
+                  </button>
+                </li>
+                <li>
+                  <button 
+                    onClick={() => scrollToSection('portfolio')}
+                    className="text-base text-slate-400 hover:text-slate-300 transition-colors"
+                  >
+                    Portfolio
+                  </button>
+                </li>
+                <li>
+                  <button 
+                    onClick={() => scrollToSection('book')}
+                    className="text-base text-slate-400 hover:text-slate-300 transition-colors"
+                  >
+                    Book
+                  </button>
+                </li>
+                <li>
+                  <button 
+                    onClick={() => scrollToSection('contact')}
+                    className="text-base text-slate-400 hover:text-slate-300 transition-colors"
+                  >
+                    Contact
+                  </button>
+                </li>
+              </ul>
             </div>
           </motion.div>
         </div>
