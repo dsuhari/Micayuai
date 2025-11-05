@@ -250,36 +250,109 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Video upload endpoint with file handling
-  app.post("/api/videos/upload", upload.single('video'), async (req, res) => {
-    try {
-      if (!req.file) {
-        return res.status(400).json({ success: false, message: "Keine Video-Datei hochgeladen" });
+  app.post("/api/videos/upload", (req, res) => {
+    upload.single('video')(req, res, async (err) => {
+      try {
+        // Handle Multer errors
+        if (err) {
+          console.error("Multer upload error:", err);
+          
+          if (err.code === 'LIMIT_FILE_SIZE') {
+            return res.status(413).json({ 
+              success: false, 
+              code: 'FILE_TOO_LARGE',
+              message: "Die Video-Datei ist zu groß. Maximale Größe: 500 MB" 
+            });
+          }
+          
+          if (err.message === 'Nur Video-Dateien sind erlaubt!') {
+            return res.status(400).json({ 
+              success: false,
+              code: 'INVALID_FILE_TYPE', 
+              message: err.message 
+            });
+          }
+          
+          return res.status(500).json({ 
+            success: false,
+            code: 'UPLOAD_ERROR', 
+            message: "Fehler beim Hochladen: " + err.message 
+          });
+        }
+
+        if (!req.file) {
+          return res.status(400).json({ 
+            success: false,
+            code: 'NO_FILE', 
+            message: "Keine Video-Datei hochgeladen" 
+          });
+        }
+
+        const { title, description, moduleNumber, price } = req.body;
+        
+        if (!title) {
+          // Clean up uploaded file if validation fails
+          const filePath = path.join(uploadDir, req.file.filename);
+          if (fs.existsSync(filePath)) {
+            fs.unlinkSync(filePath);
+          }
+          
+          return res.status(400).json({ 
+            success: false,
+            code: 'MISSING_TITLE', 
+            message: "Titel ist erforderlich" 
+          });
+        }
+
+        const fileSize = Math.round(req.file.size / (1024 * 1024)) + " MB";
+        
+        const videoData = {
+          title,
+          description: description || "",
+          filename: req.file.filename,
+          fileSize,
+          duration: "", // Will be filled later
+          moduleNumber: moduleNumber || "",
+          price: price || "",
+        };
+
+        const video = await storage.createVideo(videoData);
+        res.json({ success: true, video });
+      } catch (error: any) {
+        console.error("Video upload error:", error);
+        
+        // Clean up uploaded file on database error
+        if (req.file) {
+          const filePath = path.join(uploadDir, req.file.filename);
+          if (fs.existsSync(filePath)) {
+            fs.unlinkSync(filePath);
+          }
+        }
+        
+        // Handle specific error types
+        if (error.code === 'ETIMEDOUT' || error.code === 'ECONNRESET') {
+          return res.status(408).json({ 
+            success: false,
+            code: 'TIMEOUT', 
+            message: "Upload-Timeout: Die Datei ist möglicherweise zu groß oder die Verbindung zu langsam" 
+          });
+        }
+        
+        if (error.code === 'ENOSPC') {
+          return res.status(507).json({ 
+            success: false,
+            code: 'NO_SPACE', 
+            message: "Nicht genügend Speicherplatz auf dem Server" 
+          });
+        }
+        
+        res.status(500).json({ 
+          success: false,
+          code: 'DATABASE_ERROR', 
+          message: "Fehler beim Speichern des Videos in der Datenbank" 
+        });
       }
-
-      const { title, description, moduleNumber, price } = req.body;
-      
-      if (!title) {
-        return res.status(400).json({ success: false, message: "Titel ist erforderlich" });
-      }
-
-      const fileSize = Math.round(req.file.size / (1024 * 1024)) + " MB";
-      
-      const videoData = {
-        title,
-        description: description || "",
-        filename: req.file.filename,
-        fileSize,
-        duration: "", // Will be filled later
-        moduleNumber: moduleNumber || "",
-        price: price || "",
-      };
-
-      const video = await storage.createVideo(videoData);
-      res.json(video);
-    } catch (error) {
-      console.error("Video upload error:", error);
-      res.status(500).json({ success: false, message: "Fehler beim Hochladen des Videos" });
-    }
+    });
   });
 
   // Regular video endpoint for metadata only
