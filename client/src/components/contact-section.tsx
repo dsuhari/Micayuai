@@ -65,15 +65,7 @@ export default function ContactSection() {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl font-bold text-slate-900 sm:text-4xl">
-              Ready to Get Started?
-            </h2>
-            <div className="mt-3">
-              <p className="text-lg text-slate-600">
-                Inquire about our online course or book. Contact us to discuss your needs.
-              </p>
-            </div>
-            <div className="mt-9 space-y-6">
+            <div className="space-y-6">
               <div className="flex">
                 <div className="flex-shrink-0">
                   <Phone className="h-6 w-6 text-slate-400" />
