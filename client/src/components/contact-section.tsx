@@ -1,158 +1,65 @@
-import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation } from "@tanstack/react-query";
-import { insertContactSubmissionSchema } from "@shared/schema";
-import type { InsertContactSubmission } from "@shared/schema";
-import { apiRequest } from "@/lib/queryClient";
-import { useToast } from "@/hooks/use-toast";
-import { Phone, Mail, MapPin } from "lucide-react";
+import { Phone } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function ContactSection() {
-  const { toast } = useToast();
-  
-  const form = useForm<InsertContactSubmission>({
-    resolver: zodResolver(insertContactSubmissionSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      company: null,
-      service: "",
-      message: "",
-    },
-  });
-
-  const contactMutation = useMutation({
-    mutationFn: async (data: InsertContactSubmission) => {
-      const response = await apiRequest("/api/contact", "POST", data);
-      return response.json();
-    },
-    onSuccess: (data) => {
-      toast({
-        title: "Success!",
-        description: data.message,
-      });
-      form.reset();
-    },
-    onError: (error: any) => {
-      console.error("Contact form error:", error);
-      toast({
-        title: "Fehler beim Senden",
-        description: error.message || "Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
-        variant: "destructive",
-      });
-    },
-  });
-
-  const onSubmit = (data: InsertContactSubmission) => {
-    contactMutation.mutate(data);
+  const handleCallAgent = () => {
+    // Scroll to bottom to make the voice agent visible
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    
+    // Trigger a click on the voice agent button after a short delay
+    setTimeout(() => {
+      const voiceAgentButton = document.querySelector('[data-testid="button-voice-agent-toggle"]') as HTMLButtonElement;
+      if (voiceAgentButton) {
+        voiceAgentButton.click();
+      }
+    }, 500);
   };
 
   return (
-    <section id="contact" className="py-16 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-lg mx-auto">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
-            <Card>
-              <CardContent className="p-6">
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-                  <div>
-                    <Label htmlFor="name">Full Name</Label>
-                    <Input
-                      id="name"
-                      {...form.register("name")}
-                      placeholder="Your full name"
-                      className="mt-1"
-                    />
-                    {form.formState.errors.name && (
-                      <p className="text-sm text-red-600 mt-1">
-                        {form.formState.errors.name.message}
-                      </p>
-                    )}
-                  </div>
-                  
-                  <div>
-                    <Label htmlFor="email">Email</Label>
-                    <Input
-                      id="email"
-                      type="email"
-                      {...form.register("email")}
-                      placeholder="your.email@company.com"
-                      className="mt-1"
-                    />
-                    {form.formState.errors.email && (
-                      <p className="text-sm text-red-600 mt-1">
-                        {form.formState.errors.email.message}
-                      </p>
-                    )}
-                  </div>
-                  
-                  <div>
-                    <Label htmlFor="company">Company</Label>
-                    <Input
-                      id="company"
-                      {...form.register("company")}
-                      placeholder="Your company name"
-                      className="mt-1"
-                      value={form.watch("company") || ""}
-                      onChange={(e) => form.setValue("company", e.target.value || null)}
-                    />
-                  </div>
-                  
-                  <div>
-                    <Label htmlFor="service">Service Interest</Label>
-                    <Select onValueChange={(value) => form.setValue("service", value)}>
-                      <SelectTrigger className="mt-1">
-                        <SelectValue placeholder="Select a service" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="course-enrollment">Course Enrollment</SelectItem>
-                        <SelectItem value="book-inquiry">Book Inquiry</SelectItem>
-                        <SelectItem value="general-inquiry">General Inquiry</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  
-                  <div>
-                    <Label htmlFor="message">Message</Label>
-                    <Textarea
-                      id="message"
-                      {...form.register("message")}
-                      placeholder="Tell us about your inquiry..."
-                      rows={4}
-                      className="mt-1"
-                    />
-                    {form.formState.errors.message && (
-                      <p className="text-sm text-red-600 mt-1">
-                        {form.formState.errors.message.message}
-                      </p>
-                    )}
-                  </div>
-                  
-                  <Button
-                    type="submit"
-                    disabled={contactMutation.isPending}
-                    className="w-full bg-primary hover:bg-secondary"
-                  >
-                    {contactMutation.isPending ? "Sending..." : "Send Inquiry"}
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
-          </motion.div>
-        </div>
+    <section id="contact" className="py-24 bg-gradient-to-br from-blue-50 to-indigo-50">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="text-center"
+        >
+          <Card className="border-2 border-primary/20 shadow-2xl">
+            <CardContent className="p-12">
+              <div className="flex flex-col items-center space-y-8">
+                <div className="w-24 h-24 bg-primary rounded-full flex items-center justify-center">
+                  <Phone className="h-12 w-12 text-white" />
+                </div>
+                
+                <div className="space-y-4">
+                  <h2 className="text-4xl font-bold text-slate-900">
+                    Get in Touch
+                  </h2>
+                  <p className="text-xl text-slate-600 max-w-2xl">
+                    Have questions about our Enterprise Architecture course or book? Talk to our AI assistant for instant answers.
+                  </p>
+                </div>
+
+                <Button
+                  onClick={handleCallAgent}
+                  size="lg"
+                  className="text-xl px-12 py-8 h-auto bg-primary hover:bg-secondary transition-all transform hover:scale-105"
+                  data-testid="button-call-agent"
+                >
+                  <Phone className="h-6 w-6 mr-3" />
+                  Call our Micayu Agent
+                </Button>
+
+                <p className="text-sm text-slate-500">
+                  Click to start a voice conversation with our AI assistant
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        </motion.div>
       </div>
     </section>
   );
