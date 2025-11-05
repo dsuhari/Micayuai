@@ -58,51 +58,15 @@ export default function ContactSection() {
   return (
     <section id="contact" className="py-16 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-lg mx-auto md:max-w-none md:grid md:grid-cols-2 md:gap-8">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
-            <div className="space-y-6">
-              <div className="flex">
-                <div className="flex-shrink-0">
-                  <Phone className="h-6 w-6 text-slate-400" />
-                </div>
-                <div className="ml-3 text-base text-slate-600">
-                  <p>+49 157 82207391</p>
-                </div>
-              </div>
-              <div className="flex">
-                <div className="flex-shrink-0">
-                  <Mail className="h-6 w-6 text-slate-400" />
-                </div>
-                <div className="ml-3 text-base text-slate-600">
-                  <p>dennis.suhari@micayu.ai</p>
-                </div>
-              </div>
-              <div className="flex">
-                <div className="flex-shrink-0">
-                  <MapPin className="h-6 w-6 text-slate-400" />
-                </div>
-                <div className="ml-3 text-base text-slate-600">
-                  <p>Sarstedt, Germany</p>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-          
+        <div className="max-w-lg mx-auto">
           <motion.div 
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="mt-12 sm:mt-16 md:mt-0"
           >
             <Card>
               <CardContent className="p-6">
-                <h3 className="text-lg font-medium text-slate-900 mb-6">Contact Information</h3>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                   <div>
                     <Label htmlFor="name">Full Name</Label>
