@@ -186,10 +186,10 @@ export default function VoiceAgent() {
             <div className="bg-primary text-white p-4">
               <h3 className="text-lg font-semibold flex items-center">
                 <Phone className="h-5 w-5 mr-2" />
-                Voice Agent
+                Micayu Voice Agent
               </h3>
               <p className="text-sm text-white/80 mt-1">
-                Talk to our AI assistant about Enterprise Architecture services and courses
+                Talk to our AI assistence about our book and our upcoming Enterprise Architecture course
               </p>
             </div>
             
