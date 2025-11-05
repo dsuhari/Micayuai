@@ -1,7 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function HeroSection() {
+  const { t } = useLanguage();
+  
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -21,8 +24,7 @@ export default function HeroSection() {
                 transition={{ duration: 0.8 }}
                 className="text-4xl tracking-tight font-bold text-slate-900 sm:text-5xl md:text-6xl"
               >
-                <span className="block xl:inline">Enterprise Architecture</span>
-                <span className="block text-primary xl:inline"> Course</span>
+                <span className="block xl:inline">{t('hero.title')}</span>
               </motion.h1>
               <motion.p 
                 initial={{ opacity: 0, y: 20 }}
@@ -30,7 +32,7 @@ export default function HeroSection() {
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="mt-3 text-base text-slate-600 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0"
               >
-                Our comprehensive Enterprise Architecture course is currently in development. Stay tuned for updates on this exciting learning opportunity.
+                {t('hero.description')}
               </motion.p>
               <motion.div 
                 initial={{ opacity: 0, y: 20 }}
@@ -40,10 +42,10 @@ export default function HeroSection() {
               >
                 <div className="rounded-md shadow">
                   <Button
-                    onClick={() => scrollToSection('course')}
+                    onClick={() => scrollToSection('course-payment')}
                     className="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-primary hover:bg-secondary md:py-4 md:text-lg md:px-10 transition-colors"
                   >
-                    Coming Soon
+                    {t('hero.enroll')}
                   </Button>
                 </div>
                 <div className="mt-3 sm:mt-0 sm:ml-3">
@@ -52,7 +54,7 @@ export default function HeroSection() {
                     onClick={() => scrollToSection('about')}
                     className="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-primary bg-slate-100 hover:bg-slate-200 md:py-4 md:text-lg md:px-10 transition-colors"
                   >
-                    Learn More
+                    {t('hero.learn_more')}
                   </Button>
                 </div>
               </motion.div>
