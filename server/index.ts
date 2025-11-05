@@ -39,6 +39,13 @@ app.use((req, res, next) => {
 (async () => {
   const server = await registerRoutes(app);
 
+  // Configure server timeouts for large file uploads (e.g., 200MB videos)
+  // Default Node.js timeout is ~2 minutes, which is too short for large uploads
+  // Note: headersTimeout must be greater than keepAliveTimeout for keep-alive connections
+  server.requestTimeout = 20 * 60 * 1000; // 20 minutes for the entire request
+  server.keepAliveTimeout = 19 * 60 * 1000; // 19 minutes keep-alive
+  server.headersTimeout = 20 * 60 * 1000; // 20 minutes for headers (must exceed keepAliveTimeout)
+
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;
     const message = err.message || "Internal Server Error";
