@@ -55,18 +55,6 @@ export default function Navigation() {
                 {t('nav.services')}
               </button>
               <button 
-                onClick={() => scrollToSection('course')}
-                className="text-slate-600 hover:text-primary px-3 py-2 text-sm font-medium transition-colors"
-              >
-                {t('nav.course')}
-              </button>
-              <button 
-                onClick={() => scrollToSection('course-payment')}
-                className="text-slate-600 hover:text-primary px-3 py-2 text-sm font-medium transition-colors"
-              >
-                {t('nav.registration')}
-              </button>
-              <button 
                 onClick={() => scrollToSection('about')}
                 className="text-slate-600 hover:text-primary px-3 py-2 text-sm font-medium transition-colors"
               >
@@ -79,11 +67,6 @@ export default function Navigation() {
                 {t('nav.contact')}
               </Button>
               <LanguageSwitcher />
-              <Link href="/course">
-                <Button variant="outline" size="sm" className="ml-2">
-                  Kurs-Zugang
-                </Button>
-              </Link>
               <Link href="/login">
                 <Button variant="outline" size="sm" className="ml-2">
                   Admin Login
@@ -123,18 +106,6 @@ export default function Navigation() {
               {t('nav.services')}
             </button>
             <button 
-              onClick={() => scrollToSection('course')}
-              className="text-slate-600 hover:text-primary block px-3 py-2 text-base font-medium w-full text-left"
-            >
-              {t('nav.course')}
-            </button>
-            <button 
-              onClick={() => scrollToSection('registration')}
-              className="text-slate-600 hover:text-primary block px-3 py-2 text-base font-medium w-full text-left"
-            >
-              Register
-            </button>
-            <button 
               onClick={() => scrollToSection('about')}
               className="text-slate-600 hover:text-primary block px-3 py-2 text-base font-medium w-full text-left"
             >
@@ -149,11 +120,6 @@ export default function Navigation() {
             <div className="px-3 py-2">
               <LanguageSwitcher />
             </div>
-            <Link href="/course">
-              <Button variant="outline" className="mt-2 w-full">
-                Kurs-Zugang
-              </Button>
-            </Link>
             <Link href="/login">
               <Button variant="outline" className="mt-2 w-full">
                 Admin Login

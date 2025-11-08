@@ -3,7 +3,6 @@ import HeroSection from "@/components/hero-section";
 import ServicesOverview from "@/components/services-overview";
 import AboutSection from "@/components/about-section";
 import BookSection from "@/components/book-section";
-import CoursePayment from "@/components/course-payment";
 import ContactSection from "@/components/contact-section";
 import Footer from "@/components/footer";
 import VoiceAgent from "@/components/voice-agent";
@@ -16,7 +15,6 @@ export default function Home() {
       <ServicesOverview />
       <AboutSection />
       <BookSection />
-      <CoursePayment />
       <ContactSection />
       <Footer />
       <VoiceAgent />
