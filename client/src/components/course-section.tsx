@@ -1,10 +1,8 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Clock, Users, Award, CheckCircle } from "lucide-react";
+import { Clock } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import DifficultyIndicator from "./difficulty-indicator";
 
 export default function CourseSection() {
   const { t } = useLanguage();
