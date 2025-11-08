@@ -32,7 +32,7 @@ This email was sent from the micayu course enrollment form.
 
     await mailService.send({
       to: 'd.suhari@icloud.com',
-      from: 'noreply@micayu', // This should be verified in SendGrid
+      from: 'dennis@micayu.com', // Verified sender in SendGrid
       subject: `New Course Enrollment Inquiry from ${params.name}`,
       text: emailBody,
       html: emailBody.replace(/\n/g, '<br>')
