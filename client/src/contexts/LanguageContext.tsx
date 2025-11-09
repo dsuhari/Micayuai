@@ -176,7 +176,7 @@ const translations = {
     // Hero Section
     'hero.title': 'Learn Enterprise Architecture',
     'hero.subtitle': 'Book and E-Learning Course',
-    'hero.description': 'Learn Enterprise Architecture through our published book and comprehensive online course. Practical knowledge from an experienced IT architect with 18 years of industry experience.',
+    'hero.description': 'Learn Enterprise Architecture through our published specialist book and our comprehensive online course. Practice-oriented knowledge from an experienced IT architect with 18 years of industry experience.',
     'hero.enroll': 'View Course',
     'hero.learn_more': 'View Book',
     
