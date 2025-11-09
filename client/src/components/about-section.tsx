@@ -39,7 +39,7 @@ export default function AboutSection() {
             
             <div className="mt-6 space-y-3 text-base text-slate-600">
               <p>
-                <strong>Current Role:</strong> IT Architect Data Science & Analytics at Nord/LB Hannover, where he manages cloud-based analytics platforms using Cloudera CDP, Azure technologies, and AI integration.
+                <strong>Current Role:</strong> IT Architect Data Science & Analytics at Nord/LB Hannover, where he manages cloud-based analytics platforms using Data Fabrics Platform, Azure Technology, Azure OpenAI, Copilot Studio on Power Platform.
               </p>
               <p>
                 <strong>Teaching Experience:</strong> Part-time lecturer at Leibniz Fachschule Hannover, teaching "Introduction to Enterprise Architecture Management" in the Business Informatics program since 2018.

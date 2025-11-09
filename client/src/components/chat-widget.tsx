@@ -84,7 +84,7 @@ export default function ChatWidget() {
 
     // Data & AI questions
     if (message.includes("data") || message.includes("ai") || message.includes("artificial intelligence") || message.includes("analytics")) {
-      return "Dennis specializes in Data Science & Analytics, working with cloud-based platforms like Cloudera CDP and Azure technologies. His Data & AI Coaching service helps organizations implement effective data analytics solutions and integrate AI technologies into their business processes.";
+      return "Dennis specializes in Data Science & Analytics, working with cloud-based platforms using Data Fabrics Platform, Azure Technology, Azure OpenAI, and Copilot Studio on Power Platform. His Data & AI Coaching service helps organizations implement effective data analytics solutions and integrate AI technologies into their business processes.";
     }
 
     // Registration questions

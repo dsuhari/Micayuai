@@ -56,6 +56,9 @@ This is a full-stack web application for micayu, showcasing Dennis Suhari's Ente
 ### Email Configuration
 - **Sender address**: Configured to use dennis@micayu.com (requires SendGrid domain verification)
 
+### Role Description Update
+- **Dennis's current role**: Updated to mention Data Fabrics Platform, Azure Technology, Azure OpenAI, Copilot Studio on Power Platform (replacing Cloudera CDP reference)
+
 ## Key Components
 
 ### Authentication System
