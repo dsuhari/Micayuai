@@ -3,7 +3,6 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { useLanguage } from "@/contexts/LanguageContext";
-import LanguageSwitcher from "./language-switcher";
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -72,7 +71,6 @@ export default function Navigation() {
               >
                 {t('nav.contact')}
               </Button>
-              <LanguageSwitcher />
               <Link href="/login">
                 <Button variant="outline" size="sm" className="ml-2">
                   Admin Login
@@ -129,9 +127,6 @@ export default function Navigation() {
             >
               {t('nav.contact')}
             </Button>
-            <div className="px-3 py-2">
-              <LanguageSwitcher />
-            </div>
             <Link href="/login">
               <Button variant="outline" className="mt-2 w-full">
                 Admin Login
