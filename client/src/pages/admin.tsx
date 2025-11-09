@@ -157,8 +157,8 @@ export default function Admin() {
                                     {submission.service === "data-ai-coaching" 
                                       ? "Data & AI Coaching"
                                       : submission.service === "course-enrollment"
-                                      ? "Kurs Anmeldung"
-                                      : "Allgemeine Anfrage"
+                                      ? "Course Enrollment"
+                                      : "General Inquiry"
                                     }
                                   </Badge>
                                 </div>
@@ -189,7 +189,7 @@ export default function Admin() {
                   ) : (
                     <div className="text-center py-8">
                       <Mail className="h-12 w-12 mx-auto text-slate-400 mb-4" />
-                      <p className="text-slate-600">Noch keine Kontaktanfragen eingegangen.</p>
+                      <p className="text-slate-600">No contact inquiries received yet.</p>
                     </div>
                   )}
                 </CardContent>

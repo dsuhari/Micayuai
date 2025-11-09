@@ -85,8 +85,8 @@ export default function CourseAccess() {
     onSuccess: (data: any) => {
       console.log("Test login successful, user data:", data);
       toast({
-        title: "Test Login Erfolgreich",
-        description: "Willkommen zum Enterprise Architecture Kurs!",
+        title: "Test Login Successful",
+        description: "Welcome to the Enterprise Architecture Course!",
       });
       setUser(data.user);
       setIsLoggedIn(true);
@@ -95,8 +95,8 @@ export default function CourseAccess() {
     },
     onError: (error: Error) => {
       toast({
-        title: "Test Login Fehlgeschlagen",
-        description: error.message || "Test-Login nicht verfügbar",
+        title: "Test Login Failed",
+        description: error.message || "Test login unavailable",
         variant: "destructive",
       });
     },
@@ -106,8 +106,8 @@ export default function CourseAccess() {
     e.preventDefault();
     if (!email) {
       toast({
-        title: "Fehlende Daten",
-        description: "Bitte geben Sie Ihre E-Mail-Adresse ein",
+        title: "Missing Data",
+        description: "Please enter your email address",
         variant: "destructive",
       });
       return;
@@ -126,8 +126,8 @@ export default function CourseAccess() {
     setIsLoggedIn(false);
     setEmail("");
     toast({
-      title: "Abgemeldet",
-      description: "Sie wurden erfolgreich abgemeldet",
+      title: "Logged Out",
+      description: "You have been successfully logged out",
     });
   };
 
@@ -143,20 +143,20 @@ export default function CourseAccess() {
             <CardHeader className="text-center">
               <CardTitle className="flex items-center justify-center gap-2 text-2xl">
                 <BookOpen className="w-8 h-8 text-blue-600" />
-                Kurs-Zugang
+                Course Access
               </CardTitle>
               <CardDescription>
-                Melden Sie sich an, um auf den Enterprise Architecture Kurs zuzugreifen
+                Sign in to access the Enterprise Architecture Course
               </CardDescription>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleLogin} className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="email">E-Mail-Adresse</Label>
+                  <Label htmlFor="email">Email Address</Label>
                   <Input
                     id="email"
                     type="email"
-                    placeholder="Ihre E-Mail-Adresse eingeben"
+                    placeholder="Enter your email address"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     disabled={loginMutation.isPending}
@@ -167,14 +167,14 @@ export default function CourseAccess() {
                   className="w-full"
                   disabled={loginMutation.isPending}
                 >
-                  {loginMutation.isPending ? "Anmelden..." : "Mit E-Mail anmelden"}
+                  {loginMutation.isPending ? "Signing in..." : "Sign in with Email"}
                 </Button>
               </form>
               
               <div className="mt-6 p-4 bg-amber-50 rounded-lg border border-amber-200">
-                <h4 className="font-semibold mb-2 text-amber-800">Test-Zugang:</h4>
+                <h4 className="font-semibold mb-2 text-amber-800">Test Access:</h4>
                 <p className="text-sm text-amber-700 mb-3">
-                  Für Testzwecke können Sie sich mit der Test-E-Mail anmelden
+                  For testing purposes, you can sign in with the test email
                 </p>
                 <Button
                   onClick={handleTestLogin}
@@ -182,7 +182,7 @@ export default function CourseAccess() {
                   className="w-full"
                   disabled={testLoginMutation.isPending}
                 >
-                  {testLoginMutation.isPending ? "Test-Login..." : "Test-Login (test@test.com)"}
+                  {testLoginMutation.isPending ? "Test Login..." : "Test Login (test@test.com)"}
                 </Button>
               </div>
             </CardContent>

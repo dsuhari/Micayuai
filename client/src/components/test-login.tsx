@@ -25,8 +25,8 @@ export default function TestLogin({ onSuccess }: TestLoginProps) {
     },
     onSuccess: (data: any) => {
       toast({
-        title: "Login Erfolgreich",
-        description: "Test-Zugang gewährt. Weiterleitung zum Kurs...",
+        title: "Login Successful",
+        description: "Test access granted. Redirecting to course...",
       });
       localStorage.setItem("testUser", JSON.stringify(data.user));
       localStorage.setItem("hasTestAccess", "true");
@@ -42,8 +42,8 @@ export default function TestLogin({ onSuccess }: TestLoginProps) {
     },
     onError: (error: Error) => {
       toast({
-        title: "Login Fehlgeschlagen",
-        description: error.message || "Ungültige Test-Anmeldedaten",
+        title: "Login Failed",
+        description: error.message || "Invalid test credentials",
         variant: "destructive",
       });
     },
@@ -53,8 +53,8 @@ export default function TestLogin({ onSuccess }: TestLoginProps) {
     e.preventDefault();
     if (!username || !password) {
       toast({
-        title: "Fehlende Daten",
-        description: "Bitte geben Sie Benutzername und Passwort ein",
+        title: "Missing Data",
+        description: "Please enter username and password",
         variant: "destructive",
       });
       return;
@@ -67,16 +67,16 @@ export default function TestLogin({ onSuccess }: TestLoginProps) {
       <CardHeader className="text-center">
         <CardTitle className="flex items-center justify-center gap-2">
           <LogIn className="w-5 h-5" />
-          Test-Zugang
+          Test Access
         </CardTitle>
         <CardDescription>
-          Direkter Kurs-Zugang für Testzwecke
+          Direct course access for testing purposes
         </CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="username">Benutzername</Label>
+            <Label htmlFor="username">Username</Label>
             <Input
               id="username"
               type="text"
@@ -87,7 +87,7 @@ export default function TestLogin({ onSuccess }: TestLoginProps) {
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="password">Passwort</Label>
+            <Label htmlFor="password">Password</Label>
             <Input
               id="password"
               type="password"
@@ -102,13 +102,13 @@ export default function TestLogin({ onSuccess }: TestLoginProps) {
             className="w-full"
             disabled={loginMutation.isPending}
           >
-            {loginMutation.isPending ? "Anmelden..." : "Test-Login"}
+            {loginMutation.isPending ? "Signing in..." : "Test Login"}
           </Button>
         </form>
         <div className="mt-4 p-3 bg-blue-50 rounded-lg text-sm text-blue-700">
-          <strong>Test-Anmeldedaten:</strong><br />
-          Benutzername: test<br />
-          Passwort: test
+          <strong>Test Credentials:</strong><br />
+          Username: test<br />
+          Password: test
         </div>
       </CardContent>
     </Card>

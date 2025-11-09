@@ -45,7 +45,7 @@ export default function AboutSection() {
                 <strong>Teaching Experience:</strong> Part-time lecturer at Leibniz Fachschule Hannover, teaching "Introduction to Enterprise Architecture Management" in the Business Informatics program since 2018.
               </p>
               <p>
-                <strong>Published Author:</strong> "Enterprise Architektur entschlüsselt" (Springer Vieweg, 2024) - a comprehensive practical guide to enterprise architecture fundamentals and applications.
+                <strong>Published Author:</strong> "Enterprise Architecture Decoded" (Springer Vieweg, 2024) - a comprehensive practical guide to enterprise architecture fundamentals and applications.
               </p>
               <p>
                 <strong>Professional Network:</strong> Connect with Dennis on <a href="https://www.linkedin.com/in/dennis-suhari/" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-primary/80 font-medium">LinkedIn</a> for insights on enterprise architecture and data analytics.

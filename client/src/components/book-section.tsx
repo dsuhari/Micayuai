@@ -44,7 +44,7 @@ export default function BookSection() {
                   <img 
                     className="h-full w-full object-contain bg-white p-8" 
                     src={bookCover}
-                    alt="Enterprise Architecture entschlüsselt book cover"
+                    alt="Enterprise Architecture Decoded book cover"
                   />
                 </div>
                 
@@ -57,11 +57,11 @@ export default function BookSection() {
                   </div>
                   
                   <h3 className="text-2xl font-bold text-slate-900 mb-4">
-                    Enterprise Architektur entschlüsselt
+                    Enterprise Architecture Decoded
                   </h3>
                   
                   <p className="text-lg text-slate-600 mb-4">
-                    Ein Praxisorientierter Leitfaden von den Grundlagen bis zur Anwendung
+                    A Practical Guide from Foundations to Application
                   </p>
                   
                   <div className="flex items-center mb-4">

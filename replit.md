@@ -6,7 +6,9 @@ This is a full-stack web application for micayu, showcasing Dennis Suhari's Ente
 
 ## User Preferences
 
-Preferred communication style: Simple, everyday language.
+- **Preferred communication style**: Simple, everyday language
+- **Language**: English-only (no language switching functionality)
+- **Email sender**: All emails should be sent from dennis@micayu.com (requires SendGrid verification)
 
 ## System Architecture
 
@@ -18,7 +20,7 @@ Preferred communication style: Simple, everyday language.
 - **State Management**: TanStack Query (React Query) for server state management
 - **Form Handling**: React Hook Form with Zod validation
 - **Animations**: Framer Motion for smooth UI animations
-- **Internationalization**: Custom language context supporting German, English, and simplified German
+- **Internationalization**: English-only language context (translation infrastructure preserved via `t()` function for potential future use)
 
 ### Backend Architecture
 - **Runtime**: Node.js with Express.js framework
@@ -39,6 +41,20 @@ Preferred communication style: Simple, everyday language.
   - `videos`: Course content with metadata and difficulty levels
   - `purchases`: Purchase records linking customers to videos
   - `modules`: Course module structure and ordering
+
+## Recent Changes (November 2025)
+
+### English-Only Implementation
+- **Complete translation to English**: All user-facing content converted from German to English
+- **Book title**: Changed from "Enterprise Architektur entschlüsselt" to "Enterprise Architecture Decoded" (English reference title for the German published book)
+- **Course title**: "Introduction to Enterprise Architecture" throughout the application
+- **Language switcher removed**: No language toggle in navigation (desktop or mobile)
+- **Chat widget**: All German trigger words and responses removed, fully English responses
+- **Course section**: Changed to "Coming Soon" message without registration/payment functionality
+- **Admin components**: Partially translated to English (some admin-only components still contain German text)
+
+### Email Configuration
+- **Sender address**: Configured to use dennis@micayu.com (requires SendGrid domain verification)
 
 ## Key Components
 

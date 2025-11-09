@@ -38,27 +38,27 @@ export default function ChatWidget() {
     const message = userMessage.toLowerCase();
 
     // Course-related questions
-    if (message.includes("course") || message.includes("kurs") || message.includes("einführung") || message.includes("curriculum") || message.includes("modules")) {
+    if (message.includes("course") || message.includes("curriculum") || message.includes("modules")) {
       return "The 'Introduction to Enterprise Architecture' course is offered for 89 EUR. It features 10 comprehensive modules covering both traditional EA fundamentals (TOGAF, business architecture, governance) and modern technologies (cloud architecture, data architectures, event-driven systems, AI integration). The course includes real-world case studies from the banking sector and practical implementation guidance. You can register through the contact form on our website.";
     }
 
     // Price-related questions
-    if (message.includes("price") || message.includes("cost") || message.includes("preis") || message.includes("kosten")) {
+    if (message.includes("price") || message.includes("cost")) {
       return "The 'Introduction to Enterprise Architecture' course is priced at 89 EUR. For flexible Data & AI Coaching sessions, please contact Dennis directly at dennis.suhari@micayu or +49 157 82207391 for pricing that fits your needs and schedule.";
     }
 
     // About Dennis questions
-    if (message.includes("dennis") || message.includes("who") || message.includes("wer") || message.includes("experience")) {
-      return "Dennis Suhari is an IT Architect with 18 years of experience in enterprise architecture, data integration, and analytics platforms. He currently works at Nord/LB Hannover managing cloud-based analytics platforms. Dennis is also a part-time lecturer at Leibniz Fachschule Hannover and author of 'Enterprise Architektur entschlüsselt' (Springer Vieweg, 2024). You can connect with him on LinkedIn: https://www.linkedin.com/in/dennis-suhari/";
+    if (message.includes("dennis") || message.includes("who") || message.includes("experience")) {
+      return "Dennis Suhari is an IT Architect with 18 years of experience in enterprise architecture, data integration, and analytics platforms. He currently works at Nord/LB Hannover managing cloud-based analytics platforms. Dennis is also a part-time lecturer at Leibniz Fachschule Hannover and author of 'Enterprise Architecture Decoded' (Springer Vieweg, 2024). You can connect with him on LinkedIn: https://www.linkedin.com/in/dennis-suhari/";
     }
 
     // Services questions
-    if (message.includes("services") || message.includes("dienst") || message.includes("coaching")) {
+    if (message.includes("services") || message.includes("coaching")) {
       return "micayu offers Data & AI Coaching - flexible guidance sessions for data analytics and AI initiatives that fit around your schedule. We also provide the 'Introduction to Enterprise Architecture' online course for 89 EUR. Both services are designed to provide practical support based on Dennis's extensive experience in the field.";
     }
 
     // Enterprise Architecture questions
-    if (message.includes("enterprise architecture") || message.includes("ea") || message.includes("architektur")) {
+    if (message.includes("enterprise architecture") || message.includes("ea")) {
       return "Enterprise Architecture is the practice of analyzing, designing, planning, and implementing enterprise analysis to successfully execute business strategies. Modern EA includes traditional frameworks (TOGAF, Zachman) plus contemporary patterns like cloud-native architectures, event-driven systems, data mesh architectures, and AI integration. Dennis specializes in helping organizations design and implement both traditional and modern EA frameworks.";
     }
 
@@ -68,18 +68,18 @@ export default function ChatWidget() {
     }
 
     // Contact questions
-    if (message.includes("contact") || message.includes("kontakt") || message.includes("reach") || message.includes("email")) {
+    if (message.includes("contact") || message.includes("reach") || message.includes("email")) {
       return "You can contact Dennis Suhari at:\n📧 dennis.suhari@micayu\n📞 +49 157 82207391\n📍 Sarstedt, Germany\n💼 LinkedIn: https://www.linkedin.com/in/dennis-suhari/\n\nFor course enrollment or service inquiries, please use the contact form on our website.";
     }
 
     // Location questions
-    if (message.includes("location") || message.includes("where") || message.includes("ort") || message.includes("germany")) {
+    if (message.includes("location") || message.includes("where") || message.includes("germany")) {
       return "micayu is based in Sarstedt, Germany. Dennis Suhari works locally in the Hannover region and also provides online training and coaching services internationally.";
     }
 
     // Book questions
-    if (message.includes("book") || message.includes("buch") || message.includes("published") || message.includes("springer")) {
-      return "Dennis authored 'Enterprise Architektur entschlüsselt' published by Springer Vieweg in 2024. It's a comprehensive practical guide covering enterprise architecture fundamentals and real-world applications, drawing from his extensive experience in the field.";
+    if (message.includes("book") || message.includes("published") || message.includes("springer")) {
+      return "Dennis authored 'Enterprise Architecture Decoded' published by Springer Vieweg in 2024. It's a comprehensive practical guide covering enterprise architecture fundamentals and real-world applications, drawing from his extensive experience in the field.";
     }
 
     // Data & AI questions
@@ -88,7 +88,7 @@ export default function ChatWidget() {
     }
 
     // Registration questions
-    if (message.includes("register") || message.includes("enroll") || message.includes("anmeld") || message.includes("sign up")) {
+    if (message.includes("register") || message.includes("enroll") || message.includes("sign up")) {
       return "To register for the 'Introduction to Enterprise Architecture' course or inquire about Data & AI Coaching services, please fill out the contact form on our website or reach out directly to Dennis at dennis.suhari@micayu. He will respond with enrollment details and payment information.";
     }
 
