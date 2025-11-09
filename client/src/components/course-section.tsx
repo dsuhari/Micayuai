@@ -56,7 +56,7 @@ export default function CourseSection() {
               </div>
               <CardHeader className="text-center pb-4">
                 <CardTitle className="text-2xl font-bold text-slate-900">
-                  Einführung in Enterprise Architektur
+                  Introduction to Enterprise Architecture
                 </CardTitle>
                 <CardDescription className="text-base text-slate-600 mt-2">
                   Comprehensive Enterprise Architecture course in development
