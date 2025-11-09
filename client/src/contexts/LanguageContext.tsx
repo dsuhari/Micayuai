@@ -76,7 +76,7 @@ const translations: Record<string, string> = {
   'about.title': 'About Dennis Suhari',
   'about.description': 'With 18 years of expertise in enterprise architecture, data integration, and advanced analytics platforms, Dennis brings proven experience from leading enterprise transformations at major financial institutions.',
   'about.current_role': 'Current Role',
-  'about.current_role_desc': 'IT Architect Data Science & Analytics at Nord/LB Hannover, managing cloud-based analytics platforms using Data Fabrics Platform, Azure Technology, Azure OpenAI, Copilot Studio on Power Platform.',
+  'about.current_role_desc': 'IT Architect Data Science & Analytics at Nord/LB Hannover, managing Data Science and AI platforms like Data Fabrics Platform, Azure Technology, Azure OpenAI, Copilot Studio on Power Platform.',
   'about.teaching': 'Teaching Experience',
   'about.teaching_desc': 'Part-time lecturer at Leibniz Fachschule Hannover, teaching "Introduction to Enterprise Architecture Management" in the Business Informatics program since 2018.',
   'about.author': 'Published Author',
