@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import dennisProfile from "@assets/250624_142711_3557_1752168398997.jpeg";
+import dennisProfile from "@assets/ElevenLabs_image_google-nano-banana_Bitte die Fr..._2025-11-12T13_23_26_1762953884554.png";
 
 export default function AboutSection() {
   const stats = [
