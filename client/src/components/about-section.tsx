@@ -1,15 +1,7 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import dennisProfile from "@assets/ElevenLabs_image_google-nano-banana_Bitte die Fr..._2025-11-12T13_23_26_1762953884554.png";
 
 export default function AboutSection() {
-  const [showEyes, setShowEyes] = useState(false);
-
-  const handleFaceClick = () => {
-    setShowEyes(true);
-    setTimeout(() => setShowEyes(false), 3000);
-  };
-
   const stats = [
     {
       value: "18",
@@ -92,66 +84,11 @@ export default function AboutSection() {
             className="mt-8 lg:mt-0 flex justify-center"
           >
             <div className="relative">
-              <div 
-                className="relative cursor-pointer"
-                onClick={handleFaceClick}
-                data-testid="dennis-photo"
-              >
-                <img 
-                  src={dennisProfile}
-                  alt="Dennis Suhari - Data & AI Architecture Expert"
-                  className="w-80 h-80 object-cover rounded-full shadow-2xl border-4 border-white"
-                />
-                
-                {/* Animated eyes looking at viewer */}
-                <AnimatePresence>
-                  {showEyes && (
-                    <motion.div 
-                      className="absolute inset-0 flex items-center justify-center pointer-events-none"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                    >
-                      <div className="flex gap-8 -mt-4">
-                        {/* Left eye */}
-                        <motion.div
-                          initial={{ scale: 0 }}
-                          animate={{ scale: 1 }}
-                          transition={{ type: "spring", stiffness: 500, damping: 15 }}
-                          className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg"
-                        >
-                          <motion.div 
-                            className="w-6 h-6 bg-black rounded-full"
-                            initial={{ x: -8, y: -4 }}
-                            animate={{ x: 0, y: 0 }}
-                            transition={{ delay: 0.1, type: "spring", stiffness: 300 }}
-                          >
-                            <div className="w-2 h-2 bg-white rounded-full ml-1 mt-1" />
-                          </motion.div>
-                        </motion.div>
-                        
-                        {/* Right eye */}
-                        <motion.div
-                          initial={{ scale: 0 }}
-                          animate={{ scale: 1 }}
-                          transition={{ type: "spring", stiffness: 500, damping: 15 }}
-                          className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg"
-                        >
-                          <motion.div 
-                            className="w-6 h-6 bg-black rounded-full"
-                            initial={{ x: 8, y: -4 }}
-                            animate={{ x: 0, y: 0 }}
-                            transition={{ delay: 0.1, type: "spring", stiffness: 300 }}
-                          >
-                            <div className="w-2 h-2 bg-white rounded-full ml-1 mt-1" />
-                          </motion.div>
-                        </motion.div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-              
+              <img 
+                src={dennisProfile}
+                alt="Dennis Suhari - Data & AI Architecture Expert"
+                className="w-80 h-80 object-cover rounded-full shadow-2xl border-4 border-white"
+              />
               <div className="absolute -bottom-4 left-1/2 transform -translate-x-1/2 bg-white px-6 py-2 rounded-full shadow-lg border">
                 <p className="text-sm font-semibold text-slate-700">Dennis Suhari</p>
                 <p className="text-xs text-slate-500">Data & AI Architecture Expert</p>
