@@ -71,11 +71,6 @@ export default function Navigation() {
               >
                 {t('nav.contact')}
               </Button>
-              <Link href="/login">
-                <Button variant="outline" size="sm" className="ml-2">
-                  Admin Login
-                </Button>
-              </Link>
             </div>
           </div>
           
@@ -127,11 +122,6 @@ export default function Navigation() {
             >
               {t('nav.contact')}
             </Button>
-            <Link href="/login">
-              <Button variant="outline" className="mt-2 w-full">
-                Admin Login
-              </Button>
-            </Link>
           </div>
         </div>
       )}
