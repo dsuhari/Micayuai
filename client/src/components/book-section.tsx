@@ -111,7 +111,7 @@ export default function BookSection() {
                       </div>
                       <div className="text-right">
                         <div className="text-2xl font-bold text-green-700">€49.99</div>
-                        <div className="text-sm text-green-600">Kindle: €40.11</div>
+                        <div className="text-sm text-green-600">Kindle: €39.99</div>
                       </div>
                     </div>
                     
