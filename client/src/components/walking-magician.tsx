@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import walkingSide from "@assets/generated_images/man_walking_side_view.png";
-import walkingForward from "@assets/generated_images/man_walking_forward_view.png";
-import walkingAngle from "@assets/generated_images/man_walking_angle_view.png";
+import walkingSide from "@assets/generated_images/walking_man_transparent_background.png";
+import walkingForward from "@assets/generated_images/man_walking_front_cutout.png";
+import walkingAngle from "@assets/generated_images/walking_business_man_cutout.png";
 
 export default function WalkingMagician() {
   // Walk through the hallway - moving left to right along a corridor path
@@ -85,7 +85,10 @@ export default function WalkingMagician() {
         <img 
           src={walkingImages[walkFrame]}
           alt="Professional walking through office"
-          className="h-28 w-auto object-contain"
+          className="h-32 w-auto object-contain"
+          style={{
+            mixBlendMode: "multiply",
+          }}
         />
       </motion.div>
     </motion.div>
