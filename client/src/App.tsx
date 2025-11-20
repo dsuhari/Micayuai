@@ -8,6 +8,7 @@ import Home from "@/pages/home";
 import Login from "@/pages/login";
 import Admin from "@/pages/admin";
 import NotFound from "@/pages/not-found";
+import WalkingMagician from "@/components/walking-magician";
 
 function Router() {
   return (
@@ -26,6 +27,7 @@ function App() {
       <LanguageProvider>
         <TooltipProvider>
           <Toaster />
+          <WalkingMagician />
           <Router />
         </TooltipProvider>
       </LanguageProvider>
