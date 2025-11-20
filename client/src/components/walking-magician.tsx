@@ -2,19 +2,16 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
 export default function WalkingMagician() {
-  const [position, setPosition] = useState({ x: 100, y: 100 });
+  // Position as percentage (0-100) of the room image
+  const [position, setPosition] = useState({ x: 20, y: 30 });
   const [direction, setDirection] = useState<"left" | "right">("right");
 
   useEffect(() => {
     const moveInterval = setInterval(() => {
       setPosition((prev) => {
-        // Get full page dimensions including scroll
-        const maxX = Math.max(document.documentElement.scrollWidth, window.innerWidth) - 80;
-        const maxY = Math.max(document.documentElement.scrollHeight, window.innerHeight) - 80;
-        
-        // More dramatic random movement covering the whole page
-        const newX = Math.max(20, Math.min(maxX, prev.x + (Math.random() - 0.5) * 400));
-        const newY = Math.max(20, Math.min(maxY, prev.y + (Math.random() - 0.5) * 400));
+        // Movement range in percentage (10% to 85% to keep within room bounds)
+        const newX = Math.max(10, Math.min(85, prev.x + (Math.random() - 0.5) * 40));
+        const newY = Math.max(15, Math.min(75, prev.y + (Math.random() - 0.5) * 40));
         
         // Update direction based on movement
         if (newX > prev.x) {
@@ -25,29 +22,29 @@ export default function WalkingMagician() {
         
         return { x: newX, y: newY };
       });
-    }, 4000);
+    }, 3500);
 
     return () => clearInterval(moveInterval);
   }, []);
 
   return (
     <motion.div
-      className="fixed z-50 pointer-events-none"
-      animate={{
-        x: position.x,
-        y: position.y,
+      className="absolute z-40 pointer-events-none"
+      style={{
+        left: `${position.x}%`,
+        top: `${position.y}%`,
       }}
       transition={{
-        duration: 3.5,
+        duration: 3,
         ease: "linear",
       }}
     >
       {/* Realistic Magician Character */}
       <div 
-        className="relative text-6xl"
+        className="relative text-5xl"
         style={{
           transform: direction === "left" ? "scaleX(-1)" : "scaleX(1)",
-          filter: "drop-shadow(0 4px 8px rgba(0,0,0,0.3))",
+          filter: "drop-shadow(0 4px 8px rgba(0,0,0,0.5))",
         }}
       >
         {/* Using realistic wizard emoji */}
@@ -55,7 +52,7 @@ export default function WalkingMagician() {
         
         {/* Animated wand with sparkles */}
         <motion.div
-          className="absolute -right-2 top-4 text-2xl"
+          className="absolute -right-2 top-3 text-2xl"
           animate={{
             rotate: [0, -15, 15, 0],
             y: [0, -5, 0],
@@ -75,8 +72,8 @@ export default function WalkingMagician() {
           animate={{
             opacity: [0, 1, 0],
             scale: [0.5, 1.2, 0.5],
-            x: [-20, -40, -60],
-            y: [0, -10, -20],
+            x: [-15, -30, -45],
+            y: [0, -8, -15],
           }}
           transition={{
             duration: 2,
@@ -92,8 +89,8 @@ export default function WalkingMagician() {
           animate={{
             opacity: [0, 0.8, 0],
             scale: [0.3, 1, 0.3],
-            x: [-10, -25, -40],
-            y: [5, 0, -5],
+            x: [-8, -20, -32],
+            y: [4, 0, -4],
           }}
           transition={{
             duration: 2,

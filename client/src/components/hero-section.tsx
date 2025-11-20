@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
+import WalkingMagician from "@/components/walking-magician";
 
 export default function HeroSection() {
   const { t } = useLanguage();
@@ -62,12 +63,13 @@ export default function HeroSection() {
           </main>
         </div>
       </div>
-      <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2">
+      <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2 relative">
         <img 
           className="h-56 w-full object-cover sm:h-72 md:h-96 lg:w-full lg:h-full" 
           src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80" 
           alt="Modern Asian-designed office environment with clean workspace and professional setup"
         />
+        <WalkingMagician />
       </div>
     </section>
   );
