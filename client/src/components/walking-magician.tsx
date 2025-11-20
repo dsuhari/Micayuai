@@ -41,9 +41,16 @@ export default function WalkingMagician() {
     return () => clearInterval(moveInterval);
   }, [direction]);
 
+  const scrollToBook = () => {
+    const bookSection = document.getElementById('book');
+    if (bookSection) {
+      bookSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <motion.div
-      className="absolute z-40 pointer-events-none"
+      className="absolute z-40 cursor-pointer"
       animate={{
         left: `${position.x}%`,
         top: `${position.y}%`,
@@ -52,6 +59,8 @@ export default function WalkingMagician() {
         duration: 2,
         ease: "easeInOut",
       }}
+      onClick={scrollToBook}
+      data-testid="floating-book"
     >
       {/* Floating book through hallway */}
       <motion.div 
@@ -68,6 +77,10 @@ export default function WalkingMagician() {
           duration: 3,
           repeat: Infinity,
           ease: "easeInOut",
+        }}
+        whileHover={{
+          scale: 1.1,
+          filter: "drop-shadow(0 12px 28px rgba(0,0,0,0.4))",
         }}
       >
         <img 
