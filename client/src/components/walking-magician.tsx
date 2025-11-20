@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import dennisImage from "@assets/250624_142711_3557_1752168398997.jpeg";
 
 export default function WalkingMagician() {
   // Walk through the hallway - moving left to right along a corridor path
@@ -14,8 +15,8 @@ export default function WalkingMagician() {
         
         // Walk along hallway path (horizontal movement with slight vertical variation)
         if (direction === "right") {
-          newX = prev.x + 15;
-          newY = 45 + Math.random() * 15; // Slight variation in hallway
+          newX = prev.x + 12;
+          newY = 48 + Math.random() * 8; // Slight variation in hallway
           
           // Reached end of hallway, turn around
           if (newX > 85) {
@@ -23,8 +24,8 @@ export default function WalkingMagician() {
             newX = 85;
           }
         } else {
-          newX = prev.x - 15;
-          newY = 45 + Math.random() * 15;
+          newX = prev.x - 12;
+          newY = 48 + Math.random() * 8;
           
           // Reached start of hallway, turn around
           if (newX < 10) {
@@ -35,7 +36,7 @@ export default function WalkingMagician() {
         
         return { x: newX, y: newY };
       });
-    }, 2500);
+    }, 2200);
 
     return () => clearInterval(moveInterval);
   }, [direction]);
@@ -48,99 +49,35 @@ export default function WalkingMagician() {
         top: `${position.y}%`,
       }}
       transition={{
-        duration: 2.2,
+        duration: 2,
         ease: "easeInOut",
       }}
     >
-      {/* Gray character silhouette walking */}
-      <div 
+      {/* Realistic walking person - Dennis in casual wear */}
+      <motion.div 
         className="relative"
         style={{
           transform: direction === "left" ? "scaleX(-1)" : "scaleX(1)",
-          filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.3))",
+          filter: "drop-shadow(0 4px 12px rgba(0,0,0,0.4))",
+        }}
+        animate={{
+          y: [0, -3, 0, -3, 0],
+        }}
+        transition={{
+          duration: 1.2,
+          repeat: Infinity,
+          ease: "easeInOut",
         }}
       >
-        {/* Simple gray person figure */}
-        <svg width="40" height="60" viewBox="0 0 40 60" xmlns="http://www.w3.org/2000/svg">
-          {/* Head */}
-          <circle cx="20" cy="12" r="8" fill="#6b7280" />
-          
-          {/* Body */}
-          <rect x="14" y="20" width="12" height="20" rx="2" fill="#6b7280" />
-          
-          {/* Arms with walking motion */}
-          <motion.rect
-            x="8"
-            y="22"
-            width="5"
-            height="16"
-            rx="2"
-            fill="#6b7280"
-            animate={{
-              rotate: [0, -15, 0, 15, 0],
-            }}
-            transition={{
-              duration: 1.2,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            style={{ transformOrigin: "50% 0%" }}
-          />
-          <motion.rect
-            x="27"
-            y="22"
-            width="5"
-            height="16"
-            rx="2"
-            fill="#6b7280"
-            animate={{
-              rotate: [0, 15, 0, -15, 0],
-            }}
-            transition={{
-              duration: 1.2,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            style={{ transformOrigin: "50% 0%" }}
-          />
-          
-          {/* Legs with walking motion */}
-          <motion.rect
-            x="14"
-            y="40"
-            width="5"
-            height="18"
-            rx="2"
-            fill="#6b7280"
-            animate={{
-              rotate: [0, 20, 0, -20, 0],
-            }}
-            transition={{
-              duration: 1.2,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            style={{ transformOrigin: "50% 0%" }}
-          />
-          <motion.rect
-            x="21"
-            y="40"
-            width="5"
-            height="18"
-            rx="2"
-            fill="#6b7280"
-            animate={{
-              rotate: [0, -20, 0, 20, 0],
-            }}
-            transition={{
-              duration: 1.2,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            style={{ transformOrigin: "50% 0%" }}
-          />
-        </svg>
-      </div>
+        <img 
+          src={dennisImage}
+          alt="Dennis Suhari walking"
+          className="h-24 w-auto object-contain rounded-lg"
+          style={{
+            imageRendering: "crisp-edges",
+          }}
+        />
+      </motion.div>
     </motion.div>
   );
 }
