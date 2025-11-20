@@ -5,7 +5,7 @@ import bookCover from "@assets/61seGzcu5JL._SY522__1750422315232.jpg";
 
 export default function WalkingMagician() {
   // Book floating through the hallway
-  const [position, setPosition] = useState({ x: 15, y: 50 });
+  const [position, setPosition] = useState({ x: 15, y: 35 });
   const [direction, setDirection] = useState<"left" | "right">("right");
   const [showStars, setShowStars] = useState(false);
 
@@ -19,7 +19,7 @@ export default function WalkingMagician() {
         // Adjusted boundaries to keep book fully visible within the image
         if (direction === "right") {
           newX = prev.x + 12;
-          newY = 48 + Math.random() * 8; // Slight variation in hallway
+          newY = 32 + Math.random() * 6; // Slight variation in hallway, higher position
           
           // Reached end of hallway, turn around (leave margin for book width)
           if (newX > 75) {
@@ -28,7 +28,7 @@ export default function WalkingMagician() {
           }
         } else {
           newX = prev.x - 12;
-          newY = 48 + Math.random() * 8;
+          newY = 32 + Math.random() * 6;
           
           // Reached start of hallway, turn around (leave margin for book width)
           if (newX < 15) {
