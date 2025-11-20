@@ -1,22 +1,11 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import walkingSide from "@assets/generated_images/walking_man_transparent_background.png";
-import walkingForward from "@assets/generated_images/man_walking_front_cutout.png";
-import walkingAngle from "@assets/generated_images/walking_business_man_cutout.png";
+import bookCover from "@assets/61seGzcu5JL._SY522__1750422315232.jpg";
 
 export default function WalkingMagician() {
-  // Walk through the hallway - moving left to right along a corridor path
+  // Book floating through the hallway
   const [position, setPosition] = useState({ x: 10, y: 50 });
   const [direction, setDirection] = useState<"left" | "right">("right");
-  const [walkFrame, setWalkFrame] = useState(0);
-
-  // Cycle through walking frames for realistic animation
-  useEffect(() => {
-    const frameInterval = setInterval(() => {
-      setWalkFrame((prev) => (prev + 1) % 3);
-    }, 400);
-    return () => clearInterval(frameInterval);
-  }, []);
 
   useEffect(() => {
     const moveInterval = setInterval(() => {
@@ -52,8 +41,6 @@ export default function WalkingMagician() {
     return () => clearInterval(moveInterval);
   }, [direction]);
 
-  const walkingImages = [walkingSide, walkingAngle, walkingForward];
-
   return (
     <motion.div
       className="absolute z-40 pointer-events-none"
@@ -66,29 +53,27 @@ export default function WalkingMagician() {
         ease: "easeInOut",
       }}
     >
-      {/* Photo-realistic walking person */}
+      {/* Floating book through hallway */}
       <motion.div 
         className="relative"
         style={{
-          transform: direction === "left" ? "scaleX(-1)" : "scaleX(1)",
-          filter: "drop-shadow(0 6px 16px rgba(0,0,0,0.4))",
+          transform: direction === "left" ? "rotateY(180deg)" : "rotateY(0deg)",
+          filter: "drop-shadow(0 8px 20px rgba(0,0,0,0.3))",
         }}
         animate={{
-          y: [0, -3, 0, -3, 0],
+          y: [0, -8, 0, -8, 0],
+          rotateZ: [-2, 2, -2, 2, -2],
         }}
         transition={{
-          duration: 1.2,
+          duration: 3,
           repeat: Infinity,
           ease: "easeInOut",
         }}
       >
         <img 
-          src={walkingImages[walkFrame]}
-          alt="Professional walking through office"
-          className="h-32 w-auto object-contain"
-          style={{
-            mixBlendMode: "multiply",
-          }}
+          src={bookCover}
+          alt="Enterprise Architektur entschlüsselt Book"
+          className="h-36 w-auto object-contain rounded-sm"
         />
       </motion.div>
     </motion.div>
