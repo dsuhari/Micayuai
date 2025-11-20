@@ -34,7 +34,7 @@ export default function AboutSection() {
               About Dennis Suhari
             </h2>
             <p className="mt-3 max-w-3xl text-lg text-slate-600">
-              With 18 years of expertise in enterprise architecture, data integration, and advanced analytics platforms, Dennis brings proven experience in enterprise architecture transformations. As a published author and university lecturer, he combines deep technical knowledge with exceptional teaching abilities to deliver practical, results-driven training and coaching programs.
+              With 18 years of expertise in enterprise architecture, data integration, and advanced analytics platforms, Dennis brings proven experience in enterprise architecture transformations in retail and finance industry. As a published author and university lecturer, he combines deep technical knowledge with exceptional teaching abilities to deliver practical, results-driven training and coaching programs.
             </p>
             
             <div className="mt-6 space-y-3 text-base text-slate-600">
