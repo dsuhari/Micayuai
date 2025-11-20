@@ -2,18 +2,19 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
 export default function WalkingMagician() {
-  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [position, setPosition] = useState({ x: 100, y: 100 });
   const [direction, setDirection] = useState<"left" | "right">("right");
 
   useEffect(() => {
     const moveInterval = setInterval(() => {
       setPosition((prev) => {
-        const maxX = window.innerWidth - 100;
-        const maxY = window.innerHeight - 100;
+        // Get full page dimensions including scroll
+        const maxX = Math.max(document.documentElement.scrollWidth, window.innerWidth) - 80;
+        const maxY = Math.max(document.documentElement.scrollHeight, window.innerHeight) - 80;
         
-        // Random movement
-        const newX = Math.max(0, Math.min(maxX, prev.x + (Math.random() - 0.5) * 200));
-        const newY = Math.max(0, Math.min(maxY, prev.y + (Math.random() - 0.5) * 200));
+        // More dramatic random movement covering the whole page
+        const newX = Math.max(20, Math.min(maxX, prev.x + (Math.random() - 0.5) * 400));
+        const newY = Math.max(20, Math.min(maxY, prev.y + (Math.random() - 0.5) * 400));
         
         // Update direction based on movement
         if (newX > prev.x) {
@@ -24,7 +25,7 @@ export default function WalkingMagician() {
         
         return { x: newX, y: newY };
       });
-    }, 3000);
+    }, 4000);
 
     return () => clearInterval(moveInterval);
   }, []);
@@ -37,57 +38,27 @@ export default function WalkingMagician() {
         y: position.y,
       }}
       transition={{
-        duration: 2.5,
-        ease: "easeInOut",
-      }}
-      style={{
-        transform: direction === "left" ? "scaleX(-1)" : "scaleX(1)",
+        duration: 3.5,
+        ease: "linear",
       }}
     >
-      {/* Magician Character */}
-      <div className="relative w-16 h-16">
-        {/* Hat */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-12 h-3 bg-purple-900 rounded-t-full"></div>
-        <div className="absolute top-3 left-1/2 -translate-x-1/2 w-10 h-6 bg-purple-900 rounded-sm"></div>
+      {/* Realistic Magician Character */}
+      <div 
+        className="relative text-6xl"
+        style={{
+          transform: direction === "left" ? "scaleX(-1)" : "scaleX(1)",
+          filter: "drop-shadow(0 4px 8px rgba(0,0,0,0.3))",
+        }}
+      >
+        {/* Using realistic wizard emoji */}
+        <span>🧙‍♂️</span>
         
-        {/* Head */}
-        <div className="absolute top-8 left-1/2 -translate-x-1/2 w-8 h-8 bg-yellow-200 rounded-full">
-          {/* Eyes */}
-          <div className="absolute top-3 left-2 w-1.5 h-1.5 bg-black rounded-full"></div>
-          <div className="absolute top-3 right-2 w-1.5 h-1.5 bg-black rounded-full"></div>
-          {/* Smile */}
-          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 w-4 h-1 border-b-2 border-black rounded-full"></div>
-        </div>
-        
-        {/* Body (robe) */}
-        <div className="absolute top-16 left-1/2 -translate-x-1/2 w-10 h-12 bg-purple-700 rounded-b-lg">
-          {/* Stars on robe */}
-          <div className="absolute top-2 left-2 text-yellow-300 text-xs">★</div>
-          <div className="absolute top-4 right-2 text-yellow-300 text-xs">★</div>
-          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 text-yellow-300 text-xs">✨</div>
-        </div>
-        
-        {/* Wand */}
+        {/* Animated wand with sparkles */}
         <motion.div
-          className="absolute top-14 -right-2 w-8 h-1 bg-amber-800 origin-left"
+          className="absolute -right-2 top-4 text-2xl"
           animate={{
-            rotate: [0, -20, 0],
-          }}
-          transition={{
-            duration: 1,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        >
-          <div className="absolute -top-1 -right-1 w-2 h-2 bg-yellow-300 rounded-full animate-pulse"></div>
-        </motion.div>
-        
-        {/* Magic sparkles */}
-        <motion.div
-          className="absolute -top-2 -right-4 text-yellow-300 text-xl"
-          animate={{
-            opacity: [0, 1, 0],
-            scale: [0.5, 1, 0.5],
+            rotate: [0, -15, 15, 0],
+            y: [0, -5, 0],
           }}
           transition={{
             duration: 1.5,
@@ -96,6 +67,42 @@ export default function WalkingMagician() {
           }}
         >
           ✨
+        </motion.div>
+        
+        {/* Trailing magic sparkles */}
+        <motion.div
+          className="absolute left-1/2 top-1/2 text-xl"
+          animate={{
+            opacity: [0, 1, 0],
+            scale: [0.5, 1.2, 0.5],
+            x: [-20, -40, -60],
+            y: [0, -10, -20],
+          }}
+          transition={{
+            duration: 2,
+            repeat: Infinity,
+            ease: "easeOut",
+          }}
+        >
+          ⭐
+        </motion.div>
+        
+        <motion.div
+          className="absolute left-1/2 top-1/2 text-lg"
+          animate={{
+            opacity: [0, 0.8, 0],
+            scale: [0.3, 1, 0.3],
+            x: [-10, -25, -40],
+            y: [5, 0, -5],
+          }}
+          transition={{
+            duration: 2,
+            repeat: Infinity,
+            ease: "easeOut",
+            delay: 0.3,
+          }}
+        >
+          💫
         </motion.div>
       </div>
     </motion.div>
