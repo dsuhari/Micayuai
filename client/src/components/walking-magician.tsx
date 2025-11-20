@@ -30,13 +30,13 @@ export default function WalkingMagician() {
   return (
     <motion.div
       className="absolute z-40 pointer-events-none"
-      style={{
+      animate={{
         left: `${position.x}%`,
         top: `${position.y}%`,
       }}
       transition={{
         duration: 3,
-        ease: "linear",
+        ease: "easeInOut",
       }}
     >
       {/* Realistic Magician Character */}
